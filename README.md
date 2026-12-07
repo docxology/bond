@@ -1,5 +1,7 @@
 # bond-manuscript — the PROJECT BOND compendium
 
+**Publication:** bond-manuscript — the PROJECT BOND compendium — Daniel Ari Friedman. Archived on Zenodo: [10.5281/zenodo.21843802](https://doi.org/10.5281/zenodo.21843802) · [Cite this work](CITATION.cff)
+
 For the distribution version, checkout Python selection, dependency sources,
 and citation records, see [package maintenance](docs/package-maintenance.md).
 
