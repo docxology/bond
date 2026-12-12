@@ -4,6 +4,7 @@
 
 For the distribution version, checkout Python selection, dependency sources,
 and citation records, see [package maintenance](docs/package-maintenance.md).
+Start from the [documentation index](docs/README.md) for the rest of the guides.
 
 The **top-level wrapper manuscript** for the 33-package BOND suite. This is the
 manuscript the template renders: one chapter imported from each package's own
