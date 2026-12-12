@@ -24,6 +24,11 @@ keys against the merged `references.bib`.
 Support files: `references.bib` (generated), `config.yaml` (paper metadata),
 `preamble.md` (LaTeX), `config.yaml.example`, `layer_contract.yaml`.
 
+Two trees here are **not** maintained source: `output/manuscript/` (tokens
+hydrated by `scripts/z_generate_manuscript_variables.py`) is generated output,
+and `../../_template_resources/` is the pinned renderer/fixture material kept
+for standalone checkouts.
+
 ## Build
 
 ```bash
