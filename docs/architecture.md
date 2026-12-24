@@ -39,12 +39,12 @@ graph TD
     DISC["discover_packages()"] --> ARCH["build_architecture_section()"]
     DISC --> SEC["build_package_section()"]
 
-    ABS["each package:<br/>docs/manuscript/00_abstract.md<br/>+ manuscript_variables.json"] --> IMP["import_package_abstract()"]
+    ABS["each package:<br/>manuscript/00_abstract.md<br/>+ manuscript_variables.json"] --> IMP["import_package_abstract()"]
     IMP --> SEC
     PROV["each film:<br/>src/&lt;slug&gt;/mission.py"] --> BRIEF["_brief_line()"]
     BRIEF --> SEC
 
-    BIB["each package:<br/>docs/manuscript/references.bib"] --> PARSE["parse_references()"]
+    BIB["each package:<br/>manuscript/references.bib"] --> PARSE["parse_references()"]
     PARSE --> MERGE["build_references_bib()"]
     MERGE --> REFSEC["build_references_section()"]
 
@@ -75,7 +75,7 @@ provider needs must have it resolvable here too, or that chapter loses content a
 
 | Pattern | Why | Instead |
 | --- | --- | --- |
-| Hand-writing a film's facts into a package chapter | The chapter is generated; the edit is deleted on the next run | Edit that package's `docs/manuscript/00_abstract.md` |
+| Hand-writing a film's facts into a package chapter | The chapter is generated; the edit is deleted on the next run | Edit that package's `manuscript/00_abstract.md` |
 | Adding an entry to `docs/manuscript/references.bib` | The file is a merge output | Add it to the source package's `references.bib` and re-run |
 | Fleet parsing in `scripts/` | Untestable without running the whole build | Move it to `compendium.py` and cover it |
 | `from infrastructure import …` in `src/` | Breaks the core's independence from the monorepo | Call infrastructure from `scripts/` |

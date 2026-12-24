@@ -22,10 +22,12 @@ packages' manuscripts and the coordinator's roster.
 | --- | --- | --- |
 | `PackageInfo` | frozen dataclass | Catalogue entry: `slug`, `title`, `year`, `codename`, `kind` (`"film"`/`"infra"`), `concepts`, `phenomena` |
 | `Reference` | frozen dataclass | One merged bibliography entry: `key`, `bibtex`, `source_package` |
+| `ReferenceConflict` | frozen dataclass | A duplicated citation key resolved during the merge: `key`, `kept_package`, `dropped_package` |
 | `discover_packages(bond_root)` | `-> list[PackageInfo]` | 27 films from `bond_coordinator.registry.ROSTER` (canon order) + 6 infrastructure packages carried as data in `compendium.py`. A package is included only if `<bond_root>/<slug>/manuscript/` exists |
 | `import_package_abstract(package_dir)` | `-> str` | The package's abstract as one cleaned paragraph, tokens resolved |
 | `parse_references(package_dir, slug)` | `-> list[Reference]` | Parses that package's `manuscript/references.bib` |
 | `build_references_bib(packages, bond_root)` | `-> tuple[str, list[Reference]]` | The unified BibTeX text plus the ordered entry list |
+| `merge_references(packages, bond_root)` | `-> tuple[str, list[Reference], list[ReferenceConflict]]` | As `build_references_bib`, plus the duplicate-key collisions it resolved (later package wins) |
 | `build_architecture_section(packages, bond_root)` | `-> str` | `02_suite_architecture.md`: layer table, roster table, and (when `output/aggregate/gate_manifest.json` exists) a measured-coverage table |
 | `build_package_section(pkg, package_dir, reference_keys, index)` | `-> ImportedChapter` | The package's **full manuscript** chapter: header, concepts, abstract, every authored section (demoted), `## Sources`; `figures` maps embedded figures to namespaced copies the orchestrator writes to `output/figures/` |
 | `build_references_section(references)` | `-> str` | `99_references.md`, grouped by source package |

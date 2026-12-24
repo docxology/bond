@@ -1,31 +1,81 @@
 # References
 
-Merged automatically from every package's `docs/manuscript/references.bib` into
+Merged automatically from every package's `manuscript/references.bib` into
 the unified `references.bib`. Keys are cited from the package chapters.
 
 ## `octopussy`
 
 - **knoll2010radiation** — Knoll, Glenn F.. *Radiation Detection and Measurement*.
 
+- **nocedal2006numerical** — Nocedal, Jorge and Wright, Stephen J.. *Numerical Optimization*.
+
+- **lawson1974solving** — Lawson, Charles L. and Hanson, Richard J.. *Solving Least Squares Problems*.
+
+- **keshava2002spectral** — Keshava, Nirmal and Mustard, John F.. *Spectral Unmixing*.
+
+- **delarie1982fluorescence** — de la Rie, E. René. *Fluorescence of Paint and Varnish Layers (Part I)*.
+
+- **feller1994accelerated** — Feller, Robert L.. *Accelerated Aging: Photochemical and Thermal Aspects*.
+
+- **horie2010materials** — Horie, Charles Velson. *Materials for Conservation: Organic Consolidants, Adhesives and Coatings*.
+
+- **ahuja1993network** — Ahuja, Ravindra K. and Magnanti, Thomas L. and Orlin, James B.. *Network Flows: Theory, Algorithms, and Applications*.
+
+- **bellman1958routing** — Bellman, Richard. *On a Routing Problem*.
+
+- **dantzig1954minimizing** — Dantzig, George B. and Fulkerson, D. R.. *Minimizing the Number of Tankers to Meet a Fixed Schedule*.
+
+- **caprara2002train** — Caprara, Alberto and Fischetti, Matteo and Toth, Paolo. *Modeling and Solving the Train Timetabling Problem*.
+
+- **hopcroft1973matching** — Hopcroft, John E. and Karp, Richard M.. *An $n^5/2$ Algorithm for Maximum Matchings in Bipartite Graphs*.
+
+- **kuhn1955hungarian** — Kuhn, Harold W.. *The Hungarian Method for the Assignment Problem*.
+
+- **kiefer1953sequential** — Kiefer, J.. *Sequential Minimax Search for a Maximum*.
+
+- **marquardt1963algorithm** — Marquardt, Donald W.. *An Algorithm for Least-Squares Estimation of Nonlinear Parameters*.
+
 ## `no_time_to_die`
 
 - **currie1968limits** — Currie, Lloyd A. *Limits for qualitative detection and quantitative determination: Application to radiochemistry*.
 
-## `dr_no`
-
-- **ensdf** — National Nuclear Data Center. *ENSDF*.
-
-## `no_time_to_die`
-
 - **bateman1910solution** — Bateman, Harry. *Solution of a system of differential equations occurring in the theory of radioactive transformations*.
 
+- **bond_api_2026** — PROJECT BOND. *bond-api: the frozen mission contract for the BOND film suite*.
+
+- **bond_orchestrator_2026** — PROJECT BOND. *bond-orchestrator: the BOND suite DAG runner*.
+
+- **bond_utilities_2026** — PROJECT BOND. *bond-utilities: Q-BRANCH ciphers, codenames, and mission_io provenance*.
+
+- **hill1910possible** — Hill, Archibald Vivian. *The possible effects of the aggregation of the molecules of haemoglobin on its dissociation curves*.
+
+- **no_time_to_die_2021** — Fukunaga, Cary Joji and Purvis, Neal and Wade, Robert. *No Time to Die*.
+
+- **doench2014rational** — Doench, John G and Hartenian, Ella and Graham, Daniel B and Tothova, Zuzana and Hegde, Mudra and Smith, Ian and Sullender, Meagan and Ebert, Benjamin L and Xavier, Ramnik J and Root, David E. *Rational design of highly active sgRNAs for CRISPR--Cas9-mediated gene inactivation*.
+
+- **hsu2013dna** — Hsu, Patrick D and Scott, David A and Weinstein, Jason A and Ran, F Ann and Konermann, Silvana and Agarwala, Vineeta and Li, Yinqing and Fine, Eli J and Wu, Xuebing and Shalem, Ophir and others. *DNA targeting specificity of RNA-guided Cas9 nucleases*.
+
+- **cheng1973relationship** — Cheng, Yung-Chi and Prusoff, William H. *Relationship between the inhibition constant (K1) and the concentration of inhibitor which causes 50 per cent inhibition (I50) of an enzymatic reaction*.
+
+- **nrc1983risk** — National Research Council. *Risk Assessment in the Federal Government: Managing the Process*.
+
+- **gibaldi1982pharmacokinetics** — Gibaldi, Milo and Perrier, Donald. *Pharmacokinetics*.
+
+- **langmuir1918adsorption** — Langmuir, Irving. *The adsorption of gases on plane surfaces of glass, mica and platinum*.
+
+- **bliss1939toxicity** — Bliss, Chester I. *The toxicity of poisons applied jointly*.
+
+- **lawsonhanson1974** — Lawson, Charles L and Hanson, Richard J. *Solving Least Squares Problems*.
+
 ## `dr_no`
 
-- **hubbell1995tables** — Hubbell, J. H. and Seltzer, S. M.. *Tables of X*.
+- **ensdf** — National Nuclear Data Center. *ENSDF: Evaluated Nuclear Structure Data File*.
 
-- **nistxcom** — Berger, M. J. and Hubbell, J. H. and Seltzer, S. M. and Chang, J. and Coursey, J. S. and Sukumar, R. and Zucker, D. S. and Olsen, K.. *XCOM*.
+- **hubbell1995tables** — Hubbell, J. H. and Seltzer, S. M.. *Tables of X-Ray Mass Attenuation Coefficients and Mass Energy-Absorption Coefficients from 1 keV to 20 MeV for Elements Z = 1 to 92 and 48 Additional Substances of Dosimetric Interest*.
 
-- **icrp119compendium** — International Commission on Radiological Protection. *Compendium of Dose Coefficients based on ICRP*.
+- **nistxcom** — Berger, M. J. and Hubbell, J. H. and Seltzer, S. M. and Chang, J. and Coursey, J. S. and Sukumar, R. and Zucker, D. S. and Olsen, K.. *XCOM: Photon Cross Sections Database*.
+
+- **icrp119compendium** — International Commission on Radiological Protection. *Compendium of Dose Coefficients based on ICRP Publication 60*.
 
 - **icrp72** — International Commission on Radiological Protection. *Age-dependent Doses to Members of the Public from Intake of Radionuclides: Part 5, Compilation of Ingestion and Inhalation Dose Coefficients*.
 
@@ -43,29 +93,47 @@ the unified `references.bib`. Keys are cited from the package chapters.
 
 - **bond_api** — Friedman, Daniel Ari. *BOND-API: The Frozen Mission Protocol Contract for the BOND Film Suite*.
 
+- **pep544** — Levkivskyi, Ivan and Lehtosalo, Jukka and Langa, Łukasz. *PEP 544 -- Protocols: Structural subtyping (static duck typing)*.
+
+- **pep557** — Smith, Eric V.. *PEP 557 -- Data Classes*.
+
+- **pep484** — van Rossum, Guido and Lehtosalo, Jukka and Langa, Łukasz. *PEP 484 -- Type Hints*.
+
+- **nist_fips180_4** — National Institute of Standards and Technology. *FIPS 180-4: Secure Hash Standard (SHA-1, SHA-224, SHA-256, SHA-384, SHA-512, SHA-512/224 and SHA-512/256)*.
+
 ## `never_say_never_again`
 
-- **bond_utilities** — Friedman, Daniel Ari. *BOND-Utilities*.
+- **bond_utilities** — Friedman, Daniel Ari. *BOND-Utilities (Q-BRANCH): Layer 0 Foundation*.
+
+- **nist2015fips180** — National Institute of Standards and Technology. *Secure Hash Standard (SHS)*.
+
+- **nemhauser1978submodular** — Nemhauser, George L. and Wolsey, Laurence A. and Fisher, Marshall L.. *An Analysis of Approximations for Maximizing Submodular Set Functions---I*.
+
+- **wright1936learning** — Wright, T. P.. *Factors Affecting the Cost of Airplanes*.
+
+- **barlow1975reliability** — Barlow, Richard E. and Proschan, Frank. *Statistical Theory of Reliability and Life Testing: Probability Models*.
+
+- **ross2019probability** — Ross, Sheldon M.. *Introduction to Probability Models*.
+
+- **saltelli2008sensitivity** — Saltelli, Andrea and Ratto, Marco and Andres, Terry and Campolongo, Francesca and Cariboni, Jessica and Gatelli, Debora and Saisana, Michaela and Tarantola, Stefano. *Global Sensitivity Analysis. The Primer*.
+
+- **verhulst1838notice** — Verhulst, Pierre-François. *Notice sur la loi que la population suit dans son accroissement*.
+
+- **unicode2023uax15** — The Unicode Consortium. *Unicode Standard Annex #15: Unicode Normalization Forms*.
 
 ## `from_russia_with_love`
 
-- **foy1976position** — Foy, Wade H.. *Position-Location Solutions by Taylor*.
+- **foy1976position** — Foy, Wade H.. *Position-Location Solutions by Taylor-Series Estimation*.
 
 - **torrieri1984statistical** — Torrieri, Don J.. *Statistical Theory of Passive Location Systems*.
 
 - **chan1994hyperbolic** — Chan, Y. T. and Ho, K. C.. *A Simple and Efficient Estimator for Hyperbolic Location*.
 
-## `octopussy`
-
-- **nocedal2006numerical** — Nocedal, Jorge and Wright, Stephen J.. *Numerical Optimization*.
-
-## `from_russia_with_love`
-
 - **martello1990knapsack** — Martello, Silvano and Toth, Paolo. *Knapsack Problems: Algorithms and Computer Implementations*.
 
 - **bellman1957dynamic** — Bellman, Richard. *Dynamic Programming*.
 
-- **kleinberg2005algorithm** — Kleinberg, Jon and Tardos, 'E. *Algorithm Design*.
+- **kleinberg2005algorithm** — Kleinberg, Jon and Tardos, Éva. *Algorithm Design*.
 
 - **garey1979computers** — Garey, Michael R. and Johnson, David S.. *Computers and Intractability: A Guide to the Theory of NP-Completeness*.
 
@@ -73,19 +141,13 @@ the unified `references.bib`. Keys are cited from the package chapters.
 
 - **shannon1949secrecy** — Shannon, Claude E.. *Communication Theory of Secrecy Systems*.
 
-## `never_say_never_again`
-
-- **nist2015fips180** — National Institute of Standards and Technology. *Secure Hash Standard (SHS*.
-
-## `from_russia_with_love`
-
 - **cox1958regression** — Cox, David R.. *The Regression Analysis of Binary Sequences*.
 
 - **fleming1957russia** — Fleming, Ian. *From Russia, with Love*.
 
 ## `goldfinger`
 
-- **walras1874elements** — Walras, Lé. *É*.
+- **walras1874elements** — Walras, Léon. *Éléments d'économie politique pure, ou théorie de la richesse sociale*.
 
 - **hicks1946value** — Hicks, John R.. *Value and Capital: An Inquiry into Some Fundamental Principles of Economic Theory*.
 
@@ -97,12 +159,6 @@ the unified `references.bib`. Keys are cited from the package chapters.
 
 - **garcia2007design** — Garcia, Mary Lynn. *The Design and Evaluation of Physical Protection Systems*.
 
-## `skyfall`
-
-- **dijkstra1959note** — Dijkstra, E. W.. *A Note on Two Problems in Connexion with Graphs*.
-
-## `goldfinger`
-
 - **israeli2002shortest** — Israeli, Eitan and Wood, R. Kevin. *Shortest-Path Network Interdiction*.
 
 - **steen2010laser** — Steen, William M. and Mazumder, Jyotirmoy. *Laser Material Processing*.
@@ -111,7 +167,43 @@ the unified `references.bib`. Keys are cited from the package chapters.
 
 - **siegman1986lasers** — Siegman, Anthony E.. *Lasers*.
 
-- **bondapi2026protocol** — PROJECT BOND suite. *BOND-API*.
+- **bondapi2026protocol** — PROJECT BOND suite. *BOND-API: the frozen MissionProvider protocol*.
+
+## `skyfall`
+
+- **dijkstra1959note** — Dijkstra, E. W.. *A Note on Two Problems in Connexion with Graphs*.
+
+- **cormen2009algorithms** — Cormen, Thomas H. and Leiserson, Charles E. and Rivest, Ronald L. and Stein, Clifford. *Introduction to Algorithms*.
+
+- **ford1962flows** — Ford, Lester Randolph and Fulkerson, Delbert Ray. *Flows in Networks*.
+
+- **edmonds1972theoretical** — Edmonds, Jack and Karp, Richard M.. *Theoretical Improvements in Algorithmic Efficiency for Network Flow Problems*.
+
+- **even2011graph** — Even, Shimon. *Graph Algorithms*.
+
+- **page1954continuous** — Page, E. S.. *Continuous Inspection Schemes*.
+
+- **pinedo2016scheduling** — Pinedo, Michael L.. *Scheduling: Theory, Algorithms, and Systems*.
+
+- **hawkins1999cumulative** — Hawkins, Douglas M. and Olwell, David H.. *Cumulative Sum Charts and Charting for Quality Improvement*.
+
+- **tarjan1972dfs** — Tarjan, Robert. *Depth-First Search and Linear Graph Algorithms*.
+
+- **hopcroft1973algorithm447** — Hopcroft, John and Tarjan, Robert. *Algorithm 447: Efficient Algorithms for Graph Manipulation*.
+
+- **phillips1998graphbased** — Phillips, Cynthia and Swiler, Laura Painton. *A Graph-Based System for Network-Vulnerability Analysis*.
+
+- **sheyner2002attackgraphs** — Sheyner, Oleg and Haines, Joshua and Jha, Somesh and Lippmann, Richard and Wing, Jeannette M.. *Automated Generation and Analysis of Attack Graphs*.
+
+- **mell2007cvss** — Mell, Peter and Scarfone, Karen and Romanosky, Sasha. *A Complete Guide to the Common Vulnerability Scoring System Version 2.0*.
+
+- **beattie2002timing** — Beattie, Steve and Arnold, Seth and Cowan, Crispin and Wagle, Perry and Wright, Chris and Shostack, Adam. *Timing the Application of Security Patches for Optimal Uptime*.
+
+- **killick2012changepoints** — Killick, Rebecca and Fearnhead, Paul and Eckley, Idris A.. *Optimal Detection of Changepoints with a Linear Computational Cost*.
+
+- **montgomery2012spc** — Montgomery, Douglas C.. *Introduction to Statistical Quality Control*.
+
+- **brandes2001algorithm** — Brandes, Ulrik. *A Faster Algorithm for Betweenness Centrality*.
 
 ## `thunderball`
 
@@ -135,9 +227,51 @@ the unified `references.bib`. Keys are cited from the package chapters.
 
 - **bondapi2026** — PROJECT BOND. *bond-api: the frozen mission protocol contract*.
 
+- **friedman2026sniper** — Friedman, Daniel A.. *The Living Daylights: SNIPER'S NEST --- Special-Agent Mission Software*.
+
+- **fm2310sniper** — U.S. Department of the Army. *FM 23-10: Sniper Training*.
+
+- **duckworth1996counter** — Duckworth, Gregory L. and Gilbert, David C. and Barger, James E.. *Acoustic counter-sniper system*.
+
+- **astmg173** — ASTM International. *ASTM G173-03(2020): Standard Tables for Reference Solar Spectral Irradiances: Direct Normal and Hemispherical on 37$^i̧rc$ Tilted Surface*.
+
+- **vantrees1968** — Van Trees, Harry L.. *Detection, Estimation, and Modulation Theory, Part I*.
+
+- **fisher1996viewshed** — Fisher, Peter F.. *Extending the applicability of viewsheds in landscape planning*.
+
+- **kinsler2000** — Kinsler, Lawrence E. and Frey, Austin R. and Coppens, Alan B. and Sanders, James V.. *Fundamentals of Acoustics*.
+
+- **ledeczi2005countersniper** — Ledeczi, Akos and Nadas, Andras and Volgyesi, Peter and Balogh, Gyorgy and Kusy, Branislav and Sallai, Janos and Pap, Gyula and Dora, Sebestyen and Molnar, Karoly and Maroti, Miklos and Simon, Gyorgy. *Countersniper system for urban warfare*.
+
+- **mccoy1999** — McCoy, Robert L.. *Modern Exterior Ballistics: The Launch and Flight Dynamics of Symmetric Projectiles*.
+
+- **bresenham1965** — Bresenham, Jack E.. *Algorithm for computer control of a digital plotter*.
+
 ## `die_another_day`
 
 - **vallado2013** — Vallado, David A.. *Fundamentals of Astrodynamics and Applications*.
+
+- **mahalanobis1936** — Mahalanobis, Prasanta Chandra. *On the generalized distance in statistics*.
+
+- **levenshtein1966** — Levenshtein, Vladimir Iosifovich. *Binary codes capable of correcting deletions, insertions, and reversals*.
+
+- **gold1971** — Gold, Lorne W.. *Use of ice covers for transportation*.
+
+- **sodhi1995** — Sodhi, Devinder S.. *Breakthrough loads of floating ice sheets*.
+
+- **hobbs1974** — Hobbs, Peter V.. *Ice Physics*.
+
+- **tipton1989** — Tipton, Michael J.. *The initial responses to cold-water immersion in man*.
+
+- **golden2002** — Golden, Frank and Tipton, Michael J.. *Essentials of Sea Survival*.
+
+- **newton1701** — Newton, Isaac. *Scala Graduum Caloris: Calorum Descriptiones & Signa*.
+
+- **battin1999** — Battin, Richard H.. *An Introduction to the Mathematics and Methods of Astrodynamics*.
+
+- **glaser1968** — Glaser, Peter E.. *Power from the Sun: Its Future*.
+
+- **ondov2016** — Ondov, Brian D. and Treangen, Todd J. and Melsted, Páll and Mallonee, Adam B. and Bergman, Nicholas H. and Koren, Sergey and Phillippy, Adam M.. *Mash: fast genome and metagenome distance estimation using MinHash*.
 
 ## `you_only_live_twice`
 
@@ -147,7 +281,7 @@ the unified `references.bib`. Keys are cited from the package chapters.
 
 - **fehse2003** — Fehse, Wigbert. *Automated Rendezvous and Docking of Spacecraft*.
 
-- **reed1990** — Reed, I. S. and Yu, X.. *Adaptive Multiple-Band CFAR*.
+- **reed1990** — Reed, I. S. and Yu, X.. *Adaptive Multiple-Band CFAR Detection of an Optical Pattern with Unknown Spectral Distribution*.
 
 - **chandola2009** — Chandola, Varun and Banerjee, Arindam and Kumar, Vipin. *Anomaly Detection: A Survey*.
 
@@ -159,19 +293,29 @@ the unified `references.bib`. Keys are cited from the package chapters.
 
 - **hart1968** — Hart, Peter E. and Nilsson, Nils J. and Raphael, Bertram. *A Formal Basis for the Heuristic Determination of Minimum Cost Paths*.
 
-## `live_and_let_die`
-
-- **cormen2009** — Cormen, Thomas H. and Leiserson, Charles E. and Rivest, Ronald L. and Stein, Clifford. *Introduction to Algorithms*.
-
-## `you_only_live_twice`
-
-- **foy1976** — Foy, Wade H.. *Position-Location Solutions by Taylor*.
+- **foy1976** — Foy, Wade H.. *Position-Location Solutions by Taylor-Series Estimation*.
 
 - **chan1994** — Chan, Y. T. and Ho, K. C.. *A Simple and Efficient Estimator for Hyperbolic Location*.
 
 - **skolnik2001** — Skolnik, Merrill I.. *Introduction to Radar Systems*.
 
 - **daley2003** — Daley, D. J. and Vere-Jones, D.. *An Introduction to the Theory of Point Processes, Volume I: Elementary Theory and Methods*.
+
+## `live_and_let_die`
+
+- **cormen2009** — Cormen, Thomas H. and Leiserson, Charles E. and Rivest, Ronald L. and Stein, Clifford. *Introduction to Algorithms*.
+
+- **film_lald** — Mankiewicz, Tom. *Live and Let Die*.
+
+- **wood1993** — Wood, R. Kevin. *Deterministic Network Interdiction*.
+
+- **stinson2019** — Stinson, Douglas R. and Paterson, Maura B.. *Cryptography: Theory and Practice*.
+
+- **itu2009** — International Telecommunication Union. *International Morse code*.
+
+- **reuter1986** — Reuter, Peter and Kleiman, Mark A. R.. *Risks and Prices: An Economic Analysis of Drug Enforcement*.
+
+- **caulkins2010** — Caulkins, Jonathan P. and Reuter, Peter. *How Drug Enforcement Affects Drug Prices*.
 
 ## `on_her_majestys_secret_service`
 
@@ -181,15 +325,11 @@ the unified `references.bib`. Keys are cited from the package chapters.
 
 - **zannetti1990air** — Zannetti, Paolo. *Air Pollution Modeling: Theories, Computational Methods, and Available Software*.
 
-- **sykes1998scipuff** — Sykes, R. Ian and Parker, Sonya F. and Henn, Donald S. and Lewellen, William S.. *SCIPUFF*.
+- **sykes1998scipuff** — Sykes, R. Ian and Parker, Sonya F. and Henn, Donald S. and Lewellen, William S.. *SCIPUFF -- a generalized Lagrangian dispersion modeling system for plume rise, dispersion and deposition*.
 
-- **morlock1989bobsled** — Morlock, M. M. and Zatsiorsky, V. M.. *Factors influencing performance in bobsledding: I*.
+- **morlock1989bobsled** — Morlock, M. M. and Zatsiorsky, V. M.. *Factors influencing performance in bobsledding: I: Influences of the bobsled crew and the environment*.
 
 - **mcclung2006avalanche** — McClung, David and Schaerer, Peter. *The Avalanche Handbook*.
-
-## `skyfall`
-
-- **cormen2009algorithms** — Cormen, Thomas H. and Leiserson, Charles E. and Rivest, Ronald L. and Stein, Clifford. *Introduction to Algorithms*.
 
 ## `diamonds_are_forever`
 
@@ -202,12 +342,6 @@ the unified `references.bib`. Keys are cited from the package chapters.
 - **berman2017** — Berman, Nicolas and Couttenier, Mathieu and Rohner, Dominic and Thoenig, Mathias. *This Mine Is Mine! How Minerals Fuel Conflicts in Africa*.
 
 - **webster1994** — Webster, Robert. *Gems: Their Sources, Descriptions and Identification*.
-
-## `casino_royale_2006`
-
-- **dijkstra1959** — Dijkstra, Edsger W.. *A Note on Two Problems in Connexion with Graphs*.
-
-## `diamonds_are_forever`
 
 - **levi2006** — Levi, Michael and Reuter, Peter. *Money Laundering*.
 
@@ -231,19 +365,33 @@ the unified `references.bib`. Keys are cited from the package chapters.
 
 - **johnson1975** — Johnson, Donald B.. *Finding All the Elementary Circuits of a Directed Graph*.
 
-## `live_and_let_die`
+## `casino_royale_2006`
 
-- **film_lald** — Mankiewicz, Tom. *Live and Let Die*.
+- **dijkstra1959** — Dijkstra, Edsger W.. *A Note on Two Problems in Connexion with Graphs*.
 
-- **wood1993** — Wood, R. Kevin. *Deterministic Network Interdiction*.
+- **bond_api_protocol** — Friedman, Daniel Ari. *BOND-API: The Frozen MissionProvider Protocol (THE PROTOCOL)*.
 
-- **stinson2019** — Stinson, Douglas R. and Paterson, Maura B.. *Cryptography: Theory and Practice*.
+- **casino_royale_2006** — Friedman, Daniel Ari. *Casino Royale (2006) -- LE CHIFFRE Special-Agent Mission Software*.
 
-- **itu2009** — International Telecommunication Union. *International Morse code*.
+- **zinkevich2007cfr** — Zinkevich, Martin and Johanson, Michael and Bowling, Michael and Piccione, Carmelo. *Regret Minimization in Games with Incomplete Information*.
 
-- **reuter1986** — Reuter, Peter and Kleiman, Mark A. R.. *Risks and Prices: An Economic Analysis of Drug Enforcement*.
+- **billings2002poker** — Billings, Darse and Davidson, Aaron and Schaeffer, Jonathan and Szafron, Duane. *The Challenge of Poker*.
 
-- **caulkins2010** — Caulkins, Jonathan P. and Reuter, Peter. *How Drug Enforcement Affects Drug Prices*.
+- **chen_ankenman_2006** — Chen, Bill and Ankenman, Jerrod. *The Mathematics of Poker*.
+
+- **ganzfried2011opponent** — Ganzfried, Sam and Sandholm, Tuomas. *Game Theory-Based Opponent Modeling in Large Imperfect-Information Games*.
+
+- **minka2000dirichlet** — Minka, Thomas P.. *Estimating a Dirichlet Distribution*.
+
+- **page1999pagerank** — Page, Lawrence and Brin, Sergey and Motwani, Rajeev and Winograd, Terry. *The PageRank Citation Ranking: Bringing Order to the Web*.
+
+- **raghavan2007labelprop** — Raghavan, Usha Nandini and Albert, Réka and Kumara, Soundar. *Near Linear Time Algorithm to Detect Community Structures in Large-Scale Networks*.
+
+- **weber2019aml** — Weber, Mark and Domeniconi, Giacomo and Chen, Jie and Weidele, Daniel Karl I. and Bellei, Claudio and Robinson, Tom and Leiserson, Charles E.. *Anti-Money Laundering in Bitcoin: Experimenting with Graph Convolutional Networks for Financial Forensics*.
+
+- **fatf2009casinos** — Financial Action Task Force. *Vulnerabilities of Casinos and Gaming Sector*.
+
+- **antman1990fab** — Antman, Elliott M. and Wenger, Thomas L. and Butler, Vincent P. and Haber, Edgar and Smith, Thomas W.. *Treatment of 150 Cases of Life-Threatening Digitalis Intoxication with Digoxin-Specific Fab Antibody Fragments: Final Report of a Multicenter Study*.
 
 ## `the_man_with_the_golden_gun`
 
@@ -259,6 +407,12 @@ the unified `references.bib`. Keys are cited from the package chapters.
 
 - **cormen** — Cormen, Thomas H. and Leiserson, Charles E. and Rivest, Ronald L. and Stein, Clifford. *Introduction to Algorithms*.
 
+- **hopcroft_tarjan** — Hopcroft, John and Tarjan, Robert. *Algorithm 447: efficient algorithms for graph manipulation*.
+
+- **kleinberg_tardos** — Kleinberg, Jon and Tardos, Éva. *Algorithm Design*.
+
+- **tarjan_unionfind** — Tarjan, Robert Endre. *Efficiency of a good but not linear set union algorithm*.
+
 ## `the_world_is_not_enough`
 
 - **ford_fulkerson** — Ford, Lester R. and Fulkerson, Delbert R.. *Maximal flow through a network*.
@@ -267,13 +421,21 @@ the unified `references.bib`. Keys are cited from the package chapters.
 
 - **dijkstra** — Dijkstra, Edsger W.. *A note on two problems in connexion with graphs*.
 
-## `the_man_with_the_golden_gun`
+- **brandes** — Brandes, Ulrik. *A faster algorithm for betweenness centrality*.
 
-- **hopcroft_tarjan** — Hopcroft, John and Tarjan, Robert. *Algorithm 447: efficient algorithms for graph manipulation*.
+- **urick** — Urick, Robert J.. *Principles of Underwater Sound*.
 
-- **kleinberg_tardos** — Kleinberg, Jon and Tardos, É. *Algorithm Design*.
+- **namnyak** — Namnyak, Michelle and Tufton, Norra and Szekely, Rebecca and Toal, Matthew and Worboys, Sarah and Sampson, Eleanor L.. *``Stockholm syndrome'': psychiatric diagnosis or urban myth?*.
 
-- **tarjan_unionfind** — Tarjan, Robert Endre. *Efficiency of a good but not linear set union algorithm*.
+- **de_fabrique** — de Fabrique, Nathalie and Romano, Stephen J. and Vecchi, Gregory M. and van Hasselt, Vincent B.. *Understanding Stockholm syndrome*.
+
+- **stott** — Stott, Brian. *Review of load-flow calculation methods*.
+
+- **dobson_op** — Dobson, Ian and Carreras, Benjamin A. and Lynch, Vickie E. and Newman, David E.. *An initial model for complex dynamics in electric power system blackouts*.
+
+- **rubinstein** — Rubinstein, Ariel. *Perfect equilibrium in a bargaining model*.
+
+- **kalman** — Kalman, Rudolph E.. *A new approach to linear filtering and prediction problems*.
 
 ## `the_spy_who_loved_me`
 
@@ -335,45 +497,7 @@ the unified `references.bib`. Keys are cited from the package chapters.
 
 - **berlekamp1968algebraic** — Berlekamp, Elwyn R.. *Algebraic Coding Theory*.
 
-- **buhlmann1984decompression** — Bü. *Decompression--Decompression Sickness*.
-
-## `octopussy`
-
-- **lawson1974solving** — Lawson, Charles L. and Hanson, Richard J.. *Solving Least Squares Problems*.
-
-- **keshava2002spectral** — Keshava, Nirmal and Mustard, John F.. *Spectral Unmixing*.
-
-- **delarie1982fluorescence** — de la Rie, E. René. *Fluorescence of Paint and Varnish Layers (Part I)*.
-
-- **feller1994accelerated** — Feller, Robert L.. *Accelerated Aging: Photochemical and Thermal Aspects*.
-
-- **horie2010materials** — Horie, Charles Velson. *Materials for Conservation: Organic Consolidants, Adhesives and Coatings*.
-
-## `skyfall`
-
-- **ford1962flows** — Ford, Lester Randolph and Fulkerson, Delbert Ray. *Flows in Networks*.
-
-## `octopussy`
-
-- **ahuja1993network** — Ahuja, Ravindra K. and Magnanti, Thomas L. and Orlin, James B.. *Network Flows: Theory, Algorithms, and Applications*.
-
-- **bellman1958routing** — Bellman, Richard. *On a Routing Problem*.
-
-- **dantzig1954minimizing** — Dantzig, George B. and Fulkerson, D. R.. *Minimizing the Number of Tankers to Meet a Fixed Schedule*.
-
-- **caprara2002train** — Caprara, Alberto and Fischetti, Matteo and Toth, Paolo. *Modeling and Solving the Train Timetabling Problem*.
-
-- **hopcroft1973matching** — Hopcroft, John E. and Karp, Richard M.. *An $n^5/2*.
-
-- **kuhn1955hungarian** — Kuhn, Harold W.. *The Hungarian Method for the Assignment Problem*.
-
-- **kiefer1953sequential** — Kiefer, J.. *Sequential Minimax Search for a Maximum*.
-
-- **marquardt1963algorithm** — Marquardt, Donald W.. *An Algorithm for Least-Squares Estimation of Nonlinear Parameters*.
-
-## `the_world_is_not_enough`
-
-- **brandes** — Brandes, Ulrik. *A faster algorithm for betweenness centrality*.
+- **buhlmann1984decompression** — Bühlmann, Albert A.. *Decompression--Decompression Sickness*.
 
 ## `a_view_to_a_kill`
 
@@ -393,31 +517,37 @@ the unified `references.bib`. Keys are cited from the package chapters.
 
 - **greenswets1966** — David M. Green and John A. Swets. *Signal Detection Theory and Psychophysics*.
 
-## `the_living_daylights`
-
-- **friedman2026sniper** — Friedman, Daniel A.. *The Living Daylights: SNIPER'S NEST --- Special-Agent Mission Software*.
-
-- **fm2310sniper** — U.S. Department of the Army. *FM 23-10: Sniper Training*.
-
-- **duckworth1996counter** — Duckworth, Gregory L. and Gilbert, David C. and Barger, James E.. *Acoustic counter-sniper system*.
-
-- **astmg173** — ASTM International. *ASTM G173-03(2020): Standard Tables for Reference Solar Spectral Irradiances: Direct Normal and Hemispherical on 37$^i̧rc$ Tilted Surface*.
-
-- **vantrees1968** — Van Trees, Harry L.. *Detection, Estimation, and Modulation Theory, Part I*.
-
-- **fisher1996viewshed** — Fisher, Peter F.. *Extending the applicability of viewsheds in landscape planning*.
-
-- **kinsler2000** — Kinsler, Lawrence E. and Frey, Austin R. and Coppens, Alan B. and Sanders, James V.. *Fundamentals of Acoustics*.
-
-- **ledeczi2005countersniper** — Ledeczi, Akos and Nadas, Andras and Volgyesi, Peter and Balogh, Gyorgy and Kusy, Branislav and Sallai, Janos and Pap, Gyula and Dora, Sebestyen and Molnar, Karoly and Maroti, Miklos and Simon, Gyorgy. *Countersniper system for urban warfare*.
-
-- **mccoy1999** — McCoy, Robert L.. *Modern Exterior Ballistics: The Launch and Flight Dynamics of Symmetric Projectiles*.
-
-- **bresenham1965** — Bresenham, Jack E.. *Algorithm for computer control of a digital plotter*.
-
 ## `spectre`
 
 - **tarjan1972** — Robert Endre Tarjan. *Depth-first search and linear graph algorithms*.
+
+- **brandes2001** — Ulrik Brandes. *A faster algorithm for betweenness centrality*.
+
+- **hirschman1964** — Albert O. Hirschman. *The paternity of an index*.
+
+- **freeman1979** — Linton C. Freeman. *Centrality in social networks: Conceptual clarification*.
+
+- **newman2010** — Mark E. J. Newman. *Networks: An Introduction*.
+
+- **nemhauser1978** — George L. Nemhauser and Laurence A. Wolsey and Marshall L. Fisher. *An analysis of approximations for maximizing submodular set functions---I*.
+
+- **johnson1974** — David S. Johnson. *Approximation algorithms for combinatorial problems*.
+
+- **feige1998** — Uriel Feige. *A threshold of $łn n$ for approximating set cover*.
+
+- **newman2002** — Mark E. J. Newman. *Spread of epidemic disease on networks*.
+
+- **hopcrofttarjan1973** — John Hopcroft and Robert Endre Tarjan. *Algorithm 447: Efficient algorithms for graph manipulation*.
+
+- **latora2001** — Vito Latora and Massimo Marchiori. *Efficient behavior of small-world networks*.
+
+- **albert2000** — Réka Albert and Hawoong Jeong and Albert-László Barabási. *Error and attack tolerance of complex networks*.
+
+- **borgatti2006** — Stephen P. Borgatti. *Identifying sets of key players in a social network*.
+
+- **kempe2003** — David Kempe and Jon Kleinberg and Éva Tardos. *Maximizing the spread of influence through a social network*.
+
+- **leskovec2007** — Jure Leskovec and Andreas Krause and Carlos Guestrin and Christos Faloutsos and Jeanne VanBriesen and Natalie Glance. *Cost-effective outbreak detection in networks*.
 
 ## `licence_to_kill`
 
@@ -463,12 +593,6 @@ the unified `references.bib`. Keys are cited from the package chapters.
 
 - **buldyrev2010cascading** — Buldyrev, Sergey V. and Parshani, Roni and Paul, Gerald and Stanley, H. Eugene and Havlin, Shlomo. *Catastrophic cascade of failures in interdependent networks*.
 
-## `skyfall`
-
-- **edmonds1972theoretical** — Edmonds, Jack and Karp, Richard M.. *Theoretical Improvements in Algorithmic Efficiency for Network Flow Problems*.
-
-## `goldeneye`
-
 - **schelkunoff1943electromagnetic** — Schelkunoff, Sergei A.. *Electromagnetic Waves*.
 
 ## `tomorrow_never_dies`
@@ -477,7 +601,7 @@ the unified `references.bib`. Keys are cited from the package chapters.
 
 - **swerling1960probability** — Swerling, P.. *Probability of detection for fluctuating targets*.
 
-- **kempe2003maximizing** — Kempe, David and Kleinberg, Jon and Tardos, É. *Maximizing the spread of influence through a social network*.
+- **kempe2003maximizing** — Kempe, David and Kleinberg, Jon and Tardos, Éva. *Maximizing the spread of influence through a social network*.
 
 - **misra2006gps** — Misra, Pratap and Enge, Per. *Global Positioning System: Signals, Measurements, and Performance*.
 
@@ -491,83 +615,9 @@ the unified `references.bib`. Keys are cited from the package chapters.
 
 - **barker1953group** — Barker, R. H.. *Group synchronizing of binary digital systems*.
 
-- **parkinson1988autonomous** — Parkinson, Bradford W. and Axelrad, Penina. *Autonomous GPS*.
+- **parkinson1988autonomous** — Parkinson, Bradford W. and Axelrad, Penina. *Autonomous GPS integrity monitoring using the pseudorange residual*.
 
-- **brown1992baseline** — Brown, R. Grover. *A baseline GPS*.
-
-## `the_world_is_not_enough`
-
-- **urick** — Urick, Robert J.. *Principles of Underwater Sound*.
-
-- **namnyak** — Namnyak, Michelle and Tufton, Norra and Szekely, Rebecca and Toal, Matthew and Worboys, Sarah and Sampson, Eleanor L.. *``Stockholm syndrome'': psychiatric diagnosis or urban myth?*.
-
-- **de_fabrique** — de Fabrique, Nathalie and Romano, Stephen J. and Vecchi, Gregory M. and van Hasselt, Vincent B.. *Understanding Stockholm syndrome*.
-
-- **stott** — Stott, Brian. *Review of load-flow calculation methods*.
-
-- **dobson_op** — Dobson, Ian and Carreras, Benjamin A. and Lynch, Vickie E. and Newman, David E.. *An initial model for complex dynamics in electric power system blackouts*.
-
-- **rubinstein** — Rubinstein, Ariel. *Perfect equilibrium in a bargaining model*.
-
-- **kalman** — Kalman, Rudolph E.. *A new approach to linear filtering and prediction problems*.
-
-## `die_another_day`
-
-- **mahalanobis1936** — Mahalanobis, Prasanta Chandra. *On the generalized distance in statistics*.
-
-- **levenshtein1966** — Levenshtein, Vladimir Iosifovich. *Binary codes capable of correcting deletions, insertions, and reversals*.
-
-- **gold1971** — Gold, Lorne W.. *Use of ice covers for transportation*.
-
-- **sodhi1995** — Sodhi, Devinder S.. *Breakthrough loads of floating ice sheets*.
-
-- **hobbs1974** — Hobbs, Peter V.. *Ice Physics*.
-
-- **tipton1989** — Tipton, Michael J.. *The initial responses to cold-water immersion in man*.
-
-- **golden2002** — Golden, Frank and Tipton, Michael J.. *Essentials of Sea Survival*.
-
-- **newton1701** — Newton, Isaac. *Scala Graduum Caloris: Calorum Descriptiones & Signa*.
-
-- **battin1999** — Battin, Richard H.. *An Introduction to the Mathematics and Methods of Astrodynamics*.
-
-- **glaser1968** — Glaser, Peter E.. *Power from the Sun: Its Future*.
-
-- **ondov2016** — Ondov, Brian D. and Treangen, Todd J. and Melsted, Pá. *Mash: fast genome and metagenome distance estimation using MinHash*.
-
-## `casino_royale_2006`
-
-- **bond_api_protocol** — Friedman, Daniel Ari. *BOND-API: The Frozen MissionProvider Protocol (THE PROTOCOL)*.
-
-- **casino_royale_2006** — Friedman, Daniel Ari. *Casino Royale (2006) -- LE CHIFFRE Special-Agent Mission Software*.
-
-- **zinkevich2007cfr** — Zinkevich, Martin and Johanson, Michael and Bowling, Michael and Piccione, Carmelo. *Regret Minimization in Games with Incomplete Information*.
-
-- **billings2002poker** — Billings, Darse and Davidson, Aaron and Schaeffer, Jonathan and Szafron, Duane. *The Challenge of Poker*.
-
-- **chen_ankenman_2006** — Chen, Bill and Ankenman, Jerrod. *The Mathematics of Poker*.
-
-- **ganzfried2011opponent** — Ganzfried, Sam and Sandholm, Tuomas. *Game Theory-Based Opponent Modeling in Large Imperfect-Information Games*.
-
-- **minka2000dirichlet** — Minka, Thomas P.. *Estimating a Dirichlet*.
-
-- **page1999pagerank** — Page, Lawrence and Brin, Sergey and Motwani, Rajeev and Winograd, Terry. *The PageRank*.
-
-- **raghavan2007labelprop** — Raghavan, Usha Nandini and Albert, Ré. *Near Linear Time Algorithm to Detect Community Structures in Large-Scale Networks*.
-
-## `spectre`
-
-- **brandes2001** — Ulrik Brandes. *A faster algorithm for betweenness centrality*.
-
-- **hirschman1964** — Albert O. Hirschman. *The paternity of an index*.
-
-## `casino_royale_2006`
-
-- **weber2019aml** — Weber, Mark and Domeniconi, Giacomo and Chen, Jie and Weidele, Daniel Karl I. and Bellei, Claudio and Robinson, Tom and Leiserson, Charles E.. *Anti-Money Laundering in Bitcoin: Experimenting with Graph Convolutional Networks for Financial Forensics*.
-
-- **fatf2009casinos** — Financial Action Task Force. *Vulnerabilities of Casinos and Gaming Sector*.
-
-- **antman1990fab** — Antman, Elliott M. and Wenger, Thomas L. and Butler, Vincent P. and Haber, Edgar and Smith, Thomas W.. *Treatment of 150 Cases of Life-Threatening Digitalis Intoxication with Digoxin-Specific Fab*.
+- **brown1992baseline** — Brown, R. Grover. *A baseline GPS RAIM scheme and a note on the equivalence of three RAIM methods*.
 
 ## `quantum_of_solace`
 
@@ -581,97 +631,15 @@ the unified `references.bib`. Keys are cited from the package chapters.
 
 - **herfindahl1950concentration** — Herfindahl, Orris C.. *Concentration in the Steel Industry*.
 
-- **doj2010merger** — U.S. Department of Justice. *Horizontal Merger Guidelines*.
+- **doj2010merger** — U.S. Department of Justice and Federal Trade Commission. *Horizontal Merger Guidelines*.
 
-- **dubey1979mathematical** — Dubey, Pradeep and Shapley, Lloyd S.. *Mathematical properties of the Banzhaf*.
+- **dubey1979mathematical** — Dubey, Pradeep and Shapley, Lloyd S.. *Mathematical properties of the Banzhaf power index*.
 
 - **wood1993deterministic** — Wood, R. Kevin. *Deterministic network interdiction*.
 
 - **espey1997price** — Espey, Molly and Espey, James and Shaw, W. Douglass. *Price elasticity of residential demand for water: A meta-analysis*.
 
 - **loucks2017water** — Loucks, Daniel P. and van Beek, Eelco. *Water Resource Systems Planning and Management: An Introduction to Methods, Models, and Applications*.
-
-## `skyfall`
-
-- **even2011graph** — Even, Shimon. *Graph Algorithms*.
-
-- **page1954continuous** — Page, E. S.. *Continuous Inspection Schemes*.
-
-- **pinedo2016scheduling** — Pinedo, Michael L.. *Scheduling: Theory, Algorithms, and Systems*.
-
-- **hawkins1999cumulative** — Hawkins, Douglas M. and Olwell, David H.. *Cumulative Sum Charts and Charting for Quality Improvement*.
-
-- **tarjan1972dfs** — Tarjan, Robert. *Depth-First Search and Linear Graph Algorithms*.
-
-- **hopcroft1973algorithm447** — Hopcroft, John and Tarjan, Robert. *Algorithm 447: Efficient Algorithms for Graph Manipulation*.
-
-- **phillips1998graphbased** — Phillips, Cynthia and Swiler, Laura Painton. *A Graph-Based System for Network-Vulnerability Analysis*.
-
-- **sheyner2002attackgraphs** — Sheyner, Oleg and Haines, Joshua and Jha, Somesh and Lippmann, Richard and Wing, Jeannette M.. *Automated Generation and Analysis of Attack Graphs*.
-
-- **mell2007cvss** — Mell, Peter and Scarfone, Karen and Romanosky, Sasha. *A Complete Guide to the Common Vulnerability Scoring System Version 2.0*.
-
-- **beattie2002timing** — Beattie, Steve and Arnold, Seth and Cowan, Crispin and Wagle, Perry and Wright, Chris and Shostack, Adam. *Timing the Application of Security Patches for Optimal Uptime*.
-
-- **killick2012changepoints** — Killick, Rebecca and Fearnhead, Paul and Eckley, Idris A.. *Optimal Detection of Changepoints with a Linear Computational Cost*.
-
-- **montgomery2012spc** — Montgomery, Douglas C.. *Introduction to Statistical Quality Control*.
-
-- **brandes2001algorithm** — Brandes, Ulrik. *A Faster Algorithm for Betweenness Centrality*.
-
-## `spectre`
-
-- **freeman1979** — Linton C. Freeman. *Centrality in social networks: Conceptual clarification*.
-
-- **newman2010** — Mark E. J. Newman. *Networks: An Introduction*.
-
-- **nemhauser1978** — George L. Nemhauser and Laurence A. Wolsey and Marshall L. Fisher. *An analysis of approximations for maximizing submodular set functions---I*.
-
-- **johnson1974** — David S. Johnson. *Approximation algorithms for combinatorial problems*.
-
-- **feige1998** — Uriel Feige. *A threshold of $łn n$ for approximating set cover*.
-
-- **newman2002** — Mark E. J. Newman. *Spread of epidemic disease on networks*.
-
-- **hopcrofttarjan1973** — John Hopcroft and Robert Endre Tarjan. *Algorithm 447: Efficient algorithms for graph manipulation*.
-
-- **latora2001** — Vito Latora and Massimo Marchiori. *Efficient behavior of small-world networks*.
-
-- **albert2000** — Ré. *Error and attack tolerance of complex networks*.
-
-- **borgatti2006** — Stephen P. Borgatti. *Identifying sets of key players in a social network*.
-
-- **kempe2003** — David Kempe and Jon Kleinberg and É. *Maximizing the spread of influence through a social network*.
-
-- **leskovec2007** — Jure Leskovec and Andreas Krause and Carlos Guestrin and Christos Faloutsos and Jeanne VanBriesen and Natalie Glance. *Cost-effective outbreak detection in networks*.
-
-## `no_time_to_die`
-
-- **bond_api_2026** — PROJECT BOND. *bond-api: the frozen mission contract for the BOND film suite*.
-
-- **bond_orchestrator_2026** — PROJECT BOND. *bond-orchestrator: the BOND suite DAG runner*.
-
-- **bond_utilities_2026** — PROJECT BOND. *bond-utilities: Q-BRANCH ciphers, codenames, and mission_io provenance*.
-
-- **hill1910possible** — Hill, Archibald Vivian. *The possible effects of the aggregation of the molecules of haemoglobin on its dissociation curves*.
-
-- **no_time_to_die_2021** — Fukunaga, Cary Joji and Purvis, Neal and Wade, Robert. *No Time to Die*.
-
-- **doench2014rational** — Doench, John G and Hartenian, Ella and Graham, Daniel B and Tothova, Zuzana and Hegde, Mudra and Smith, Ian and Sullender, Meagan and Ebert, Benjamin L and Xavier, Ramnik J and Root, David E. *Rational design of highly active sgRNA*.
-
-- **hsu2013dna** — Hsu, Patrick D and Scott, David A and Weinstein, Jason A and Ran, F Ann and Konermann, Silvana and Agarwala, Vineeta and Li, Yinqing and Fine, Eli J and Wu, Xuebing and Shalem, Ophir and others. *DNA*.
-
-- **cheng1973relationship** — Cheng, Yung-Chi and Prusoff, William H. *Relationship between the inhibition constant (K*.
-
-- **nrc1983risk** — National Research Council. *Risk Assessment in the Federal Government: Managing the Process*.
-
-- **gibaldi1982pharmacokinetics** — Gibaldi, Milo and Perrier, Donald. *Pharmacokinetics*.
-
-- **langmuir1918adsorption** — Langmuir, Irving. *The adsorption of gases on plane surfaces of glass, mica and platinum*.
-
-- **bliss1939toxicity** — Bliss, Chester I. *The toxicity of poisons applied jointly*.
-
-- **lawsonhanson1974** — Lawson, Charles L and Hanson, Richard J. *Solving Least Squares Problems*.
 
 ## `casino_royale_1967`
 
@@ -689,22 +657,6 @@ the unified `references.bib`. Keys are cited from the package chapters.
 
 - **strehl2002cluster** — Strehl, Alexander and Ghosh, Joydeep. *Cluster Ensembles --- A Knowledge Reuse Framework for Combining Multiple Partitions*.
 
-## `never_say_never_again`
-
-- **nemhauser1978submodular** — Nemhauser, George L. and Wolsey, Laurence A. and Fisher, Marshall L.. *An Analysis of Approximations for Maximizing Submodular Set Functions---I*.
-
-- **wright1936learning** — Wright, T. P.. *Factors Affecting the Cost of Airplanes*.
-
-- **barlow1975reliability** — Barlow, Richard E. and Proschan, Frank. *Statistical Theory of Reliability and Life Testing: Probability Models*.
-
-- **ross2019probability** — Ross, Sheldon M.. *Introduction to Probability Models*.
-
-- **saltelli2008sensitivity** — Saltelli, Andrea and Ratto, Marco and Andres, Terry and Campolongo, Francesca and Cariboni, Jessica and Gatelli, Debora and Saisana, Michaela and Tarantola, Stefano. *Global Sensitivity Analysis. The Primer*.
-
-- **verhulst1838notice** — Verhulst, Pierre-Francc. *Notice sur la loi que la population suit dans son accroissement*.
-
-- **unicode2023uax15** — The Unicode Consortium. *Unicode Standard Annex #15: Unicode Normalization Forms*.
-
 ## `bond-utilities`
 
 - **kahn_codebreakers** — Kahn, David. *The Codebreakers: The Comprehensive History of Secret Communication from Ancient Times to the Internet*.
@@ -719,25 +671,25 @@ the unified `references.bib`. Keys are cited from the package chapters.
 
 - **stinson_paterson_2018** — Stinson, Douglas R. and Paterson, Maura B.. *Cryptography: Theory and Practice*.
 
-- **iso8601** — . *ISO*.
+- **iso8601** — . *ISO 8601-1:2019 — Date and Time — Representations for Information Interchange*.
 
 - **unicode_standard** — . *The Unicode Standard*.
-
-## `bond-api`
-
-- **pep544** — Levkivskyi, Ivan and Lehtosalo, Jukka and Langa, Ł. *PEP 544 -- Protocols: Structural subtyping (static duck typing)*.
-
-- **pep557** — Smith, Eric V.. *PEP 557 -- Data Classes*.
-
-- **pep484** — van Rossum, Guido and Lehtosalo, Jukka and Langa, Ł. *PEP 484 -- Type Hints*.
 
 ## `bond-cli`
 
 - **rfc8259** — Bray, Tim. *The JavaScript Object Notation (JSON) Data Interchange Format*.
 
-## `bond-api`
+- **bethard2009argparse** — Bethard, Steven. *PEP 389 — argparse: New Command Line Parsing Module*.
 
-- **nist_fips180_4** — National Institute of Standards and Technology. *FIPS 180-4: Secure Hash Standard (SHA-1, SHA-224, SHA-256, SHA-384, SHA-512, SHA-512/224 and SHA-512/256)*.
+- **pythonargparse** — Python Software Foundation. *argparse — Parser for command-line options, arguments and sub-commands*.
+
+- **posix2018** — . *The Open Group Base Specifications Issue 7, 2018 edition (IEEE Std 1003.1-2017), Chapter 12: Utility Conventions*.
+
+- **raymond2003unix** — Raymond, Eric S.. *The Art of Unix Programming*.
+
+- **semver2** — Preston-Werner, Tom. *Semantic Versioning 2.0.0*.
+
+- **pythoninspect** — Python Software Foundation. *inspect — Inspect live objects*.
 
 ## `bond-coordinator`
 
@@ -769,25 +721,11 @@ the unified `references.bib`. Keys are cited from the package chapters.
 
 - **kwok1999static** — Kwok, Yu-Kwong and Ahmad, Ishfaq. *Static Scheduling Algorithms for Allocating Directed Task Graphs to Multiprocessors*.
 
-- **avizienis2004basic** — Avivz. *Basic Concepts and Taxonomy of Dependable and Secure Computing*.
+- **avizienis2004basic** — Avižienis, Algirdas and Laprie, Jean-Claude and Randell, Brian and Landwehr, Carl. *Basic Concepts and Taxonomy of Dependable and Secure Computing*.
 
 - **gamma1994design** — Gamma, Erich and Helm, Richard and Johnson, Ralph and Vlissides, John. *Design Patterns: Elements of Reusable Object-Oriented Software*.
 
 - **bondorchestrator2026** — Friedman, Daniel Ari. *bond-orchestrator: A Deterministic Mission DAG Runner (BOND-ORCHESTRATOR, codename DAG 00)*.
-
-## `bond-cli`
-
-- **bethard2009argparse** — Bethard, Steven. *PEP 389 — argparse: New Command Line Parsing Module*.
-
-- **pythonargparse** — Python Software Foundation. *argparse — Parser for command-line options, arguments and sub-commands*.
-
-- **posix2018** — . *The Open Group Base Specifications Issue 7, 2018 edition (IEEE Std 1003.1-2017), Chapter 12: Utility Conventions*.
-
-- **raymond2003unix** — Raymond, Eric S.. *The Art of Unix Programming*.
-
-- **semver2** — Preston-Werner, Tom. *Semantic Versioning 2.0.0*.
-
-- **pythoninspect** — Python Software Foundation. *inspect — Inspect live objects*.
 
 ## `bond-ops`
 

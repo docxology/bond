@@ -15,10 +15,10 @@ cd projects/working/bond/bond-manuscript
 uv run python scripts/generate_compendium.py [--bond-root ..]
 ```
 
-**Reads**, for every package under the bond root: `docs/manuscript/00_abstract.md` (or
+**Reads**, for every package under the bond root: `manuscript/00_abstract.md` (or
 the hydrated `output/manuscript/00_abstract.md` when present),
 `output/data/manuscript_variables.json` or `output/variables/manuscript_variables.json`,
-`docs/manuscript/references.bib`, `src/<slug>/mission.py`. Also the fleet's
+`manuscript/references.bib`, `src/<slug>/mission.py`. Also the fleet's
 `output/aggregate/gate_manifest.json` when it exists.
 
 **Writes**, into `docs/manuscript/`:
