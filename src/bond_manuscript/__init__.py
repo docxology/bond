@@ -6,6 +6,7 @@ from .compendium import (
     ImportedChapter,
     PackageInfo,
     Reference,
+    ReferenceConflict,
     build_architecture_section,
     build_package_section,
     build_references_bib,
@@ -13,6 +14,7 @@ from .compendium import (
     discover_packages,
     import_package_abstract,
     import_package_sections,
+    merge_references,
     parse_references,
 )
 
@@ -20,6 +22,7 @@ __all__ = [
     "ImportedChapter",
     "PackageInfo",
     "Reference",
+    "ReferenceConflict",
     "build_architecture_section",
     "build_package_section",
     "build_references_bib",
@@ -27,5 +30,6 @@ __all__ = [
     "discover_packages",
     "import_package_abstract",
     "import_package_sections",
+    "merge_references",
     "parse_references",
 ]

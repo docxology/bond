@@ -39,7 +39,7 @@ Untracked and disposable.
 | `../<package>/manuscript/00_abstract.md` | `import_package_abstract()` |
 | `../<package>/output/manuscript/00_abstract.md` | `import_package_abstract()` — preferred when present |
 | `../<package>/output/{data,variables}/manuscript_variables.json` | `import_package_abstract()` for token resolution |
-| `../<package>/docs/manuscript/references.bib` | `parse_references()` |
+| `../<package>/manuscript/references.bib` | `parse_references()` |
 | `../<package>/src/<slug>/mission.py` | `_brief_line()` via `bond_api.discovery.load_provider` |
 | `../output/aggregate/gate_manifest.json` | `build_architecture_section()`, `generate_variables()` |
 

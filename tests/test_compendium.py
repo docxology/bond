@@ -607,3 +607,82 @@ def test_build_package_section_no_abstract_placeholder(tmp_path) -> None:
     assert "## Introduction" in chapter.body
     assert "{{" not in chapter.body  # unresolved token stripped
     assert chapter.figures == ()
+
+
+def test_duplicate_bib_key_is_reported_and_grouped_once(tmp_path) -> None:
+    """A shared citation key must not split a package into repeated headings.
+
+    The merge previously overwrote the earlier package's entry in place, so its
+    source_package changed while its dict position did not. Grouping only
+    adjacent entries then emitted the same package heading many times.
+    """
+    from bond_manuscript import PackageInfo, ReferenceConflict, build_references_section, merge_references
+
+    bodies = {
+        "pkg_alpha": "@article{shared,title={Shared A},author={Author A}}\n"
+        "@article{alpha,title={Alpha},author={A}}\n",
+        "pkg_beta": "@article{shared,title={Shared B},author={Author B}}\n"
+        "@article{beta,title={Beta},author={B}}\n",
+    }
+    for slug, body in bodies.items():
+        (tmp_path / slug / "manuscript").mkdir(parents=True)
+        (tmp_path / slug / "manuscript" / "references.bib").write_text(body)
+
+    packages = [
+        PackageInfo("pkg_alpha", "Alpha", "2026", "A", "film"),
+        PackageInfo("pkg_beta", "Beta", "2026", "B", "film"),
+    ]
+    _bibtext, refs, conflicts = merge_references(packages, tmp_path)
+
+    assert conflicts == [ReferenceConflict(key="shared", kept_package="pkg_beta", dropped_package="pkg_alpha")]
+    section = build_references_section(refs)
+    assert section.count("## `pkg_alpha`") == 1
+    assert section.count("## `pkg_beta`") == 1
+    # Both surviving entries land under the winning package's one heading.
+    assert section.index("## `pkg_alpha`") < section.index("- **alpha**")
+    assert section.index("## `pkg_beta`") < section.index("- **shared**")
+
+
+def test_nested_brace_title_and_author_are_not_truncated() -> None:
+    """BibTeX capitalisation braces must not cut a field at the first inner }."""
+    from bond_manuscript import Reference, build_references_section
+
+    ref = Reference(
+        "x",
+        "@article{x, title = {Tables of {X}-Ray Mass Attenuation}, "
+        "author = {Hubbell, {J.} H. and Seltzer, {S.} M.}}",
+        "pkg",
+    )
+    line = build_references_section([ref])
+    assert "*Tables of X-Ray Mass Attenuation*" in line
+    assert "Hubbell, J. H. and Seltzer, S. M." in line
+
+
+def test_committed_references_header_matches_generator() -> None:
+    """The committed 99_references.md header must match the generator's wording."""
+    text = (MANUSCRIPT / "99_references.md").read_text()
+    assert "every package's `manuscript/references.bib`" in text
+    assert "every package's `docs/manuscript/references.bib`" not in text
+    assert text.count("\n## `") == 33
+
+
+@pytest.mark.skipif(
+    not (BOND / "output/aggregate/gate_manifest.json").is_file(),
+    reason="sibling BOND packages are not present in a standalone checkout",
+)
+def test_committed_generated_manuscript_matches_generator(tmp_path: Path) -> None:
+    """A fresh build must equal the committed generated sections.
+
+    test_regeneration_is_deterministic only compared two scratch runs to each
+    other, so a stale committed artifact (for example an old 99_references.md)
+    passed unnoticed. This compares generator output against what is committed.
+    """
+    project = _scratch_wrapper(tmp_path)
+    _regenerate(project)
+    generated = project / "docs" / "manuscript"
+    for path in sorted(MANUSCRIPT.glob("*.md")):
+        if not re.match(r"^(02_|03_|04_|99_)", path.name):
+            continue
+        assert path.name in {f.name for f in generated.glob("*.md")}, path.name
+        assert (generated / path.name).read_text() == path.read_text(), f"{path.name} is stale"
+    assert (generated / "references.bib").read_text() == (MANUSCRIPT / "references.bib").read_text()

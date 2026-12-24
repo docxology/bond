@@ -24,9 +24,9 @@ sys.path.insert(0, str(REPO / "src"))
 from bond_manuscript import (  # noqa: E402
     build_architecture_section,
     build_package_section,
-    build_references_bib,
     build_references_section,
     discover_packages,
+    merge_references,
     parse_references,
 )
 
@@ -53,7 +53,13 @@ def main() -> int:
 
     packages = discover_packages(bond_root)
     architecture = build_architecture_section(packages, bond_root)
-    bibtext, all_refs = build_references_bib(packages, bond_root)
+    bibtext, all_refs, conflicts = merge_references(packages, bond_root)
+    for conflict in conflicts:
+        print(
+            f"WARNING: duplicate reference key '{conflict.key}' — "
+            f"'{conflict.kept_package}' replaces '{conflict.dropped_package}'",
+            file=sys.stderr,
+        )
 
     manuscript.mkdir(parents=True, exist_ok=True)
     _rm_owned(manuscript)

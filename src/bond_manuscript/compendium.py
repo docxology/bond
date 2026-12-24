@@ -34,6 +34,7 @@ from .gate_manifest import read_gate_manifest
 __all__ = [
     "PackageInfo",
     "Reference",
+    "ReferenceConflict",
     "build_references_bib",
     "build_architecture_section",
     "build_package_section",
@@ -41,6 +42,7 @@ __all__ = [
     "discover_packages",
     "import_package_abstract",
     "import_package_sections",
+    "merge_references",
     "parse_references",
 ]
 
@@ -74,6 +76,21 @@ class Reference:
     key: str
     bibtex: str
     source_package: str
+
+
+@dataclass(frozen=True)
+class ReferenceConflict:
+    """A duplicated citation key resolved during the fleet merge.
+
+    Two packages can cite the same classic work under the same key. The merge
+    keeps the later package's entry (``kept_package``) and drops the earlier
+    one (``dropped_package``). Recording the collision makes the silent
+    overwrite visible to the build and to tests.
+    """
+
+    key: str
+    kept_package: str
+    dropped_package: str
 
 
 @dataclass(frozen=True)
@@ -387,6 +404,39 @@ def parse_references(package_dir: Path, slug: str) -> list[Reference]:
     return refs
 
 
+def merge_references(
+    packages: list[PackageInfo], bond_root: Path
+) -> tuple[str, list[Reference], list[ReferenceConflict]]:
+    """Merge every package's references and record key collisions.
+
+    Returns ``(bibtex_text, ordered_references, conflicts)``. Real ``@entry``
+    blocks are preserved verbatim and de-duplicated by key; plain lists are
+    converted to ``@misc``. The compendium's own exemplar-inherited entries are
+    excluded (not bond content).
+
+    Collision policy: the later package wins, matching the fleet's package
+    order, and every key defined in more than one package is reported in
+    ``conflicts`` instead of being silently overwritten.
+    """
+    merged: "OrderedDict[str, Reference]" = OrderedDict()
+    conflicts: list[ReferenceConflict] = []
+    for pkg in packages:
+        for ref in parse_references(bond_root / pkg.slug, pkg.slug):
+            previous = merged.get(ref.key)
+            if previous is not None and previous.source_package != ref.source_package:
+                conflicts.append(
+                    ReferenceConflict(
+                        key=ref.key,
+                        kept_package=ref.source_package,
+                        dropped_package=previous.source_package,
+                    )
+                )
+            merged[ref.key] = ref
+    bibtex = "@comment{ Unified references.bib merged from all PROJECT BOND package manuscripts. }\n\n"
+    bibtex += "\n".join(ref.bibtex for ref in merged.values()) + "\n"
+    return bibtex, list(merged.values()), conflicts
+
+
 def build_references_bib(packages: list[PackageInfo], bond_root: Path) -> tuple[str, list[Reference]]:
     """Merge every package's references into one unified BibTeX string.
 
@@ -394,13 +444,8 @@ def build_references_bib(packages: list[PackageInfo], bond_root: Path) -> tuple[
     verbatim and de-duplicated by key; plain lists converted to @misc.  The
     compendium's own exemplar-inherited entries are excluded (not bond content).
     """
-    merged: "OrderedDict[str, Reference]" = OrderedDict()
-    for pkg in packages:
-        for ref in parse_references(bond_root / pkg.slug, pkg.slug):
-            merged[ref.key] = ref  # later identical keys are idempotent
-    bibtex = "@comment{ Unified references.bib merged from all PROJECT BOND package manuscripts. }\n\n"
-    bibtex += "\n".join(ref.bibtex for ref in merged.values()) + "\n"
-    return bibtex, list(merged.values())
+    bibtex, refs, _conflicts = merge_references(packages, bond_root)
+    return bibtex, refs
 
 
 # --------------------------------------------------------------------------- #
@@ -880,22 +925,97 @@ def latex_to_text(value: str) -> str:
     return " ".join(text.split())
 
 
+def _bib_field_value(bibtex: str, field: str) -> str:
+    """Return one BibTeX field's raw value, respecting nested braces.
+
+    A non-greedy ``(.+?)`` regex stops at the first inner ``}`` and truncates
+    capitalisation-protected titles such as ``Tables of {X}-Ray ...``. This
+    walks the entry's top-level fields and matches braces, so nested groups
+    survive intact for :func:`latex_to_text` to render.
+    """
+    header = re.match(r"\s*@\w+\s*\{\s*[^,{]+\s*,", bibtex)
+    if not header:
+        return ""
+    target = field.lower()
+    i, n = header.end(), len(bibtex)
+    depth = 0
+    while i < n:
+        char = bibtex[i]
+        if char == "{":
+            depth += 1
+            i += 1
+            continue
+        if char == "}":
+            if depth == 0:
+                break
+            depth -= 1
+            i += 1
+            continue
+        if depth == 0 and (char.isalpha() or char == "_"):
+            name_end = i
+            while name_end < n and (bibtex[name_end].isalnum() or bibtex[name_end] in "_-"):
+                name_end += 1
+            name = bibtex[i:name_end].lower()
+            cursor = name_end
+            while cursor < n and bibtex[cursor] in " \t\r\n":
+                cursor += 1
+            if name == target and cursor < n and bibtex[cursor] == "=":
+                cursor += 1
+                while cursor < n and bibtex[cursor] in " \t\r\n":
+                    cursor += 1
+                if cursor < n and bibtex[cursor] == "{":
+                    start = cursor + 1
+                    braces = 1
+                    cursor += 1
+                    while cursor < n and braces:
+                        if bibtex[cursor] == "{":
+                            braces += 1
+                        elif bibtex[cursor] == "}":
+                            braces -= 1
+                        cursor += 1
+                    return bibtex[start : cursor - 1] if braces == 0 else bibtex[start:cursor]
+                if cursor < n and bibtex[cursor] == '"':
+                    start = cursor + 1
+                    cursor += 1
+                    while cursor < n and bibtex[cursor] != '"':
+                        cursor += 1
+                    return bibtex[start:cursor]
+                start = cursor
+                while cursor < n and bibtex[cursor] not in ",}":
+                    cursor += 1
+                return bibtex[start:cursor].strip()
+            i = name_end
+            continue
+        i += 1
+    return ""
+
+
+def _reference_listing_line(ref: Reference) -> str:
+    """Render one bibliography entry as a Markdown bullet."""
+    title = latex_to_text(_bib_field_value(ref.bibtex, "title"))
+    author = latex_to_text(_bib_field_value(ref.bibtex, "author"))
+    return f"- **{ref.key}** — {author}. *{title}*."
+
+
 def build_references_section(references: list[Reference]) -> str:
-    """99_references.md listing of the unified bibliography (by source package)."""
+    """99_references.md listing of the unified bibliography (by source package).
+
+    Entries are grouped by their winning ``source_package`` regardless of their
+    order in the merged list, so a key merged from an earlier package can never
+    split another package into repeated headings. Packages appear once, in the
+    order they first contributed a surviving entry.
+    """
     lines = ["# References", ""]
     lines.append("Merged automatically from every package's `manuscript/references.bib` into")
     lines.append("the unified `references.bib`. Keys are cited from the package chapters.")
     lines.append("")
-    current = None
+    groups: "OrderedDict[str, list[Reference]]" = OrderedDict()
     for ref in references:
-        if ref.source_package != current:
-            current = ref.source_package
-            lines.append(f"## `{current}`")
-            lines.append("")
-        m = re.search(r"title\s*=\s*\{(.+?)\}", ref.bibtex, re.S)
-        title = latex_to_text(m.group(1)) if m else ""
-        am = re.search(r"author\s*=\s*\{(.+?)\}", ref.bibtex, re.S)
-        author = latex_to_text(am.group(1)) if am else ""
-        lines.append(f"- **{ref.key}** — {author}. *{title}*.")
+        groups.setdefault(ref.source_package, []).append(ref)
+    for package, entries in groups.items():
+        lines.append(f"## `{package}`")
         lines.append("")
+        for ref in entries:
+            lines.append(_reference_listing_line(ref))
+            lines.append("")
     return "\n".join(lines)

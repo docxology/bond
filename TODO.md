@@ -175,7 +175,7 @@ The correct pattern already exists in this package —
 
 #### C7. `pyproject.toml` hard-codes absolute machine paths
 `pyproject.toml:35-37` pins `[tool.uv.sources]` to
-`/Users/4d/Documents/GitHub/template/projects/working/bond/bond-{api,coordinator,utilities}`.
+`$TEMPLATE_ROOT/projects/working/bond/bond-{api,coordinator,utilities}`.
 The package cannot be synced on any other checkout or machine. Relative path deps
 (`{ path = "../bond-api" }`) express the same edge.
 
@@ -527,7 +527,7 @@ uv run python scripts/generate_compendium.py
 # 4. Hydrate {{TOKEN}}s. Expected: "[bond-manuscript] hydrated 6 tokens -> output/manuscript/".
 uv run python scripts/z_generate_manuscript_variables.py
 
-# 5. Render, from the TEMPLATE ROOT (/Users/4d/Documents/GitHub/template).
+# 5. Render, from the TEMPLATE ROOT ($TEMPLATE_ROOT).
 uv run python scripts/pipeline/stage_03_render.py --project working/bond/bond-manuscript
 
 # 6. Render health. Expected today: 67 pages, 0 "??", but 89 LaTeX errors (see C2).
