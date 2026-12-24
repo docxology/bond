@@ -93,10 +93,11 @@ matters: `00_abstract`, `01_introduction`, `02_suite_architecture`, `03_*` films
 
 ## config.yaml
 
-`docs/manuscript/config.yaml` carries paper metadata only — title, subtitle, version,
-date, authors, keywords, license, language. There is no `experiment:` block: the
-compendium runs no experiment. `publication.doi` is empty because this is a
-local-only manuscript with no minted DOI.
+`docs/manuscript/config.yaml` carries paper metadata only — `paper` (title,
+subtitle, version, cover), `authors`, `keywords`, `rendering`, and `publication`.
+There is no `experiment:` block: the compendium runs no experiment. The publication
+record is declared there: concept DOI `10.5281/zenodo.21843592` (`doi_status:
+published`), version DOI `10.5281/zenodo.21843802`, and the version record URL.
 
 ## Failures
 

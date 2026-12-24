@@ -8,7 +8,7 @@ narcotics networks, coded comms
 
 ## Abstract — SAN MONIQUE: mission summary
 
---- title: "Live and Let Die: SAN MONIQUE — Special-Agent Mission Software" date: "2026-08-05" --- Live and Let Die: SAN MONIQUE — Special-Agent Mission Software (mission codename **SAN MONIQUE**) delivers deterministic, special-agent mission software for Kananga's narcotics operation on the Caribbean island of San Monique. The system models the narcotics supply chain as a directed, capacity-constrained graph of 7 nodes and 10 legs spanning production, transit, and market. It recovers the cheapest route to each destination market (13 units to Miami), computes the maximum network throughput (220 units, capped by a min-cut value of 220), and identifies the single highest-value interdiction target: the **airfield**, whose neutralization stops 110 of those 220 units. Both figures are measured on the same demand-capped flow model; the min cut itself is demand-limited and names no severable asset, so the target comes from the disruption probe and not from the cut. Building on the graph core, a **budgeted interdiction** study shows the network is operationally fragile: an optimal 3-leg strike plan (greedy 220 units, exact optimum 220) severs the entire 220-unit operation, and the top individual target leg, field_works→harbor, is worth 50 units alone. The intelligence layer deciphers both a voodoo-coded communiqué by keyword symbol-substitution (key BARON, recovering *"KANANGA LETS THE SNAKE BITE"*) and a 195-beat drum-code transmission (exact round-trip, density 0.441) carrying *"KANANGA LETS THE SNAKE BITE"*. A market-flow economic model traces price and purity from the farm gate (300 $/kg) to the street, yielding a farm gate-to-street spread of 59× and a producer share of 1.7% of the 3888000 $ gross revenue. Those two numbers are arithmetic consequences of invented scenario parameters, not empirical estimates — see §Scope. Finally, a terrain-graph infiltration planner routes an agent from the south landing beaches to the airfield at cost 41, wading 4 crocodile-water cells against a computed floor of 4 over every possible route. All analyses are deterministic, real-data-only, and fully provenance-stamped (input hash `46044979efeafa09`).
+--- title: "Live and Let Die: SAN MONIQUE — Special-Agent Mission Software" date: "2026-08-05" --- Live and Let Die: SAN MONIQUE — Special-Agent Mission Software (mission codename **SAN MONIQUE**) delivers deterministic, special-agent mission software for Kananga's narcotics operation on the Caribbean island of San Monique. The system models the narcotics supply chain as a directed, capacity-constrained graph of 7 nodes and 10 legs spanning production, transit, and market. It recovers the cheapest route to each destination market (13 units to Miami), computes the maximum network throughput (220 units, capped by a min-cut value of 220), and identifies the single highest-value interdiction target: the **airfield**, whose neutralization stops 110 of those 220 units. Both figures are measured on the same demand-capped flow model; the min cut itself is demand-limited and names no severable asset, so the target comes from the disruption probe and not from the cut. Building on the graph core, a **budgeted interdiction** study shows the network is operationally fragile: an optimal 3-leg strike plan (greedy 220 units, exact optimum 220) severs the entire 220-unit operation, and the top individual target leg, field_works→harbor, is worth 50 units alone. The intelligence layer deciphers both a voodoo-coded communiqué by keyword symbol-substitution (key BARON, recovering *"KANANGA LETS THE SNAKE BITE"*) and a 195-beat drum-code transmission (exact round-trip, density 0.441) carrying *"KANANGA LETS THE SNAKE BITE"*. A market-flow economic model traces price and purity from the farm gate (300 $/kg) to the street, yielding a farm gate-to-street spread of 59× and a producer share of 1.7% of the 3888000 $ gross revenue. Those two numbers are arithmetic consequences of invented scenario parameters, not empirical estimates — see §Scope. Finally, a terrain-graph infiltration planner routes an agent from the south landing beaches to the airfield at cost 41, wading 4 crocodile-water cells against a computed floor of 4 over every possible route. All analyses are deterministic, real-data-only, and fully provenance-stamped (input hash `2a900cb1145ec0bc`).
 
 ## Introduction — SAN MONIQUE: mission framing, the operational problem, and how to read this chapter
 
@@ -281,7 +281,7 @@ must wade at least 4 crocodile-water cells; the
 cheapest route attains that floor at cost 41.
 
 Every result is reproducible from a fixed seed with a canonical input hash
-(`46044979efeafa09`), making the software a complete research exemplar of
+(`2a900cb1145ec0bc`), making the software a complete research exemplar of
 flow-based network interdiction, classical and rhythm-based cryptanalysis, and
 narcotics economics unified under a frozen mission protocol.
 
@@ -314,7 +314,7 @@ pure domain modules:
 
 No random draws and no wall-clock dependence enter any analytic result. The
 mission records a fixed provenance seed (8), a canonical input hash
-(`46044979efeafa09`) spanning every analysis input (graph, ciphers, drum
+(`2a900cb1145ec0bc`) spanning every analysis input (graph, ciphers, drum
 message, and per-leg economics), and a zero wall-clock figure. Route, flow,
 augmenting-path, and interdiction tie-breaking are all order-stable; the
 greedy and exact interdiction solvers are fully enumerable for the canonical
@@ -344,13 +344,13 @@ Every number in this manuscript is computed, never typed: the thin orchestrator
 `scripts/z_generate_manuscript_variables.py` calls `generate_variables` in
 `src/live_and_let_die/manuscript_variables.py`, which computes each placeholder
 from the pure domain core. The manuscript cross-reference test scans every
-numbered section (`docs/manuscript/[0-9]*.md`) and fails if any placeholder used in
+numbered section (`manuscript/[0-9]*.md`) and fails if any placeholder used in
 prose is not produced by `generate_variables`, so the prose cannot cite a
 number the code does not compute. (The converse is not gated: a produced token
 that no section uses is permitted and is not a test failure.)
 
 Result provenance is recorded per-mission: the canonical input hash is
-`46044979efeafa09`, the fixed seed is 8, and execution sets a zero
+`2a900cb1145ec0bc`, the fixed seed is 8, and execution sets a zero
 wall-clock figure. A SHA-256 digest of the canonical inputs fingerprints the
 inputs, so a re-run can be checked against an audited outcome — the digest
 identifies the inputs, it does not by itself reconstitute the results.
@@ -361,9 +361,9 @@ Running `scripts/z_generate_manuscript_variables.py` twice on an unchanged tree
 produces byte-identical artifacts. **Scope of that claim:** the hydrated table
 `output/data/manuscript_variables.json` and every resolved section under
 `output/manuscript/`. Every value in those files comes from a committed source —
-the pure domain core, or `docs/manuscript/config.yaml` — and nothing under `src/`
+the pure domain core, or `manuscript/config.yaml` — and nothing under `src/`
 reads the system clock, so there is no run-varying byte to differ. The
-publication date above is `paper.date` in `docs/manuscript/config.yaml`, bumped by
+publication date above is `paper.date` in `manuscript/config.yaml`, bumped by
 hand when the manuscript is republished; it is deliberately not a generation
 timestamp, because a generation timestamp would make every regeneration differ.
 
@@ -384,8 +384,9 @@ Verification gates (see README):
 
 ```
 uv run pytest tests/ --cov=src --cov-fail-under=90
-uv run ruff check src/ scripts/
-uv run mypy src/
+uv run ruff check src/ scripts/ tests/
+uv run ruff format --check src/ scripts/ tests/
+uv run mypy src/ scripts/
 rg -n "template[_]code_project". # expectation: zero
 ```
 

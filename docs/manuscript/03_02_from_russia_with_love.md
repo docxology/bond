@@ -408,7 +408,7 @@ deterministic.
 Every executed constant is declared in
 `src/from_russia_with_love/scenario.py`, which is the single source of truth
 shared by the mission adapter, the manuscript token generator, and both figure
-generators. `docs/manuscript/config.yaml` restates the headline mission parameters
+generators. `manuscript/config.yaml` restates the headline mission parameters
 for a human reader and supplies the paper metadata (title, authors, keywords);
 `manuscript_variables.validate_mission_config` compares the two on every
 manuscript build and raises if they disagree, so the restatement cannot drift
@@ -449,7 +449,7 @@ the site spacing row is what converts it to units of site spacing.
 
 | Component | Value |
 |---|---|
-| Python | 3.14.6 |
+| Python | 3.15.2 |
 | Platform | darwin |
 | numpy | 2.5.1 |
 | Package version | 0.1.0 |
@@ -466,11 +466,11 @@ is seeded; the courier scheduler, the knapsack allocator and the handoff
 protocol use no randomness at all (SHA-256 only). The mission seed is
 `scenario.SEED` = **11**, declared in
 `src/from_russia_with_love/scenario.py` and mirrored into
-`docs/manuscript/config.yaml` under a build-time equality check.
+`manuscript/config.yaml` under a build-time equality check.
 
 Nothing in the package reads the wall clock. There is no clock-derived token:
 the date row in §5 is `2026-08-04`, taken verbatim from the committed
-`paper.date` field of `docs/manuscript/config.yaml`. Every other value is a function
+`paper.date` field of `manuscript/config.yaml`. Every other value is a function
 of `scenario.py`, the engines, and the interpreter/library versions. Two
 regenerations on the same tree therefore produce byte-identical artifacts —
 the token map and both figures alike.
@@ -491,9 +491,9 @@ uv sync --extra dev
 uv run python scripts/z_generate_manuscript_variables.py
 ```
 
-That writes `output/data/manuscript_variables.json` and re-renders both
-figures. `output/` is disposable and git-ignored; nothing in it is ever
-hand-edited.
+That writes `output/data/manuscript_variables.json`, the token-resolved
+sections under `output/manuscript/`, and re-renders both figures. `output/` is
+disposable and git-ignored; nothing in it is ever hand-edited.
 
 ### Verification Gates
 
@@ -517,6 +517,7 @@ to fail.
 | LURE surface figure | `output/figures/lure_surface.png` |
 | TDOA geometry figure | `output/figures/tdoa_geometry.png` |
 | Manuscript variable map | `output/data/manuscript_variables.json` |
+| Resolved manuscript sections | `output/manuscript/NN_*.md` |
 
 ## Scope and Related Work — LEKTOR: boundaries, positioning, and relationship to the literature
 

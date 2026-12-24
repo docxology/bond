@@ -278,7 +278,7 @@ def _clean(text: str) -> str:
         lines = lines[1:]
     body = " ".join(lines)
     body = re.sub(r"\s+", " ", body).strip()
-    return _strip_crossrefs(body)
+    return _neutralize_file_links(_strip_crossrefs(body))
 
 
 # --------------------------------------------------------------------------- #
@@ -561,6 +561,19 @@ def _repair_ref_prose(body: str) -> str:
     return body
 
 
+#: Package-local file links (``[counts](../_generated/COUNTS.md)``) point at
+#: files that only exist in the source package repository. A linked image
+#: ``[![alt](img)](target)`` keeps the image and loses only the target.
+_RELATIVE_LINK = re.compile(
+    r"(?<!!)\[((?:!\[[^\]]*\]\([^)]*\)|[^\[\]])+)\]\((?!https?://|mailto:)[^)]*\)"
+)
+
+
+def _neutralize_file_links(body: str) -> str:
+    """Keep readable link text but drop targets that dangle in the wrapper."""
+    return _RELATIVE_LINK.sub(r"\1", body)
+
+
 def _neutralize_crossrefs(body: str) -> str:
     """Neutralise package-local pandoc-crossref labels without flattening prose.
 
@@ -579,6 +592,11 @@ def _neutralize_crossrefs(body: str) -> str:
     # Keep their readable text but remove the dangling target before Pandoc
     # turns it into an undefined hyperref.
     body = re.sub(r"\[([^\]]+)\]\(#[^)]+\)", r"\1", body)
+    # Package-local file links (e.g. ``[counts](../_generated/COUNTS.md)``) point
+    # at files that only exist in the source package repository. Keep the
+    # readable text and drop the dangling target, preserving external URLs and
+    # image embeds (rewritten later by ``_process_figures``).
+    body = _neutralize_file_links(body)
     body = re.sub(r"\{#[a-z]+:[^{}]*\}", "", body)  # strip fig/tbl/eq crossref label attributes
     # Package-local notation macros are not available in the wrapper
     # preamble. Expand the fleet's custom commands to backend-safe LaTeX.
@@ -591,7 +609,7 @@ def _neutralize_crossrefs(body: str) -> str:
     body = re.sub(r"\bsection\s+the\b", "the", body)
     body = re.sub(r"[ \t]+([,.;:])", r"\1", body)
     body = re.sub(r"([,;])[ \t]*\1+", r"\1", body)
-    lines = [re.sub(r"[ \t]{2,}", " ", ln) for ln in body.splitlines()]
+    lines = [re.sub(r"[ \t]{2,}", " ", ln).rstrip() for ln in body.splitlines()]
     return "\n".join(lines).strip()
 
 
@@ -991,10 +1009,24 @@ def _bib_field_value(bibtex: str, field: str) -> str:
 
 
 def _reference_listing_line(ref: Reference) -> str:
-    """Render one bibliography entry as a Markdown bullet."""
+    """Render one bibliography entry as a Markdown bullet.
+
+    Standards and edited books carry ``organization``/``howpublished`` or
+    ``editor`` instead of ``author``; an empty author segment used to render a
+    dangling ``— .`` in the published listing.
+    """
     title = latex_to_text(_bib_field_value(ref.bibtex, "title"))
-    author = latex_to_text(_bib_field_value(ref.bibtex, "author"))
-    return f"- **{ref.key}** — {author}. *{title}*."
+    responsible = latex_to_text(_bib_field_value(ref.bibtex, "author"))
+    if not responsible:
+        for field in ("editor", "organization", "publisher", "howpublished"):
+            responsible = latex_to_text(_bib_field_value(ref.bibtex, field))
+            if responsible:
+                break
+    prefix = f"- **{ref.key}** — "
+    if responsible:
+        term = "" if responsible.endswith((".", "!", "?")) else "."
+        return f"{prefix}{responsible}{term} *{title}*."
+    return f"{prefix}*{title}*."
 
 
 def build_references_section(references: list[Reference]) -> str:

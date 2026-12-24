@@ -59,39 +59,39 @@ package below.
 
 ## Aggregate quality gate and coverage evidence
 
-| Package | Coverage |
-| --- | --- |
-| `dr_no` | 99.0% |
-| `from_russia_with_love` | 99.2% |
-| `goldfinger` | 100.0% |
-| `thunderball` | 100.0% |
-| `you_only_live_twice` | 98.0% |
-| `on_her_majestys_secret_service` | 98.2% |
-| `diamonds_are_forever` | 100.0% |
-| `live_and_let_die` | 97.9% |
-| `the_man_with_the_golden_gun` | 100.0% |
-| `the_spy_who_loved_me` | 100.0% |
-| `moonraker` | 99.9% |
-| `for_your_eyes_only` | 100.0% |
-| `octopussy` | 97.4% |
-| `a_view_to_a_kill` | 99.2% |
-| `the_living_daylights` | 99.4% |
-| `licence_to_kill` | 100.0% |
-| `goldeneye` | 99.7% |
-| `tomorrow_never_dies` | 98.8% |
-| `the_world_is_not_enough` | 99.4% |
-| `die_another_day` | 100.0% |
-| `casino_royale_2006` | 97.2% |
-| `quantum_of_solace` | 100.0% |
-| `skyfall` | 100.0% |
-| `spectre` | 100.0% |
-| `no_time_to_die` | 100.0% |
-| `casino_royale_1967` | 100.0% |
-| `never_say_never_again` | 100.0% |
-| `bond-utilities` | 100.0% |
-| `bond-api` | 100.0% |
-| `bond-coordinator` | 100.0% |
-| `bond-orchestrator` | 99.0% |
-| `bond-cli` | 100.0% |
-| `bond-ops` | 100.0% |
+| Package | Coverage | Gate outcome |
+| --- | --- | --- |
+| `dr_no` | 99.0% | Legacy coverage row |
+| `from_russia_with_love` | 99.2% | Legacy coverage row |
+| `goldfinger` | 100.0% | Legacy coverage row |
+| `thunderball` | 100.0% | Legacy coverage row |
+| `you_only_live_twice` | 98.0% | Legacy coverage row |
+| `on_her_majestys_secret_service` | 98.2% | Legacy coverage row |
+| `diamonds_are_forever` | 100.0% | Legacy coverage row |
+| `live_and_let_die` | 97.9% | Legacy coverage row |
+| `the_man_with_the_golden_gun` | 100.0% | Legacy coverage row |
+| `the_spy_who_loved_me` | 100.0% | Legacy coverage row |
+| `moonraker` | 99.9% | Legacy coverage row |
+| `for_your_eyes_only` | 100.0% | Legacy coverage row |
+| `octopussy` | 97.4% | Legacy coverage row |
+| `a_view_to_a_kill` | 99.2% | Legacy coverage row |
+| `the_living_daylights` | 99.4% | Legacy coverage row |
+| `licence_to_kill` | 100.0% | Legacy coverage row |
+| `goldeneye` | 99.7% | Legacy coverage row |
+| `tomorrow_never_dies` | 98.8% | Legacy coverage row |
+| `the_world_is_not_enough` | 99.4% | Legacy coverage row |
+| `die_another_day` | 100.0% | Legacy coverage row |
+| `casino_royale_2006` | 97.2% | Legacy coverage row |
+| `quantum_of_solace` | 100.0% | Legacy coverage row |
+| `skyfall` | 100.0% | Legacy coverage row |
+| `spectre` | 100.0% | Legacy coverage row |
+| `no_time_to_die` | 100.0% | Legacy coverage row |
+| `casino_royale_1967` | 100.0% | Legacy coverage row |
+| `never_say_never_again` | 100.0% | Legacy coverage row |
+| `bond-utilities` | 100.0% | Legacy coverage row |
+| `bond-api` | 100.0% | Legacy coverage row |
+| `bond-coordinator` | 100.0% | Legacy coverage row |
+| `bond-orchestrator` | 99.0% | Legacy coverage row |
+| `bond-cli` | 100.0% | Legacy coverage row |
+| `bond-ops` | 100.0% | Legacy coverage row |
 

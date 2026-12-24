@@ -12,8 +12,8 @@ The BOND suite's shared foundation, codenamed **Q-BRANCH**, ships dependency-lig
 
 ## Introduction — Q-BRANCH: mission framing, the operational problem, and how to read this chapter
 
-`bond-utilities` is Layer 0 of the BOND suite: the shared, dependency-free
-foundation imported by every other bond package. It deliberately keeps its
+`bond-utilities` is the shared Layer Zero foundation of the BOND suite.
+It has no dependencies on other BOND packages. It deliberately keeps its
 dependency surface to the standard library plus `numpy`, `matplotlib`, and
 `pyyaml`, and it never imports a mock framework.
 
@@ -104,9 +104,10 @@ crash or silent corruption.
 
 - `letter_frequency` / `frequency_normalized` — A-Z counts and relative
  frequencies.
-- `index_of_coincidence` — Friedman's IC: ~0.066 for natural English vs
- ~0.038 for uniform random, used to distinguish substitution from
- polyalphabetic text.
+- `index_of_coincidence` measures how often randomly selected letters
+ coincide [@friedman_1922]. The English letter-frequency model has a higher
+ expected coincidence rate than a uniform alphabet. The CLI reports the
+ statistic as a diagnostic.
 - `english_chi_squared` — chi-squared fit of letter frequencies against
  standard English.
 - `caesar_shift_scores` / `caesar_break` — score all 26 shifts by chi-squared
@@ -233,7 +234,7 @@ qualification cannot quietly stop being true. `kasiski_key_lengths` returns the
 true key length among its candidates for repeated plaintext, and
 `index_of_coincidence` cleanly separates repetitive (more-structured) text from
 uniform random text. The figure
-`the freq figure` shows the A-Z counts of the mission codename sample.
+the freq figure shows the A-Z counts of the mission codename sample.
 
 ![Letter frequency of the codename sample.](output/figures/bond-utilities_letter_frequency.png)
 
@@ -380,7 +381,7 @@ never hardcode them.
 
 ### Software environment
 
-The package requires Python ≥ 3.10 and depends only on `numpy`,
+The package requires Python ≥ 3.11 and depends only on `numpy`,
 `matplotlib`, and `pyyaml`. Tests use `pytest` and `pytest-cov`; no mock
 framework is used anywhere. All randomness is seeded; functions with a
 wall-clock default take an explicit `now=/seed=` override in tests.
@@ -394,6 +395,7 @@ wall-clock default take an explicit `now=/seed=` override in tests.
 | `output/data/manuscript_variables.json` | `scripts/z_generate_manuscript_variables.py` |
 | `output/figures/mission_schedule.png` | same script → `src/bond_utilities/figures/plots.py::plot_mission_schedule` |
 | `output/figures/letter_frequency.png` | same script → `plots.plot_frequency_analysis` |
+| `output/figures/figure_registry.json` | same script → figure labels and filenames |
 
 All artifacts are regenerated, never hand-edited. Regeneration is a single
 command:
@@ -431,9 +433,9 @@ the wider environment, which the experimental-setup section pins separately.
 
 ```bash
 uv run pytest tests/ --cov=src --cov-fail-under=90
-uv run ruff check src/ scripts/
-uv run ruff format --check src/ scripts/
-uv run mypy src/ scripts/
+uv run --with ruff ruff check src/ scripts/
+uv run --with ruff ruff format --check src/ scripts/
+uv run --with mypy --with types-PyYAML mypy src/ scripts/
 ```
 
 The gate enforces at least 90% line **and** branch

@@ -204,8 +204,11 @@ bond-api is not installed.
 
 For every outcome — each executed plan step and each debrief — the runner
 emits a `ProvenanceRecord` (`src/bond_orchestrator/provenance.py`) carrying a
-deterministic run id (sha256 over mission name + package ids), the package and
-provider, the phase, the outcome, artifact references, and numeric metrics.
+deterministic run id (the first 12 hex characters of
+`protocol.mission_fingerprint(mission)`: a sha256 over the full mission
+definition — name, every package's id/title/objective, and its `depends_on`
+edges), the package and provider, the phase, the outcome, artifact references,
+and numeric metrics.
 Records are written as `outcomes.json` and a flat `provenance.csv`. This is an
 independent, deterministic provenance writer, not yet a delegation to
 `bond-utilities.mission_io` (the integration and its schema mapping are tracked
@@ -394,10 +397,10 @@ This manuscript was produced for **BOND-ORCHESTRATOR: A Deterministic Mission DA
 (Multi-package film missions over the MissionProvider protocol, with cycle-path detection, checkpoint/resume, bounded deterministic retry, parallel-stage planning, real-film binding, and provenance). The package identity is **BOND-ORCHESTRATOR**,
 codename **DAG 00**, version **2.5.2**, first author
 Daniel Ari Friedman. All identity, publication, and mission parameters are
-declared in `docs/manuscript/config.yaml` and injected into this document through
+declared in `manuscript/config.yaml` and injected into this document through
 the manuscript-variable pipeline (`scripts/generate_manuscript_variables.py`
 → `src/bond_orchestrator/manuscript_variables.py`; syntax reference in
-`docs/manuscript/SYNTAX.md`) — no metric is hand-authored in prose.
+`manuscript/SYNTAX.md`) — no metric is hand-authored in prose.
 
 ### 5.2 Mission parameters
 
@@ -414,15 +417,15 @@ the manuscript-variable pipeline (`scripts/generate_manuscript_variables.py`
 - Python: the supported floor is `requires-python = ">=3.10"`
  (`pyproject.toml`). The interpreter each gate run actually used is recorded
  alongside the measured results in
- [`docs/_generated/COUNTS.md`](../docs/_generated/COUNTS.md) rather than
+ `docs/_generated/COUNTS.md` rather than
  asserted here, so this section cannot drift from the machine that ran it.
 - `pytest` + `pytest-cov` for the enforced ≥90% line+branch coverage gate on
  `src/` (`pyproject.toml`: `fail_under = 90`, `branch = true`,
  `source = ["src"]`)
 - `ruff` (lint + format check) and `mypy` clean on `src/` and `scripts/`
 - Runtime dependencies of the pure core: the standard library plus `pyyaml`
- (config parsing only). `bond-api` is a declared path dependency (a relative
- path to the sibling package), imported lazily and required only when real
+ (config parsing only). `bond-api` is a declared path dependency (the recorded
+ copy at `vendor/bond-api`), imported lazily and required only when real
  film packages are bound (§2.6). This sentence is enforced, not asserted:
  `tests/test_packaging.py` parses `pyproject.toml`, walks the import
  statements of `src/` and `scripts/` with the AST, and fails if a declared
@@ -488,14 +491,14 @@ Determinism is a hard contract, not a preference:
 
 ```bash
 ## Enforced gate: tests + ≥90% line+branch coverage on src/
-uv run pytest tests/ --cov=src --cov-fail-under=90
+uv run --extra dev pytest tests/ --cov=src --cov-fail-under=90
 
 ## No mocks anywhere in tests/
 grep -r "unittest.mock\|MagicMock\|@patch\|create_autospec" tests/ || echo "Clean"
 
 ## Packaging + lineage honesty gates (declared-vs-imported dependencies, a
 ## relative bond-api path, no forked-scaffold slug in any declared value)
-uv run pytest tests/test_packaging.py -v
+uv run --extra dev pytest tests/test_packaging.py -v
 
 ## Reproduce the flagship run + provenance
 uv run python scripts/run_mission.py OPERATION_OMNIBUS --checkpoint-dir output/state
@@ -514,7 +517,7 @@ could not have printed `Clean` even on a genuinely clean tree.
 
 What the replacement gate covers, stated so it is not read as more: it scans
 every `.py` file under `src/`, `scripts/` and `tests/` for the exemplar slug,
-and every scalar *value* of `pyproject.toml`, `docs/manuscript/config.yaml`,
+and every scalar *value* of `pyproject.toml`, `manuscript/config.yaml`,
 `CITATION.cff`, `codemeta.json`, `.zenodo.json`, `domain_profile.yaml`,
 `experiment_plan.yaml` and `export.toml`. It does **not** scan Markdown prose
 or configuration comments, because this package's own remediation notes name
@@ -533,7 +536,7 @@ gated and remains a review responsibility.
 For OPERATION_OMNIBUS (version 2.5.2, first author
 Daniel Ari Friedman) the all-verdicts outcome was
 **PASS**. Live test counts and measured coverage are
-tracked in [`docs/_generated/COUNTS.md`](../docs/_generated/COUNTS.md).
+tracked in `docs/_generated/COUNTS.md`.
 
 ## Scope and Related Work — DAG 00: boundaries, positioning, and relationship to the literature
 
@@ -619,13 +622,11 @@ bullet is grounded in the current code and tracked where it is ongoing work.
  in-place, same-directory *edit-and-resume* workflow impossible by design —
  the safe workflow deletes or renames the state dir for a genuinely changed
  mission.
-- **Real-film retry cannot rescue a deterministic film.** The adapter caches a
- film's `execute` outcome for the run (determinism safety), so a film that
- fails once yields the same failure on every bounded re-attempt (§2.6, §2.4).
- The retry mechanism therefore demonstrably recovers only *non-deterministic*
- or deliberately fault-injected providers — real films are exercised against
- it with a call-counting fault in `tests/test_film_binding.py`, not as a
- claim that it masks a persistent film bug.
+- **Real-film retry re-executes the film per attempt.** The adapter clears its
+ cached `execute` outcome at the start of each attempt, so a bounded retry
+ genuinely re-runs the film and `RetryRecord.attempts` matches the underlying
+ `execute` calls (§2.6, §2.4). A persistent film fault still fails after
+ `max_attempts`; retry masks transient faults, not a persistent film bug.
 - **Parallel execution is planned, not performed.** The stage plan (§2.5) is a
  scheduling artifact; the runner executes sequentially, so achievable
  concurrency is verified as a property, not delivered as speed. No parallel

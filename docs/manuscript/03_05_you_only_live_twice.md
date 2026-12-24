@@ -362,7 +362,7 @@ emitter is where the transmitter was injected and the anomaly peak is not.
 A week of 311 base events resolves into
 2 daily operating window(s)
 (07-09h; 19-21h), a dominant period of
-12.0 hours, a duty cycle of
+36.0 hours, a duty cycle of
 0.679, and a medium operational tempo. The pattern figure visualizes the weekly and daily rhythms with the peak windows
 shaded.
 
@@ -430,7 +430,7 @@ every input as a named constant and assembles them into one JSON descriptor.
 That descriptor is simultaneously (a) the object the provenance `input_hash` is
 taken over and (b) the source of the parameter tokens in the tables below, so a
 parameter reported here cannot drift from the parameter actually simulated.
-Paper identity is declared in `docs/manuscript/config.yaml`; all derived values are
+Paper identity is declared in `manuscript/config.yaml`; all derived values are
 computed by `src/you_only_live_twice/manuscript_variables.py`.
 
 ### Mission identity
@@ -491,15 +491,16 @@ The manuscript is rendered entirely from the deterministic scenario:
 
 - Package version 0.1.0 (`YOU ONLY LIVE TWICE`, film
  1967).
-- Python 3.14.6 on darwin; numpy, matplotlib, pyyaml, and the
+- Python 3.15.2 on darwin; numpy, matplotlib, pyyaml, and the
  frozen `bond-api` protocol.
 - Generated 2026-08-04.
 
 ### Test gate
 
 The suite runs `pytest` with `--cov=src --cov-fail-under=90` (line **and**
-branch). Live test counts and the achieved coverage percentage are tracked in
-`docs/_generated/COUNTS.md`, not hardcoded here.
+branch). Live test counts and the achieved coverage percentage come from the
+gate run itself (recorded locally under the gitignored `docs/_generated/`), not
+hardcoded here.
 
 ## Reproducibility — BIRD ONE: verification gates, deterministic regeneration, and artifacts
 
@@ -544,8 +545,9 @@ The enforced quality gate is:
 uv run pytest tests/ --cov=src --cov-fail-under=90
 ```
 
-with ruff (check + format) and mypy green on `src/` and `scripts/`. Live
-counts live in `docs/_generated/COUNTS.md`. The suite uses real computation and
+with ruff (check + format) and mypy green on `src/` and `scripts/`. Live counts
+come from the gate run (recorded locally under the gitignored
+`docs/_generated/`). The suite uses real computation and
 no mock framework, so a green gate means the algorithms were actually exercised.
 
 ## Scope and Related Work — BIRD ONE: boundaries, positioning, and relationship to the literature

@@ -141,14 +141,16 @@ set `amd_fab, nec_fab`; the fabricators that remain in the graph after
 that removal are `intel_fab, zorin_fab`.
 
 **The ZORIN attack.** ZORIN owns `zorin_fab` and `zorin_assembly`; by
-acquiring the independent fabricators `amd_fab, nec_fab` and
-eliminating the rest of the market, his fabrication share rises to
-$0.680$ and market-wide HHI jumps to $1528.9$.
-Formally, `monopoly_share` computes ZORIN's surviving capacity share per
-stage once every non-acquired independent is removed, and
-`post_elimination_hhi` merges ZORIN's holdings into one entity before
-recomputing concentration. This acquisition set is a *scenario* input
-(`docs/manuscript/config.yaml`), not the optimizer's output; The results section reports how far apart the two are.
+acquiring the independent fabricators `amd_fab, nec_fab`, his
+fabrication share rises to $0.680$ and market-wide HHI
+jumps to $1528.9$. Formally, `monopoly_share` computes ZORIN's
+combined owned-and-acquired capacity over all capacity in each stage, and
+`post_elimination_hhi` merges ZORIN's holdings into one entity while leaving
+non-acquired competitors in the market. Both are therefore *post-acquisition*
+measures: the remaining independent fabricators still hold capacity in the
+denominator, so the result stops short of a 100% monopoly. This acquisition
+set is a *scenario* input (`manuscript/config.yaml`), not the optimizer's
+output; The results section reports how far apart the two are.
 
 ### Flood-the-mine water-ingress dynamics
 
@@ -291,7 +293,7 @@ Table: Supply-chain concentration under the ZORIN attack.
 |---|---|
 | Firms / supply links | 12 / 18 |
 | Market-wide HHI (pre-attack) | 892.2 |
-| Market-wide HHI (post-elimination, 2 fabs acquired: `amd_fab, nec_fab`) | 1528.9 |
+| Market-wide HHI (post-acquisition, 2 fabs acquired: `amd_fab, nec_fab`) | 1528.9 |
 | ZORIN fabrication capacity share | 0.680 |
 | Top choke point (betweenness) | amkor |
 | Starved fraction when the acquired fabs are dismantled (`amd_fab, nec_fab`) | 0.000 |
@@ -304,8 +306,8 @@ market. The cascade model removes exactly the acquired-and-dismantled firms
 (`intel_fab, zorin_fab`) still carry wafer supply through to every
 assembly house, so nothing downstream is starved (starved fraction
 0.000, starved firms: none). That is
-the monopolist's intent: competitors are *removed*, but the market ZORIN owns
-keeps flowing (the choke points figure).
+the monopolist's intent: the acquired firms are removed from the supply
+graph while the market ZORIN owns keeps flowing (the choke points figure).
 
 ### Flood-the-mine water ingress
 
@@ -314,8 +316,8 @@ keeps flowing (the choke points figure).
 At $10.0$ m$^3$/s into the `adit`, the Main Strike
 network (8 chambers, 10 tunnels,
 9100 m$^3$) floods $0.625$ of its chambers by
-$900.0$ s; the lowest working (`vault`) is submerged at
-$310.0$ s (the flood curve figure). The critical single ingress
+$900.0$ s; the lowest working (`vault`) flood time is
+310.0 s (the flood curve figure). The critical single ingress
 point is `adit`. The simulation conserves water mass to
 $1.2e-15$ — machine precision.
 
@@ -375,7 +377,7 @@ therefore strictly suboptimal by 212.5 HHI points.
 We report this rather than reconcile it away. The package makes **no claim
 that ZORIN's acquisition is optimal**; every scenario-conditioned number in
 this manuscript (the HHI, share, cascade, and valley results above) is
-conditioned on the acquisition set fixed in `docs/manuscript/config.yaml`, not on
+conditioned on the acquisition set fixed in `manuscript/config.yaml`, not on
 the optimizer's answer. The optimizer's role is to bound what the same market
 would have permitted — and the bound says the scheme leaves
 212.5 points of concentration on the table.
@@ -480,7 +482,7 @@ git tree.
 ## Experimental Setup — MAIN STRIKE: canonical scenarios, parameters, and configuration
 
 All experiments are deterministic and fully prescribed by
-`docs/manuscript/config.yaml`, whose `experiment:` block is loaded by
+`manuscript/config.yaml`, whose `experiment:` block is loaded by
 `src/a_view_to_a_kill/manuscript_variables.py`, converted to a
 `metrics.MissionScenario`, and threaded into the models that produce every
 computed token below. Editing a knob here changes the results, not only the
@@ -512,7 +514,7 @@ annotated in `data/claim_ledger.yaml`:
 
 ### Simulation parameters
 
-Scenario knobs come from `docs/manuscript/config.yaml`; structural model constants
+Scenario knobs come from `manuscript/config.yaml`; structural model constants
 (discharge coefficient, Euler timestep, detection threshold, par pace, base
 weight, purse, penalty, seed) are defined in the pure modules. Both are
 surfaced here as computed tokens, so neither can drift from the code.
@@ -533,10 +535,10 @@ surfaced here as computed tokens, so neither can drift from the code.
 
 ### Software environment
 
-- Python 3.14.6
+- Python 3.14.10
 - numpy, matplotlib, PyYAML; BOND-API protocol via path dependency
 - Manuscript source date 2026-08-04, declared in
- `docs/manuscript/config.yaml`. The generator reads no wall clock, so this line —
+ `manuscript/config.yaml`. The generator reads no wall clock, so this line —
  like every other line — is the same on every rerun.
 
 ## Reproducibility — MAIN STRIKE: verification gates, deterministic regeneration, and artifacts
@@ -558,9 +560,9 @@ claim of this section: running
 writes byte-identical `output/data/manuscript_variables.json`,
 `output/manuscript/*.md`, and `output/figures/*.png`. Nothing in the pipeline
 reads a wall clock. The manuscript's provenance date (2026-08-04) is
-`paper.date` from `docs/manuscript/config.yaml` — a committed value that moves only
+`paper.date` from `manuscript/config.yaml` — a committed value that moves only
 when an author moves it — and the only other environment-derived token is the
-interpreter version (3.14.6), which is fixed for a given
+interpreter version (3.14.10), which is fixed for a given
 toolchain. `tests/test_regeneration_determinism.py` enforces this the only way
 that can fail honestly: it runs the real generator twice, in two separate
 processes, with more than a second of real time between them, and diffs the
@@ -594,7 +596,7 @@ and achieved coverage are tracked in `docs/_generated/COUNTS.md`.
 No metric in this manuscript is written by hand. Every numeral in the prose,
 tables, and captions is a double-brace variable token resolved by
 `src/a_view_to_a_kill/manuscript_variables.py`, which reads
-`docs/manuscript/config.yaml`, turns its `experiment:` block into a
+`manuscript/config.yaml`, turns its `experiment:` block into a
 `metrics.MissionScenario`, and calls `metrics.run_mission_metrics(scenario)`
 for the computed results. It calls **`metrics`**, not `mission`: importing
 `mission` would pull in `bond_api` and break the very fallback this section
@@ -613,7 +615,7 @@ asserts below. Five gates keep this honest:
  makes "prescribed by `config.yaml`" a checkable statement rather than a
  claim.
 - `tests/test_metrics_scenario.py::test_default_scenario_matches_the_config_file`
- pins `metrics.DEFAULT_SCENARIO` to `docs/manuscript/config.yaml`, so the code
+ pins `metrics.DEFAULT_SCENARIO` to `manuscript/config.yaml`, so the code
  default and the config cannot drift into two answers.
 - `tests/test_claim_ledger.py` proves `data/claim_ledger.yaml` records only
  token *names* and no frozen numerals, so the ledger cannot become a second,
@@ -669,7 +671,7 @@ oversight — the models are exactly reproducible given the fixed datasets and
 scenario (byte-identical reruns are themselves a checked gate), but
 reproducibility is a statement about the *computation*, not about the
 real-world phenomena the film's scheme gestures at. Every result is conditional
-on the scenario knobs in `docs/manuscript/config.yaml` and on the documented model
+on the scenario knobs in `manuscript/config.yaml` and on the documented model
 datasets (capacities, gallery geometry, elevations, race times); change a knob
 or a datum and the numbers move, which is precisely why each one is surfaced as
 a token rather than a frozen numeral, and why sensitivity is exercised by

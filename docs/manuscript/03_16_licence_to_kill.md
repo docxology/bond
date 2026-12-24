@@ -87,7 +87,7 @@ generator, and the figure generators all read those functions rather than
 carrying their own copies, so a figure cannot depict a scenario the prose
 does not describe.
 
-This manuscript is produced from `docs/manuscript/config.yaml` and
+This manuscript is produced from `manuscript/config.yaml` and
 `src/licence_to_kill/manuscript_variables.py`: every numeric value in the
 prose is injected as a generated token and never hand-authored.
 
@@ -458,7 +458,7 @@ closed form:
 The six domains stay honest about each other because they share one
 declaration: the `canonical_*_params` functions are read by the mission
 adapter, the manuscript token generator, and the figure generators alike,
-and the `mission:` block of `docs/manuscript/config.yaml` is asserted equal to
+and the `mission:` block of `manuscript/config.yaml` is asserted equal to
 them by the test suite. A parameter cannot change in one place and quietly
 survive in another.
 
@@ -477,14 +477,14 @@ licence changes the operator's tactics — never the rigour of the analysis.
 ## Experimental Setup — WAVEKREST: canonical scenarios, parameters, and configuration
 
 All experiments are deterministic and reproducible under Python
-3.14.6 with NumPy 2.4.2.
+3.15.2 with NumPy 2.4.2.
 
 ### Where the parameters actually live
 
 Each domain module declares its own scenario in a `canonical_*_params`
 function, and those functions are the *executable* source of truth. The
 domain core is deliberately dependency-free (standard library plus NumPy)
-and does not read YAML, so `docs/manuscript/config.yaml`'s `mission:` block is a
+and does not read YAML, so `manuscript/config.yaml`'s `mission:` block is a
 **declared mirror** of those functions rather than their input.
 
 That mirror is enforced, not trusted: `tests/test_canonical_params.py`
@@ -585,7 +585,7 @@ every value is an injected token read from the same functions.
 > regeneration produce different bytes; it was removed rather than excused,
 > because a documented exception is still a false byte-for-byte claim. The
 > only values here that are not fixed by the committed inputs are
-> `PYTHON_VERSION` (3.14.6) and `NUMPY_VERSION`
+> `PYTHON_VERSION` (3.15.2) and `NUMPY_VERSION`
 > (2.4.2), which fix the scope of the reproducibility claim to a
 > given interpreter and NumPy build.
 
@@ -662,9 +662,9 @@ Regenerable output (git-ignored) lives under `output/`:
 Re-running `scripts/z_generate_manuscript_variables.py` regenerates all of
 these byte-identically — asserted by `test_regeneration_is_byte_identical`,
 not merely asserted about. The scope of that identity is a fixed interpreter
-and NumPy build: `3.14.6` and `2.4.2` are the only
+and NumPy build: `3.15.2` and `2.4.2` are the only
 environment-derived token values, so those two fields (and nothing else) can
-differ across environments. Environment: Python 3.14.6, NumPy
+differ across environments. Environment: Python 3.15.2, NumPy
 2.4.2, film `licence_to_kill`, codename `ROGUE`,
 package version 0.1.0.
 

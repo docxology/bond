@@ -8,7 +8,7 @@ forgery detection, cover logistics
 
 ## Abstract — FABERGE: mission summary
 
-**Octopussy: FABERGÉ — Special-Agent Mission Software** (**Paired Detection: Spectral/UV Forgery Screening and Varnish Dating, Rail Min-Cost Flow and Trainset Circulation, Concealed-Device Sweep and Source Localization**), package Octopussy v0.1.0, implements three investigative disciplines under the mission codename **FABERGÉ**, carried by 6 deterministic pipelines: each discipline pairs a headline detector with a depth module that reads a different observable of the same synthetic scenario. The pairing buys independence of *observable*, not of sample — and, as the varnish result below shows, a second observable is not automatically a second confirmation. First, artifact forgery detection fingerprints painted objects by their combined spectral reflectance and UV fluorescence. A ridge-regularized non-negative least-squares fit identifies each object's pigment composition; whether any pigment post-dates the object's claimed era, how strongly the unexplained spectral residue resembles an anachronistic pigment (matched filter), and the UV fluorescence reading jointly yield a forgery disposition. Against a deterministic exhibit of 4 artifacts drawn from a library of 14 pigments, 4 objects are screened and 2 flagged as forged or likely-forged, with the all-modern composition *forged_dupe* carrying the highest score. **Varnish-ageing kinetics** date two of those same artifacts from film chemistry instead of composition, and the result is deliberately asymmetric. The forger's fresh coat on *forged_dupe* is dated at ~2.8 years against a true 3 and rejected as too_young in 32 of 32 noise realizations. The century-old shellac on *tsar_egg*, claimed 1910, is dated at ~155.5 years against a true 116 and returns a verdict of too_old — but the same ensemble scatters by 54.4 years and yields 3 distinct verdicts (consistent×12, too_young×4, too_old×16) from that one genuine object, because the kinetics saturate. The channel rejects a fresh coat; it decides nothing about an old one. Second, circus-cover smuggling logistics route 3 payload units over a 9-segment rail corridor as minimum-cost flow via successive shortest paths; the resolved plan costs 780 unit-minutes and moves the payload with a makespan of 260 minutes using 2 circus trains, inside the stated capacity and the 400-minute deadline. **Rolling-stock circulation** then bounds the cover itself: 7 circus trips are covered by a minimum of 2 trainsets (a matching of 5 successor links, 100 deadhead minutes), with a depot allocation costing 38.0 minutes. Two computed checks tie that schedule to the routed plan: whether every routed leg is a scheduled trip (True) and whether the fleet covers the trains the flow needs (True). Third, a concealed-device sweep over 100 detectors fuses a radiation anomaly map with shape/mass anomaly screening of 4 cargo containers, flagging hotspot@3,4, royal_egg and ranking hotspot@3,4 first. **Radiation source localization** converts that alarm into a fix: weighted Gauss–Newton estimation recovers the concealed source to within 0.066 metres of its true position, against a fitted positional standard deviation of 0.102 metres (residual 28.664, converged: True). Every pipeline is fully deterministic under a fixed seed (7), producing reproducible, audit-ready provenance.
+**Octopussy: FABERGÉ — Special-Agent Mission Software** (**Paired Detection: Spectral/UV Forgery Screening and Varnish Dating, Rail Min-Cost Flow and Trainset Circulation, Concealed-Device Sweep and Source Localization**), package Octopussy v0.1.0, implements three investigative disciplines under the mission codename **FABERGÉ**, carried by 6 deterministic pipelines: each discipline pairs a headline detector with a depth module that reads a different observable of the same synthetic scenario. The pairing buys independence of *observable*, not of sample — and, as the varnish result below shows, a second observable is not automatically a second confirmation. First, artifact forgery detection fingerprints painted objects by their combined spectral reflectance and UV fluorescence. A ridge-regularized non-negative least-squares fit identifies each object's pigment composition; whether any pigment post-dates the object's claimed era, how strongly the unexplained spectral residue resembles an anachronistic pigment (matched filter), and the UV fluorescence reading jointly yield a forgery disposition. Against a deterministic exhibit of 4 artifacts drawn from a library of 14 pigments, 4 objects are screened and 2 flagged as forged or likely-forged, with the all-modern composition *forged_dupe* carrying the highest score. **Varnish-ageing kinetics** date two of those same artifacts from film chemistry instead of composition, and the result is deliberately asymmetric. The forger's fresh coat on *forged_dupe* is dated at ~2.8 years against a true 3 and rejected as too_young in 32 of 32 noise realizations. The century-old shellac on *tsar_egg*, claimed 1910, is dated at ~155.5 years against a true 116 and returns a verdict of too_old — but the same ensemble scatters by 54.4 years and yields 3 distinct verdicts (consistent×12, too_young×4, too_old×16) from that one genuine object, because the kinetics saturate. The channel rejects a fresh coat; it decides nothing about an old one. Second, circus-cover smuggling logistics route 3 payload units over a 9-segment rail corridor as minimum-cost flow via successive shortest paths; the resolved plan costs 780 unit-minutes and moves the payload with a makespan of 260 minutes using 2 circus trains, inside the stated capacity and the 400-minute deadline. **Rolling-stock circulation** then bounds the cover itself: 7 circus trips are covered by a minimum of 2 trainsets (a matching of 5 successor links, 100 deadhead minutes), with a depot allocation costing 38.0 minutes. Two computed checks tie that schedule to the routed plan: whether every routed leg is a scheduled trip (True) and whether the fleet covers the trains the flow needs (True). Third, a concealed-device sweep over 100 detectors fuses a radiation anomaly map with shape/mass anomaly screening of 4 cargo containers, flagging hotspot@6,8, royal_egg and ranking hotspot@6,8 first. **Radiation source localization** converts that alarm into a fix: weighted Gauss–Newton estimation recovers the concealed source to within 0.046 metres of its true position, against a fitted positional standard deviation of 0.061 metres (residual 10.781, converged: True). Every pipeline is fully deterministic under a fixed seed (7), producing reproducible, audit-ready provenance.
 
 ## Introduction — FABERGE: mission framing, the operational problem, and how to read this chapter
 
@@ -186,9 +186,11 @@ weighted nonlinear least squares. With forward model
 Gauss–Newton iteration with damped normal equations [@marquardt1963algorithm;
 @nocedal2006numerical] and a deterministic step-halving line search minimizes
 the weighted residual; an excess-weighted-centroid start keeps the solver
-seed-free and reproducible. Inverting the normal matrix yields approximate
-positional and intensity standard deviations, so a reported fix always ships
-with the precision that justifies it.
+seed-free and reproducible. Because the sweep's median-filtered background is
+itself contaminated near a bright source, the flat background `B` is fitted as
+a fourth parameter rather than held at the map's mean. Inverting the normal
+matrix yields approximate positional and intensity standard deviations, so a
+reported fix always ships with the precision that justifies it.
 
 ## Results — FABERGE: measured outcomes, headline numbers, and what they establish
 
@@ -204,8 +206,8 @@ transcribed by hand.
 | Varnish dating (depth) | fresh coat rejected in 32/32 realizations; century-old surface scatters by 54.4 years |
 | Cover logistics | cost 780 unit-min, makespan 260 min, slack 140 min |
 | Rolling stock (depth) | 2 trainsets over 5 successor links, 100 deadhead min |
-| Concealment sweep | flagged hotspot@3,4, royal_egg, worst hotspot@3,4 |
-| Source localization (depth) | position error 0.066 m, positional std 0.102 m |
+| Concealment sweep | flagged hotspot@6,8, royal_egg, worst hotspot@6,8 |
+| Source localization (depth) | position error 0.046 m, positional std 0.061 m |
 
 The table collapses the six pipelines into one line each; the sections below
 read each result against its own measured uncertainty, which the table does not
@@ -350,7 +352,7 @@ matching, that tie the cover to the routed plan.
 
 The 100-detector sweep, laid out as a
 10×10 lattice, flags
-hotspot@3,4, royal_egg. The fused report ranks hotspot@3,4
+hotspot@6,8, royal_egg. The fused report ranks hotspot@6,8
 highest across 4 screened containers, confirming a
 dense sample egg as a flagged mass anomaly — the Fabergé-egg signature of a
 small, dense concealed core. The sweep figure renders the radiation count map
@@ -361,24 +363,24 @@ with the detected hotspot.
 ### Source localization (sweep depth)
 
 Weighted Gauss–Newton localization on the same sweep data recovers the
-concealed source to within **0.066 m** of its true
-position in 11 iterations, estimating an intensity
-of 501.1 and a weighted residual of
-28.664 (converged: True). The
+concealed source to within **0.046 m** of its true
+position in 6 iterations, estimating an intensity
+of 842.4 and a weighted residual of
+10.781 (converged: True). The
 fit's own approximate positional standard deviation is
-0.102 m, so the achieved error is reported against the
+0.061 m, so the achieved error is reported against the
 precision the detector geometry supports rather than in isolation. The sweep
 therefore both flags the device and fixes where it sits.
 
-The intensity estimate is a different matter and should not be read as a
-calibrated activity. Against a true emitter strength of
-800 the fit returns
-501.1 — a substantial underestimate, while the position
-is recovered to centimetres. This is expected rather than anomalous:
-intensity, standoff, and the background level trade off against one another in
-an inverse-square fit, so the radial scale is poorly constrained by a
-single-plane lattice even when the centroid is sharp. The operational claim is
-therefore *where the source is*, not *how strong it is*.
+The intensity estimate is conditional on the assumed detector standoff, which
+is taken from the lattice rather than fitted. Against a true emitter strength
+of 800 the fit returns
+842.4. That recovery depends on fitting the flat
+background as a fourth free parameter: the median-filtered sweep background is
+elevated near the bright source, and treating its mean as an exact baseline
+would absorb that contamination and bias the intensity low. The operational
+claim is therefore *where the source is*; the intensity is meaningful only
+under the known-standoff model.
 
 ## Conclusion — FABERGE: findings, verdict, and what the mission establishes
 
@@ -404,9 +406,9 @@ that the circus schedule needs 2 trainsets, and two
 explicit cross-pipeline checks — every routed leg scheduled, the fleet at least
 as large as the trains the flow needs — connect that fleet to the routed plan.
 Weighted Gauss–Newton localization converts the sweep's alarm into a position
-fixed to 0.066 m, against the positional standard
-deviation the geometry supports, while leaving the source intensity
-uncalibrated.
+fixed to 0.046 m, against the positional standard
+deviation the geometry supports, and recovers the emitter strength once the
+contaminated background estimate is fitted rather than assumed.
 
 What holds across all 6 pipelines is narrower than
 mutual confirmation and more defensible: the forgery screen exposes the modern
@@ -425,7 +427,7 @@ uncertainty has been measured rather than assumed.
 
 ## Experimental Setup — FABERGE: canonical scenarios, parameters, and configuration
 
-All experiments are configured through `docs/manuscript/config.yaml` and the module
+All experiments are configured through `manuscript/config.yaml` and the module
 constants in `src/octopussy/`. The pipeline is deterministic: every random
 draw comes from `numpy.random.default_rng(seed)` with seed 7.
 
@@ -449,7 +451,7 @@ on the next render.
 
 ### Environment
 
-Environment used for this report: Python 3.14.6. No generation
+Environment used for this report: Python 3.15.2. No generation
 timestamp is recorded: a wall-clock stamp used to be injected here and written
 into `output/data/manuscript_variables.json`, which made two regenerations
 differ and falsified the byte-identity claim in the reproducibility section.
@@ -559,12 +561,13 @@ These limits follow and should be read with the results:
  field with no scattering, no attenuation through cargo, and no
  energy-resolved spectroscopy — the discriminants a real portal monitor
  depends on most.
-- **Localized intensity is not calibrated activity.** As the results show, the
- fit recovers position to centimetres while substantially underestimating
- emitter strength: intensity, standoff, and background trade off in an
- inverse-square model, and a single-plane detector lattice constrains the
- radial scale weakly. Read the localization output as a position, not as a
- source-strength measurement.
+- **Localized intensity is conditional on the assumed standoff.** The solver
+ fits the flat background as a fourth parameter, which removes the bias from
+ the contaminated median-filtered background map, but the detector elevation
+ is taken from the lattice rather than estimated. A mis-specified standoff
+ would rescale the recovered intensity even when the position stays sharp.
+ Read the localization output primarily as a position, and its intensity as
+ conditional on the known-standoff model.
 
 ### Related work
 

@@ -333,7 +333,7 @@ lesson this package records for the rest of the fleet.
 - **Codename**: SILVA
 - **Package version**: 0.1.0 · mission version 0.1.0
 - **Deterministic seed**: 11
-- **Python**: 3.14.6 · build date 2026-08-04 (declared in
+- **Python**: 3.14.10 · build date 2026-08-04 (declared in
  `docs/manuscript/config.yaml`, not read from the clock)
 
 ### Scenario configuration
@@ -410,7 +410,7 @@ interpreter changes exactly that one field.
 | Byte-identical regeneration | `tests/test_manuscript_variables.py::TestRegenerationIsByteIdentical` | two full runs of the generator script, with real time passing between them, write byte-identical artifact trees, and no artifact contains a wall-clock instant |
 | No mocks | `rg -n 'MagicMock\|mocker\.patch\|unittest\.mock\|create_autospec' tests/` | no mock framework anywhere in the suite |
 | Protocol purity | `tests/test_mission.py::TestPureCoreIsolation` | a fresh subprocess importing every domain module leaves `bond_api` out of `sys.modules` |
-| Lint / types | `uv run ruff check src/ scripts/` · `uv run mypy src/` | style and type cleanliness on shipped code |
+| Lint / types | `uv run ruff check src/ scripts/ tests/` · `uv run mypy src/ scripts/` | style and type cleanliness on shipped code and tests |
 | Lineage | `rg -n "template[_]code_project".` | no exemplar strings outside docs that explain the lineage |
 
 Rather than quoting a coverage percentage that would go stale the moment a line

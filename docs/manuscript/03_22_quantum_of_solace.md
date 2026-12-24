@@ -8,7 +8,7 @@ resource cartels, hydrology
 
 ## Abstract — QUANTUM: mission summary
 
-**Quantum of Solace: QUANTUM — Special-Agent Mission Software** (mission codename **QUANTUM**) is special-agent mission software for the 2008 film *Quantum of Solace*. It models the film's central threat — a shadow cartel whose leverage rests on controlling water and the logistics around scarce commodities — as six deterministic, real-data mathematical systems: 1. **Desert hydrology** — a water network under evaporation, solved with shortest-effort Dijkstra routing and Edmonds–Karp maximum flow (total aquifer yield **80.0** units/period over 5 nodes and 6 routes, of which 80.0 units/period can be routed to settlements); 2. **Water-rights cartel** — reservoir operation and the leverage a cartel gains by withholding downstream releases: controlling 2 of 3 dams (66.7% of the fleet) withholds **25.6%** of the demand the fleet exists to serve — a leverage-to-ownership ratio of 0.38; 3. **Commodity-cartel graph** — multi-resource market concentration via the Herfindahl–Hirschman index (aggregate **3925.0** points across copper, grain, lithium, water, a highly concentrated portfolio); 4. **Water scarcity pricing** — linear-demand economics showing the cartel's cut raises the price from 46.5 to 64.4 and collects a scarcity rent of 2549.6; 5. **Aqueduct interdiction** — 4 of the 6 routes are critical and 2 are redundant; the *mean* retention across single cuts is 0.917 while the single worst cut retains 0.750, and 3 greedy cuts remove 56.2% of delivery; 6. **Cooperative power** — exact Shapley values over the commodity portfolio, with quantum holding the largest share. The package is a BOND-suite film: a pure domain core ships with a thin `bond_api` ``MissionProvider`` adapter, and every number reported is computed, never hand-authored. Keywords navigable for this mission: water-rights cartel, desert hydrology, commodity-cartel graph, herfindahl-hirschman concentration, maximum flow, reservoir leverage, water scarcity pricing, network interdiction, shapley value, deterministic mission software.
+**Quantum of Solace: QUANTUM — Special-Agent Mission Software** (mission codename **QUANTUM**) is special-agent mission software for the 2008 film *Quantum of Solace*. It models the film's central threat — a shadow cartel whose leverage rests on controlling water and the logistics around scarce commodities — as six deterministic, real-data mathematical systems: 1. **Desert hydrology** — a water network under evaporation, solved with shortest-effort Dijkstra routing and Edmonds–Karp maximum flow (total aquifer yield **80.0** units/period over 5 nodes and 6 routes, of which 80.0 units/period can be routed to settlements); 2. **Water-rights cartel** — reservoir operation and the leverage a cartel gains by withholding downstream releases: controlling 2 of 3 dams (66.7% of the fleet) withholds **25.1%** of the demand the fleet exists to serve — a leverage-to-ownership ratio of 0.38; 3. **Commodity-cartel graph** — multi-resource market concentration via the Herfindahl–Hirschman index (aggregate **3925.0** points across copper, grain, lithium, water, a highly concentrated portfolio); 4. **Water scarcity pricing** — linear-demand economics showing the cartel's cut raises the price from 46.8 to 64.4 and collects a scarcity rent of 2508.5; 5. **Aqueduct interdiction** — 4 of the 6 routes are critical and 2 are redundant; the *mean* retention across single cuts is 0.917 while the single worst cut retains 0.750, and 3 greedy cuts remove 56.2% of delivery; 6. **Cooperative power** — exact Shapley values over the commodity portfolio, with quantum holding the largest share. The package is a BOND-suite film: a pure domain core ships with a thin `bond_api` ``MissionProvider`` adapter, and every number reported is computed, never hand-authored. Keywords navigable for this mission: water-rights cartel, desert hydrology, commodity-cartel graph, herfindahl-hirschman concentration, maximum flow, reservoir leverage, water scarcity pricing, network interdiction, shapley value, deterministic mission software.
 
 ## Introduction — QUANTUM: mission framing, the operational problem, and how to read this chapter
 
@@ -231,16 +231,16 @@ an upper bound on delivered volume, and this manuscript does not claim otherwise
 With a 50% restriction on the
 2 dams it controls out of a fleet of
 3, the cartel achieves an aggregate leverage of
-**0.256** over the 12-period horizon: it
-withholds 858.8 units against a horizon demand of
-3360.0, or 25.6% of everything the
+**0.251** over the 12-period horizon: it
+withholds 845.0 units against a horizon demand of
+3360.0, or 25.1% of everything the
 fleet was there to serve. Both sides of that ratio are horizon volumes, so the
 figure is a genuine share and does not inflate with the length of the
 simulation.
 
 That leverage is *smaller* than the holding that produces it, and the
 measurement says so plainly: the cartel holds 66.7% of the
-fleet by dam count and converts it into 25.6% of horizon
+fleet by dam count and converts it into 25.1% of horizon
 demand withheld, a leverage-to-ownership ratio of
 0.38. Two mechanics account for the shortfall:
 the cartel withholds only 50% of each controlled dam's
@@ -273,22 +273,22 @@ it rather than assuming its sign. This section prices
 the **dam fleet's** mean per-period release, not the hydrology network's routed
 volume — the two models describe different assets and their units are not
 interchangeable (§1 reports the network at 80.0
-units/period). Cutting that release from 214.1 to
+units/period). Cutting that release from 212.9 to
 142.5 units/period drives the water price from
-**46.5** to **64.4** — a 38.5% rise.
-Demand is inelastic at that baseline (point elasticity 0.869,
+**46.8** to **64.4** — a 37.6% rise.
+Demand is inelastic at that baseline (point elasticity 0.879,
 below the unit-elastic value of 1), so the proportional price rise exceeds the
 proportional volume cut — by the reciprocal of the elasticity, not by an
 unbounded multiple. The cartel collects a scarcity rent of
-**2549.6** on the reduced volume — the price premium times the
+**2508.5** on the reduced volume — the price premium times the
 volume still sold.
 
 That rent is not a rise in takings, and the assessment measures the difference
 rather than gesturing at it. Revenue on this demand curve peaks at
 200.0 units, and the cut runs from
-214.1 straight past that peak down to
+212.9 straight past that peak down to
 142.5, so gross revenue falls from
-9950.5 to 9173.4. Inelastic demand
+9958.3 to 9173.4. Inelastic demand
 makes a *marginal* withholding lucrative; a cut this deep overshoots. The
 coercive value of the squeeze here is the price shock imposed on buyers, not a
 larger cheque for the seller. Even without withholding, the
@@ -346,11 +346,11 @@ The headline result is that leverage is *systemic and convertible*: a cartel
 holding 2 of 3 dams
 (66.7% of the fleet) and a lead in high-value commodities
 exerts simultaneous influence over downstream demand
-(25.6% of the fleet's horizon demand withheld), over
+(25.1% of the fleet's horizon demand withheld), over
 market concentration (a highly concentrated portfolio at 3925.0
-points), over price (a 38.5% scarcity-price rise and a scarcity rent
-of 2549.6, though gross revenue falls from
-9950.5 to 9173.4 because the cut
+points), over price (a 37.6% scarcity-price rise and a scarcity rent
+of 2508.5, though gross revenue falls from
+9958.3 to 9173.4 because the cut
 overshoots the revenue peak), and over the network
 (4 of 6 routes critical, mean
 single-cut retention 0.917, worst-case retention
@@ -360,7 +360,7 @@ concentrates in the leading actor.
 
 What the measurements do *not* show is a leverage multiplier. On this fleet the
 holding converts at a ratio of 0.38 —
-66.7% of the dams yields 25.6% of
+66.7% of the dams yields 25.1% of
 horizon demand withheld, so the converted share is *below* the ownership share,
 not above it. The coercive power documented here is breadth — demand,
 concentration, price and network yielding at once — rather than amplification
@@ -374,13 +374,13 @@ manuscript is hand-authored; a test fails if one appears.
 
 ## Experimental Setup — QUANTUM: canonical scenarios, parameters, and configuration
 
-This package is a BOND-suite film repository with a `src/` layout, a local-only
-git working tree, and a line-and-branch coverage floor enforced on `src/` by
-the package's own pytest gate.
+This package is a BOND-suite film repository with a `src/` layout, its own git
+repository, and a line-and-branch coverage floor enforced on `src/` by the
+package's own pytest gate.
 
 ### Software environment
 
-* Python 3.14 (the project pins `requires-python >= 3.10`)
+* Python 3.15 (the project pins `requires-python >= 3.10`)
 * `numpy`, `matplotlib`, `pyyaml` as runtime dependencies
 * `bond-api` (the frozen protocol) as a path dependency
 * `pytest`, `pytest-cov`, `mypy`, `ruff` as dev dependencies
@@ -409,7 +409,7 @@ back out of the running assessment, not a number transcribed into prose:
  `a = 100` and slope `b = 0.25`, at a constant
  marginal delivery cost of 10. Baseline and restricted
  supply are *measured* from the dam-fleet simulation
- (214.1 → 142.5 units/period), not
+ (212.9 → 142.5 units/period), not
  assumed.
 * `default_weights` — canonical Shapley commodity weights
  (copper 1, grain 1, lithium 2, water 3) over the diminishing-returns control value function.

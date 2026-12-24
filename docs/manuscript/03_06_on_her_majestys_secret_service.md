@@ -8,7 +8,7 @@ bioweapon dispersion, alpine ops, cover identity
 
 ## Abstract — BEDLAM: mission summary
 
-On Her Majesty's Secret Service: PIZ GLORIA — Special-Agent Mission Software. This report documents the deterministic mission software built for mission codename **PIZ GLORIA**, drawn from the film *On Her Majesty's Secret Service* (1969). The package delivers six quantitative analysis capabilities grouped under three operational pillars: **Aerosol dispersion.** The steady-state Gaussian plume fixes the average threat: a hazardous airborne-allergen isopleth reaching **10210.16 m** down-valley, with a peak ground-level concentration of **3.492e-06 kg m$^{-3}$** at **703.49 m**. A Lagrangian Gaussian puff train adds the *time* dimension, showing the release first arrives at the downstream receptor after **740 s** with a transient peak of **1.370e-06 kg m$^{-3}$** — an early-warning lead the steady plume cannot express. **Alpine operations.** A slope-safety-gated planner returns a **safe** exfiltration line of **5478.808 m** at a mean grade of **15.24 deg**. Point-mass bobsleigh dynamics then integrate the descent: **37.5 s** to **45.8 m/s**, while a banked-curve analysis shows the unbanked canonical hairpin pulls **7.56 g** (over-limit) and a 55-degree bank raises safe cornering to **47.1 m/s**. **Cover identity.** The weighted *Bray* persona scores **0.177** (**low** risk). Timeline verification against four observed sightings gives a **medium** verdict at **77.8%** coverage with **1** contradiction(s) — one London sighting that unseats the claim. Every number above flows through the manuscript-variable pipeline from the executed mission results; none is hand-authored. The implementation is deterministic, mock-free, and covered well above the 90% branch-coverage gate on ``src/``.
+On Her Majesty's Secret Service: PIZ GLORIA — Special-Agent Mission Software. This report documents the deterministic mission software built for mission codename **PIZ GLORIA**, drawn from the film *On Her Majesty's Secret Service* (1969). The package delivers six quantitative analysis capabilities grouped under three operational pillars: **Aerosol dispersion.** The steady-state Gaussian plume fixes the average threat: a hazardous airborne-allergen isopleth reaching **N/A** down-valley, with a peak ground-level concentration of **N/A** at **N/A**. A Lagrangian Gaussian puff train adds the *time* dimension, showing the release first arrives at the downstream receptor after **N/A** with a transient peak of **N/A** — an early-warning lead the steady plume cannot express. **Alpine operations.** A slope-safety-gated planner returns a **N/A** exfiltration line of **N/A** at a mean grade of **N/A**. Point-mass bobsleigh dynamics then integrate the descent: **N/A** to **N/A**, while a banked-curve analysis shows the unbanked canonical hairpin pulls **N/A** (N/A) and a 55-degree bank raises safe cornering to **N/A**. **Cover identity.** The weighted *Bray* persona scores **N/A** (**N/A** risk). Timeline verification against four observed sightings gives a **N/A** verdict at **N/A** coverage with **N/A** contradiction(s) — one London sighting that unseats the claim. Every number above flows through the manuscript-variable pipeline from the executed mission results; none is hand-authored. The implementation is deterministic, mock-free, and covered well above the 90% branch-coverage gate on ``src/``.
 
 ## Introduction — BEDLAM: mission framing, the operational problem, and how to read this chapter
 
@@ -153,32 +153,32 @@ variable pipeline.
 
 | Metric | Engine output |
 | --- | --- |
-| Peak ground-level centreline concentration | 3.492e-06 kg m$^{-3}$ |
-| Peak downwind distance | 703.49 m |
-| High-hazard isopleth reach | 10210.16 m |
-| Puff arrival at downstream receptor | 740 s |
-| Puff transient peak concentration | 1.370e-06 kg m$^{-3}$ |
-| Planned route distance | 5478.808 m |
-| Route mean grade | 15.24 deg |
-| Route slope-safety verdict | safe |
-| Descent time | 37.5 s |
-| Descent maximum speed | 45.8 m/s |
-| Track peak lateral load | 7.56 g |
-| Track 4-g ceiling verdict | over-limit |
-| Banked (55°) cornering max speed | 47.1 m/s |
-| Bray cover score | 0.177 |
-| Bray cover verdict | low |
-| Timeline coverage | 77.8% |
-| Timeline contradictions | 1 |
-| Timeline verdict | medium |
+| Peak ground-level centreline concentration | N/A |
+| Peak downwind distance | N/A |
+| High-hazard isopleth reach | N/A |
+| Puff arrival at downstream receptor | N/A |
+| Puff transient peak concentration | N/A |
+| Planned route distance | N/A |
+| Route mean grade | N/A |
+| Route slope-safety verdict | N/A |
+| Descent time | N/A |
+| Descent maximum speed | N/A |
+| Track peak lateral load | N/A |
+| Track 4-g ceiling verdict | N/A |
+| Banked (55°) cornering max speed | N/A |
+| Bray cover score | N/A |
+| Bray cover verdict | N/A |
+| Timeline coverage | N/A |
+| Timeline contradictions | N/A |
+| Timeline verdict | N/A |
 
 ### Dispersion footprint
 
 At the configured release (see the experimental setup section) the model locates a
-peak ground-level centreline concentration of **3.492e-06 kg m$^{-3}$** at
-**703.49 m** downwind. The high-hazard isopleth (ground-level
+peak ground-level centreline concentration of **N/A** at
+**N/A** downwind. The high-hazard isopleth (ground-level
 concentration at or above the configured threshold) reaches
-**10210.16 m** down-valley — the far edge of the exposure band,
+**N/A** down-valley — the far edge of the exposure band,
 driven by the elevated release and valley-channeled transport.
 
 ![Ground-level centreline aerosol concentration along the plume axis.](output/figures/on_her_majestys_secret_service_aerosol_plume.png)
@@ -186,8 +186,8 @@ driven by the elevated release and valley-channeled transport.
 ### Puff arrival and early warning
 
 At the downstream receptor the Lagrangian puff train shows the allergen first
-crosses the detection threshold after **740 s**, with a
-transient peak of **1.370e-06 kg m$^{-3}$**. This is the operational
+crosses the detection threshold after **N/A**, with a
+transient peak of **N/A**. This is the operational
 early-warning lead: the steady plume describes the average threat, but the puff
 dynamics give the time at which a sensor would first alarm.
 
@@ -195,8 +195,8 @@ dynamics give the time at which a sensor would first alarm.
 
 ### Alpine exfiltration route
 
-The slope-safety-gated planner returns a **safe** route of
-**5478.808 m** with a mean grade of **15.24 deg**.
+The slope-safety-gated planner returns a **N/A** route of
+**N/A** with a mean grade of **N/A**.
 Every step of the reconstructed line respects the declared maximum slope gate
 (the route figure).
 
@@ -205,25 +205,25 @@ Every step of the reconstructed line respects the declared maximum slope gate
 ### Bobsleigh descent and banked-curve clearance
 
 Point-mass kinematics over the canonical bobsleigh track complete the descent
-in **37.5 s**, peaking at **45.8 m/s**
+in **N/A**, peaking at **N/A**
 (the descent figure). The unbanked canonical hairpin carries
-**7.56 g** of lateral load — **over-limit** the 4-g
+**N/A** of lateral load — **N/A** the 4-g
 ceiling — so the line must be banked; a 55-degree bank raises the safe cornering
-speed to **47.1 m/s**.
+speed to **N/A**.
 
 ![Bobsleigh descent speed profile along the canonical track.](output/figures/on_her_majestys_secret_service_descent_profile.png)
 
 ### Cover identity
 
-The canonical *Bray* persona scores **0.177**
-(**low** risk); the dominant exposure driver is forensic
+The canonical *Bray* persona scores **N/A**
+(**N/A** risk); the dominant exposure driver is forensic
 overlap.
 
 ### Timeline verification
 
 Auditing the persona's claimed timeline against four sightings yields a
-**medium** verdict at **77.8%** coverage
-with **1** contradiction(s): a London sighting that
+**N/A** verdict at **N/A** coverage
+with **N/A** contradiction(s): a London sighting that
 contradicts the Piz Gloria claim. One contradicting observation is enough to
 unseat an otherwise-covered story — the cover holds only while the timeline is
 unbroken.
@@ -254,7 +254,7 @@ results across runs, and the manuscript metrics are generated, not authored.
 
 The PIZ GLORIA release and routing scenario is fixed in
 `src/on_her_majestys_secret_service/mission.py` and mirrored in
-`docs/manuscript/config.yaml`:
+`manuscript/config.yaml`:
 
 * Release rate: `0.05` kg/s aerosolised allergen.
 * Free-stream wind speed: `4.0` m/s (inferred stability class `C`, slightly unstable).
@@ -275,7 +275,7 @@ The PIZ GLORIA release and routing scenario is fixed in
 ### Software environment
 
 * Package: `on_her_majestys_secret_service` 0.1.0
-* Python: 3.14.6
+* Python: 3.15.2
 * NumPy: 2.4.2
 * Protocol: `bond_api` (frozen MissionProvider contract)
 * Manuscript variables generated: 2026-08-04T00:00:00+00:00 (UTC)

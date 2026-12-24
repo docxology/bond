@@ -515,7 +515,7 @@ size, figure count), so neither source can drift from the code.
 
 ### Software environment
 
-- Python `>=3.10` — the declared supported range. The artifacts do
+- Python `>=3.11` — the declared supported range. The artifacts do
  not record which interpreter within that range produced them, which is what
  keeps them byte-identical across it.
 - numpy and matplotlib for computation and rendering
@@ -553,7 +553,7 @@ Every artifact in this project is deterministic by construction:
  committed `paper.date` in `docs/manuscript/config.yaml`; edit that file to change
  it, and it is otherwise fixed.
 - **No interpreter state either.** The declared Python range is
- `>=3.10` — the committed `paper.python_requires`, held equal to
+ `>=3.11` — the committed `paper.python_requires`, held equal to
  `requires-python` in `pyproject.toml` by test. The token map introspects
  nothing about the machine that ran it.
 - **Live computation.** Manuscript metrics are recomputed from the domain core

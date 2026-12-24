@@ -30,7 +30,7 @@ Two design commitments shape everything that follows. First, **thinness**: argum
 
 That tuple, `COMMANDS`, is the single source of the command surface: it drives help ordering, the manuscript token above, and the ledger row that the test suite re-derives. Two sibling tuples do the same job for the rest of the surface — `JSON_COMMANDS` (list, status, missions, whois) names the commands accepting `--json`, and `DEPENDENCY_LAYERS` names the 4 built siblings (bond-utilities, bond-api, bond-coordinator, bond-orchestrator) in dependency order. No count in this manuscript is written by hand; each is derived from the tuple or registry it describes.
 
-`load_film(slug)` uses the FROZEN `bond_api.discovery.load_provider` contract, searching the fleet directory (`projects/working/bond/<slug>/src`) and bond-api's reference `films/` directory, so a single code path serves both the 27 built films and the reference film. Only directories that exist are passed to discovery, because the contract validates every search path it is given. A missing or malformed film raises a `CliError`, which the CLI turns into exit code 1.
+`load_film(slug)` uses the FROZEN `bond_api.discovery.load_provider` contract, searching the fleet directories (`<bond root>/bond-<slug>/src` and `<bond root>/<slug>/src`) and bond-api's reference `films/` directory, so a single code path serves both the 27 built films and the reference film. Only directories that exist are passed to discovery, because the contract validates every search path it is given. A missing or malformed film raises a `CliError`, which the CLI turns into exit code 1.
 
 ### Per-command delegation
 
@@ -101,7 +101,7 @@ Because every command delegates to a frozen, deterministic layer and prints cano
 
 ### Verification
 
-The suite is zero-mock: real providers, real importable film packages written to temporary directories, real gate manifests, and real subprocess invocations of the `scripts/` entry points. The live test count and the measured `src/` coverage percentage are recorded in `docs/_generated/COUNTS.md` and re-measured by the gate `uv run pytest tests/ --cov=src --cov-fail-under=90`; this manuscript deliberately quotes neither figure, so no prose here can go stale against the measurement. Every count it does quote — commands, JSON commands, layers, films, missions — is injected from the registry that defines it, and `data/claim_ledger.yaml` records the same values with their sources, re-derived on every test run.
+The suite is zero-mock: real providers, real importable film packages written to temporary directories, real gate manifests, and real subprocess invocations of the `scripts/` entry points. Dated test and coverage evidence lives in `docs/_generated/COUNTS.md`. The manuscript reports registry-derived quantities separately. Every count it does quote — commands, JSON commands, layers, films, missions — is injected from the registry that defines it, and `data/claim_ledger.yaml` records the same values with their sources, re-derived on every test run.
 
 Two of the claims above are not established by coverage and are therefore pinned by dedicated mutation-checked tests. The exit-code contract (0 iff the underlying execute/debrief/run passed) is implemented as a conditional expression, for which coverage.py emits no branch arc: replacing all three with an unconditional `return 0` left the entire suite green, because no test drove a *failing* mission. It is now driven by real film packages whose `execute` genuinely reports failure, each paired with a passing positive control. The sorted-JSON-keys contract was similarly invisible, since every assertion parsed the output back into a dictionary and discarded key order; it is now asserted against the raw emitted text with each handler's literal construction order pinned, so the assertion cannot pass by coincidence. Both tests were validated by applying the corresponding mutation to `dispatch.py` and confirming they go red; the mutation table is recorded alongside the measurement in `docs/_generated/COUNTS.md`.
 
@@ -137,37 +137,66 @@ The design bet is that a front door earns its keep by being boring. Every capabi
 
 ## Experimental Setup — THE FRONT DOOR: canonical scenarios, parameters, and configuration
 
-- **Runtime.** Python ≥3.10; the 4 built layers (bond-utilities, bond-api, bond-coordinator, bond-orchestrator) wired via `[tool.uv.sources]` path sources, plus NumPy (film providers load it at import time) and PyYAML (manuscript config).
+- **Runtime.** Python ≥3.11; the 4 built layers (bond-utilities, bond-api, bond-coordinator, bond-orchestrator) wired via `[tool.uv.sources]` path sources, plus NumPy (used by some providers) and PyYAML (manuscript config).
 - **Entry points.** Console script `bond` (`bond = "bond_cli.dispatch:main"`) and the thin `scripts/bond.py` bootstrap — identical dispatch, both returning the same exit codes. Both are exercised: the console script by a subprocess smoke test that asserts its stdout/exit code equal the bootstrap's, the bootstrap by the `test_scripts_smoke.py` suite.
-- **Film discovery.** `bond_api.discovery.load_provider` over `<slug>/src` (fleet layout) and `bond-api/films` (reference layout), FROZEN contract; only existing directories are offered to it.
+- **Film discovery.** `bond_api.discovery.load_provider` over `<bond root>/bond-<slug>/src` and `<bond root>/<slug>/src` (fleet layouts) and `bond-api/films` (reference layout), FROZEN contract; only existing directories are offered to it.
 - **Mission execution.** `bond_orchestrator.runner.MissionRunner` over real film adapters, with the orchestrator's built-in deterministic provider as fallback for films not yet built on disk.
 - **Measured fleet state.** The aggregate gate manifest at `<bond root>/output/aggregate/gate_manifest.json`, written by the fleet gate runner. Absent, unreadable, or malformed ⇒ registry-only reporting; the tests pin this path at a temporary file so no result depends on whether the workspace currently holds a manifest.
 - **Output layer.** `src/bond_cli/table.py::format_table` for color-safe aligned tables (no ANSI); JSON output follows RFC 8259 [@rfc8259], is key-sorted, and never embeds wall-clock values.
 - **Token hydration.** `scripts/z_generate_manuscript_variables.py` → `src/bond_cli/manuscript_variables.py` → `output/variables/manuscript_variables.json`; identity from `docs/manuscript/config.yaml`, counts from the live registries.
 - **Toolchain** (dev extras): `pytest`, `pytest-cov`, `ruff`, `mypy`, `types-PyYAML`.
-- **Gates.** `uv run pytest tests/ --cov=src --cov-fail-under=90` (line + branch), `uv run ruff check src/ scripts/ tests/`, `uv run ruff format --check src/ scripts/ tests/`, `uv run mypy src/ scripts/`. Measured results are recorded in `docs/_generated/COUNTS.md`, not in this prose.
+- **Gates.** The full suite carries a line and branch coverage gate. `uv run ruff check src/ scripts/ tests/`, `uv run ruff format --check src/ scripts/ tests/`, `uv run mypy src/ scripts/`. Measured results are recorded in `docs/_generated/COUNTS.md`, not in this prose.
 - **Tests.** Real subprocess CLI smoke against the real packages plus in-process dispatch tests against real deterministic film providers and real temporary film packages; zero mocks.
 
 ## Reproducibility — THE FRONT DOOR: verification gates, deterministic regeneration, and artifacts
 
-bond-cli inherits the fleet's determinism guarantees and adds a few of its own:
+bond-cli derives package and fleet surface counts from the
+configured sources. The token producer prefers
+`docs/manuscript/config.yaml` and probes `manuscript/config.yaml` if the
+first path is absent. It uses the package defaults for unavailable or
+invalid identity and version fields. Counts come from the CLI declarations,
+coordinator roster, and orchestrator mission registry. The claim ledger
+records the symbols behind those counts, and the ledger test compares the
+stored values with the same sources.
 
-- **Delegation, not duplication.** Every command calls a built layer; there is no second implementation to drift from the source of truth.
-- **Frozen discovery.** Films are located through the FROZEN `bond_api` contract; output uses canonical ordering (roster order, sorted JSON keys per RFC 8259 [@rfc8259]).
-- **Fixed seeds.** Film providers are deterministic; `bond run` reproduces an identical consolidated debrief for an unchanged fleet.
-- **No wall-clock in persisted artifacts.** The CLI writes nothing time-based to files, the `--json` snapshots carry no `generated_at` field (a test asserts its absence), and the manuscript token map embeds no timestamps.
-- **No hand-authored numbers.** Every quantity in this manuscript is an injected token generated by `src/bond_cli/manuscript_variables.py` from the registry that defines it — `COMMANDS`, `JSON_COMMANDS`, and `DEPENDENCY_LAYERS` in `dispatch`, the coordinator `ROSTER`, and the orchestrator's mission registry. `data/claim_ledger.yaml` records the same values alongside the symbol each is derived from, and the test suite re-derives every ledger row from that symbol, so a stale number fails the gate instead of shipping. Measured evidence that changes with each run — test count and coverage % — is written only to `docs/_generated/COUNTS.md`.
-- **Environment-independent tests.** The fleet's aggregate gate manifest lives outside this package and appears or disappears as the fleet gate runs; every test that depends on it pins `dispatch.GATE_MANIFEST` at a temporary file, so the suite's result and its branch coverage do not move with the workspace's state.
-- **Tests as evidence.** The suite runs real subprocess invocations against the real packages and asserts byte-stable command output wherever the layers beneath are deterministic. In particular, `status --json` and `roster-export` are each invoked twice in separate subprocesses and asserted byte-identical, binding the repeatability claim to a test rather than to inspection; and the installed `bond` console script is exercised in a subprocess and its stdout/exit code asserted equal to the `scripts/bond.py` bootstrap, so the declared `pyproject.toml` entry point cannot silently rot.
+### Inputs and repeatability
 
-To reproduce the whole surface from a clean checkout:
+Status reconciliation reads the aggregate manifest at
+`output/aggregate/gate_manifest.json` under the fleet root, which may be
+outside the package checkout. With the file absent, the command reports
+the registry view. The reader indexes the manifest's `packages` rows by
+their `package` field. Matching rows update the registry view. Registry
+entries without matching rows retain their original records. The reported
+status can therefore change when the manifest changes. Branch-specific
+in-process tests point the manifest at temporary files or absent paths.
 
-```bash
-uv sync --extra dev
-uv run pytest tests/ --cov=src --cov-fail-under=90
-uv run python scripts/z_generate_manuscript_variables.py
-uv run python scripts/bond.py status --json
+The subprocess smoke tests run from the project root. They compare
+`status --json` and `roster-export` output bytes across unchanged inputs at
+that location, including any manifest visible to those subprocesses.
+A separate status test checks the absence of `generated_at`. The
+installed console entry point and the script bootstrap are compared
+for stdout and exit status on the same `list` invocation. These
+assertions establish repeatability for the exercised fixtures.
+
+### Verification
+
+Use the [scoped package checks](https://github.com/docxology/bond-cli/blob/04976d1e9a7e77ebfb7aa3070e83cfed3ce063d7/docs/standalone.md#verify-the-package)
+for manuscript, manifest, subprocess and vendoring verification. From
+the checkout, generate the token artifact with the locked environment.
+
+```sh
+uv sync --locked --extra dev
+uv run --no-sync python scripts/z_generate_manuscript_variables.py
 ```
+
+The producer writes `output/variables/manuscript_variables.json`.
+The pinned renderer resolves the numbered source sections into
+`output/manuscript/`. Its validation uses the evaluation plan and
+committed source for provenance, with reports under `output/reports/`.
+The [testing guide](https://github.com/docxology/bond-cli/blob/04976d1e9a7e77ebfb7aa3070e83cfed3ce063d7/docs/testing_philosophy.md#coverage)
+documents the separate coverage-enabled run and the provenance to retain.
+The [rendering guide](https://github.com/docxology/bond-cli/blob/04976d1e9a7e77ebfb7aa3070e83cfed3ce063d7/docs/rendering.md)
+defines the pinned Template reader procedure.
 
 ## Scope and Related Work — THE FRONT DOOR: boundaries, positioning, and relationship to the literature
 
