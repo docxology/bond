@@ -8,7 +8,7 @@ identity replacement, extreme-environment ops
 
 ## Abstract — ICARUS: mission summary
 
-Die Another Day: ICARUS — Special-Agent Mission Software (mission codename **ICARUS**) is a special-agent mission-software package built for the BOND film suite. It implements 6 mission concepts as pure, deterministic algorithms: Biometric Identity-Replacement Detection, DNA Sequence Identity Verification, Ice-Palace Thermal Operations, Cold-Water Hypothermia Risk, Ice-Structure Integrity, Orbital Mirror Targeting. The identity layer screens an operative on two complementary signals. The biometric module enrols a Gaussian baseline and flags gene-therapy-grade trait drift via the Mahalanobis distance against a chi-square threshold: the replaced probe scores 41.42 against a 22.46 threshold while a fresh out-of-sample operative scores 10.97 and clears. The sequence module verifies a 1500-base DNA read by Levenshtein edit distance, k-mer fingerprint similarity, and contiguous edit-block detection; fingerprint similarity alone does not separate the probes, but a 12-base coherent substitution block does. The extreme-environment layer plans the ice-palace theatre: a 467.1-second Newton-cooling exposure ceiling covered by 4 rotating squads, a cold-water rescue that reaches the operative 1602.1 s before the severe stage in 10 C water, and an ice-structure check that passes its 1.17 load safety factor while failing its thermal-gradient case. The orbital-mirror module propagates an 7200-km circular orbit, solves the mirror reflection law, and finds 300 s of feasible targeting at a peak focused flux of 5.87 W/m^2. All results are deterministic: fixed seed, no wall-clock in persisted artifacts, and every metric in this manuscript is injected from the code — configured inputs from `docs/manuscript/config.yaml`, measured outputs from the same concept runner the mission provider itself executes — rather than being hand-authored.
+Die Another Day: ICARUS — Special-Agent Mission Software (mission codename **ICARUS**) is a special-agent mission-software package built for the BOND film suite. It implements 6 mission concepts as pure, deterministic algorithms: Biometric Identity-Replacement Detection, DNA Sequence Identity Verification, Ice-Palace Thermal Operations, Cold-Water Hypothermia Risk, Ice-Structure Integrity, Orbital Mirror Targeting. The identity layer screens an operative on two complementary signals. The biometric module enrols a Gaussian baseline and flags gene-therapy-grade trait drift via the Mahalanobis distance against a chi-square threshold: the replaced probe scores 41.42 against a 22.46 threshold while a fresh out-of-sample operative scores 10.97 and clears. The sequence module verifies a 1500-base DNA read by Levenshtein edit distance, k-mer fingerprint similarity, and contiguous edit-block detection; fingerprint similarity alone does not separate the probes, but a 12-base coherent substitution block does. The extreme-environment layer plans the ice-palace theatre: a 467.1-second Newton-cooling exposure ceiling covered by 4 rotating squads, a cold-water rescue that reaches the operative 1602.1 s before the severe stage in 10 C water, and an ice-structure check that passes its 1.17 load safety factor while failing its thermal-gradient case. The orbital-mirror module propagates an 7200-km circular orbit, solves the mirror reflection law, and finds 300 s of feasible targeting at a peak focused flux of 5.87 W/m^2. All results are deterministic: fixed seed, no wall-clock in persisted artifacts, and every metric in this manuscript is injected from the code — configured inputs from `manuscript/config.yaml`, measured outputs from the same concept runner the mission provider itself executes — rather than being hand-authored.
 
 ## Introduction — ICARUS: mission framing, the operational problem, and how to read this chapter
 
@@ -184,7 +184,7 @@ angular radius at range.
 ### Execution and control structure
 
 The six models are not invoked ad hoc. `mission_results.run_all_concepts` reads
-the `concepts:` block of `docs/manuscript/config.yaml`, runs every model once under
+the `concepts:` block of `manuscript/config.yaml`, runs every model once under
 seed 7, and returns a frozen `ConceptResults` record. Two
 consumers read that record and only that record: `mission.py`, which serialises
 it into the frozen BOND-API `MissionOutcome`, and `manuscript_variables.py`,
@@ -352,7 +352,7 @@ from the code through the 6 concept modules.
 
 ## Experimental Setup — ICARUS: canonical scenarios, parameters, and configuration
 
-All mission parameters are declared once in `docs/manuscript/config.yaml` under the
+All mission parameters are declared once in `manuscript/config.yaml` under the
 `concepts:` block and consumed by the code via
 `src/die_another_day/mission_results.py`. They are reproduced here as mission
 tokens so the manuscript cannot drift from the configuration. Package identity:
@@ -364,7 +364,7 @@ configuration key: `config.yaml` carries no seed of its own, so no consumer can
 be reading a different one from the run this paper reports.
 
 The list below is complete by construction rather than by inspection. Every
-`concepts.<section>.<key>` in `docs/manuscript/config.yaml` is registered in
+`concepts.<section>.<key>` in `manuscript/config.yaml` is registered in
 `manuscript_variables.CONFIG_INPUT_TOKENS`, and
 `test_every_configured_input_is_registered_and_cited` fails if the registry and
 the file disagree, or if a registered token is not cited in this section.
@@ -433,9 +433,9 @@ geometry, stated here rather than buried in a default.
 
 ### Software environment
 
-- Python: 3.14.6
+- Python: 3.14.10
 - Concept modules (6): identity_detection, sequence_identity, ice_ops, hypothermia, ice_structure, orbital_mirror
-- Package version: 0.1.0 (`docs/manuscript/config.yaml`, `paper.version`)
+- Package version: 0.1.0 (`manuscript/config.yaml`, `paper.version`)
 
 There is deliberately no generation timestamp in this list. An earlier draft
 hydrated one from the wall clock, which made every regeneration of the
@@ -445,7 +445,7 @@ property that replaced it, and a test enforces it.
 ### What is configured versus what is measured
 
 The lists above are *inputs*: every one is a literal in
-`docs/manuscript/config.yaml`. Everything in §03 is an *output*: it comes from
+`manuscript/config.yaml`. Everything in §03 is an *output*: it comes from
 running the models on these inputs. The two families are formatted by different
 code paths (`generate_variables` for inputs, `measured_variables` for outputs)
 and a test asserts that each measured token equals the value the concept runner
@@ -481,7 +481,7 @@ The package is deterministic by construction:
  reference genome) is drawn with seed 7, so the mission outcome
  is reproducible across runs
  (`src/die_another_day/mission_results.py`). The seed is a single module
- constant; `docs/manuscript/config.yaml` deliberately carries no seed key, and a
+ constant; `manuscript/config.yaml` deliberately carries no seed key, and a
  test fails if one reappears, so no consumer can quietly run a different one.
  A test re-runs the concept runner
  and compares the whole `ConceptResults` record; a second test changes the
@@ -503,7 +503,7 @@ The package is deterministic by construction:
  stamp would depend on how long a subprocess happens to take. The claim covers
  exactly the files that script writes; figures are covered by the separate
  gate below. The one environment-derived token,
- `3.14.6`, is an interpreter identity rather than a clock and is
+ `3.14.10`, is an interpreter identity rather than a clock and is
  constant across runs on one interpreter — on a different Python it changes,
  so the property is stated per-interpreter, not across machines.
 - **Byte-reproducible figures**: the figure saver suppresses matplotlib's PNG
@@ -529,7 +529,7 @@ The package is deterministic by construction:
 - **Type and style gates**: `uv run ruff check src/ scripts/`,
  `uv run ruff format --check src/ scripts/`, and `uv run mypy src/` are clean.
 - **Token hygiene**: two live gates in `tests/test_manuscript_variables.py` —
- every mission token cited in `docs/manuscript/[0-9]*.md` must be produced by
+ every mission token cited in `manuscript/[0-9]*.md` must be produced by
  `generate_variables`, and every token `generate_variables` produces must
  be cited by some section (no orphan tokens). Strict generation additionally
  fails on any unresolved token left in a rendered section.
@@ -538,7 +538,7 @@ The package is deterministic by construction:
  a direct numpy/scipy/matplotlib import — the mechanical form of the
  layer contract.
 
-Python version: 3.14.6.
+Python version: 3.14.10.
 
 ## Scope and Related Work — ICARUS: boundaries, positioning, and relationship to the literature
 

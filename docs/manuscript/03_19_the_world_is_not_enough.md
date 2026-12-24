@@ -414,7 +414,7 @@ re-hydrate from the same source of truth.
 
 Every `{CONFIG_*}` token below carries a **Source** column, because the two
 kinds are not interchangeable. `config.yaml` marks a value *typed by the
-author* in `docs/manuscript/config.yaml`: editing it and re-running
+author* in `manuscript/config.yaml`: editing it and re-running
 `scripts/z_generate_manuscript_variables.py` re-derives the affected results in
 §3. `derived` marks a value *read off a fixed dataset or module constant*
 (`default_pipeline`, `default_power_grid`,
@@ -463,7 +463,7 @@ The split is enforced in code
 
 The clinical and forensic literature on Stockholm syndrome is qualitative, so
 the nine ODE rate constants below are a **declared modelling assumption**, not
-a fitted result (§7). They are typed in `docs/manuscript/config.yaml` under
+a fitted result (§7). They are typed in `manuscript/config.yaml` under
 `experiment.hostage.dynamics` and consumed by
 `hostage_psychology.integrate_dynamics`; an auditor can change any one of them
 and re-derive every syndrome and bargaining number in §3.
@@ -485,7 +485,7 @@ and re-derive every syndrome and bargaining number in §3.
 ### Software environment
 
 - Package version: 0.1.0
-- Python: 3.14.6
+- Python: 3.15.2
 - Manuscript edition stamp (declared in `config.yaml` as `paper.date`, not a
  clock reading): 2026-08-04T00:00:00+00:00
 
@@ -686,7 +686,7 @@ rather than a formal diagnosis. The model synthesises the conditions catalogued
 in the forensic review literature [@namnyak; @de_fabrique] into a quantitative
 dynamical system. Where those sources are qualitative, our parameter choices
 are the modelling assumption: all nine ODE rate constants, the initial state,
-and the small-kindness schedule are typed in `docs/manuscript/config.yaml` under
+and the small-kindness schedule are typed in `manuscript/config.yaml` under
 `experiment.hostage`, reproduced in §5 (Table 2), and consumed by the model —
 `tests/test_manuscript_variables.py` perturbs each one and asserts the reported
 syndrome index moves, so the exposure is auditable rather than decorative. The

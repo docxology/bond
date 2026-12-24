@@ -81,7 +81,7 @@ Freeman's group centralization index [@freeman1979]
 
 $$
 \mathrm{C}_{\mathrm{index}} = \frac{\sum_i (s_{\max} - s_i)}{(n - 1)\, s_{\max}}
-$$ 
+$$
 
 measures how concentrated the flows are, from 0 (evenly spread) to 1 (a single
 hub dominates). The normalizing denominator is the total deviation of the star
@@ -94,7 +94,7 @@ shares,
 
 $$
 \mathrm{HHI} = \sum_i \left( \frac{f_i}{\sum_j f_j} \right)^{\!2},
-$$ 
+$$
 
 is computed over the normalized in-degree share vector (which sums to 1) and
 measures inflow concentration independently of the out-degree distribution. It
@@ -146,7 +146,7 @@ Latora–Marchiori mean inverse shortest-path length [@latora2001]
 
 $$
 \mathrm{Eff} = \frac{1}{n(n-1)} \sum_{i \neq j} \frac{1}{d(i, j)},
-$$ 
+$$
 
 with unreachable pairs contributing nothing. Critical-node ordering greedily
 removes, at each step, the node whose removal most reduces the *current*
@@ -395,7 +395,7 @@ own modules and are fixed constants of those modules.
 
 ### Software environment
 
-* Python 3.14.6 on Darwin arm64
+* Python 3.14.10 on Darwin arm64
 * Numpy for numerical arrays, matplotlib for figure rendering, PyYAML for
  configuration, `bond_api` (FROZEN protocol) for the mission contract.
 * The 6 domain modules
@@ -418,23 +418,23 @@ The entire artifact set regenerates byte-identical from a clean tree:
 
 ```bash
 uv run python scripts/debrief.py # runs the full mission
-uv run python scripts/generate_figures.py # writes the network figure
+uv run python scripts/generate_figures.py # writes both figures
 uv run python scripts/z_generate_manuscript_variables.py # hydrates tokens (runs LAST)
 ```
 
 Each script recomputes its results from the fixed canonical dataset; there is
 no stored intermediate that could drift from the code. The mission record,
-figure and hydrated manuscript are written under `output/` (git-ignored,
+figures and hydrated manuscript are written under `output/` (git-ignored,
 regenerable).
 
 The claim is scoped precisely. **Within one software environment**, two full
 regenerations produce byte-identical `output/` artifacts — mission record,
-figure PNG, `manuscript_variables.json` and every hydrated section — because
+figure PNGs, `manuscript_variables.json` and every hydrated section — because
 hydration is a pure function of the committed tree: no wall clock, no untracked
 RNG, no run counter. The single environment-dependent value is the interpreter
-stamp printed at the end of this section (`Darwin arm64`, `3.14.6`),
+stamp printed at the end of this section (`Darwin arm64`, `3.14.10`),
 which by construction is what changes when the environment changes; the
-manuscript's date is `paper.date` from `docs/manuscript/config.yaml`, a committed
+manuscript's date is `paper.date` from `manuscript/config.yaml`, a committed
 input, not the time of the run. `tests/test_regeneration_determinism.py`
 enforces the claim by regenerating the whole artifact set twice in one test
 run, more than a wall-clock tick apart, and comparing SHA-256 digests file by
@@ -478,8 +478,8 @@ The achieved coverage and test count from the last real run are recorded in
 because a number quoted in prose is a number that can go stale.
 
 Release 0.1.0, dated 2026-08-04 (from
-`docs/manuscript/config.yaml`), hydrated on Darwin arm64 with Python
-3.14.6.
+`manuscript/config.yaml`), hydrated on Darwin arm64 with Python
+3.14.10.
 
 ## Scope and Related Work — NINE EYES: boundaries, positioning, and relationship to the literature
 

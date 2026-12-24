@@ -8,7 +8,7 @@ Fleet registry, mission ledger, status, situation room
 
 ## Abstract — MISSION CONTROL: mission summary
 
-This paper presents **BOND-COORDINATOR** (codename **MISSION CONTROL**), the Layer-2 mission-control package for PROJECT BOND, a fleet of software packages descended from a numerical-optimization research exemplar. Where that exemplar demonstrated optimization mathematics inside a single package, BOND-COORDINATOR demonstrates the *fleet* view: a deterministic registry of all 27 film packages, a forward-only mission-state ledger, an aggregate suite-status report, and a self-contained HTML situation room. The registry (`src/bond_coordinator/registry.py`) is seeded from the ROSTER conventions in `projects/working/bond/SCOPE.md` §2.1 and assigns a provisional mission codename per film; `reconcile.py` merges a film's real codename and gadget table over it (refresh/replace semantics) once a film declares them via `bond-api`. The ledger (`src/bond_coordinator/ledger.py`) tracks each package's lifecycle — brief → recon → plan → execute → debrief — with strict forward-only transition rules, attributable-identity validation, an append-only audit trail of who/when/version, and deterministic audit summaries. The status module (`src/bond_coordinator/status.py`) aggregates counts by state and phase, a measured-coverage summary, stale/blocked flags, and a per-layer summary of the fleet topology. The situation room (`src/bond_coordinator/situation.py`) renders the whole fleet — packages, mission-timeline bars, coverage heat, suite layers, a per-film Q-branch gadget table, and the recent-transitions audit tail — into one self-contained HTML document. **Roster state (this build):** 27 packages tracked across 6 declared topology layers; 25 scaffolded, 0 building, 2 ready, 0 red; 2 packages with measured coverage (mean 95.5%, 2 at/above the 90% gate, 25 without a gate result in this build); 0 blocked; 0 stale. Provenance of those status and coverage figures: *measured gate output on 2 of 27 registry rows* — the registry's seed defaults are not a measurement of any film package; see the Results section. **Keywords:** mission control, film-package registry, mission-state ledger, append-only audit trail, registry reconciliation, suite status, software fleet, fault isolation, reproducible research
+This paper presents **BOND-COORDINATOR** (codename **MISSION CONTROL**), the Layer-2 mission-control package for PROJECT BOND, a fleet of software packages descended from a numerical-optimization research exemplar. Where that exemplar demonstrated optimization mathematics inside a single package, BOND-COORDINATOR demonstrates the *fleet* view: a deterministic registry of all 27 film packages, a forward-only mission-state ledger, an aggregate suite-status report, and a self-contained HTML situation room. The registry (`src/bond_coordinator/registry.py`) is seeded from the ROSTER conventions encoded in the package registry and assigns a provisional mission codename per film; `reconcile.py` merges a film's real codename and gadget table over it (refresh/replace semantics) once a film declares them via `bond-api`. The ledger (`src/bond_coordinator/ledger.py`) tracks each package's lifecycle — brief → recon → plan → execute → debrief — with strict forward-only transition rules, attributable-identity validation, an append-only audit trail of who/when/version, and deterministic audit summaries. The status module (`src/bond_coordinator/status.py`) aggregates counts by state and phase, a measured-coverage summary, stale/blocked flags, and a per-layer summary of the fleet topology. The situation room (`src/bond_coordinator/situation.py`) renders the whole fleet — packages, mission-timeline bars, coverage heat, suite layers, a per-film Q-branch gadget table, and the recent-transitions audit tail — into one self-contained HTML document. **Roster state (this build):** 27 packages tracked across 6 declared topology layers; 25 scaffolded, 0 building, 2 ready, 0 red; 2 packages with measured coverage (mean 95.5%, 2 at/above the 90% gate, 25 without a gate result in this build); 0 blocked; 0 stale. Provenance of those status and coverage figures: *measured gate output on 2 of 27 registry rows* — the registry's seed defaults are not a measurement of any film package; see the Results section. **Keywords:** mission control, film-package registry, mission-state ledger, append-only audit trail, registry reconciliation, suite status, software fleet, fault isolation, reproducible research The standalone publication replay uses the local registry only. Its status labels are initialization values. All sibling-package coverage is unknown, and the fresh ledger describes the initial registry state.
 
 ## Introduction — MISSION CONTROL: mission framing, the operational problem, and how to read this chapter
 
@@ -83,8 +83,7 @@ filesystem (persisting the ledger, writing the dashboard, printing the report).
 
 `registry.py` defines a frozen `PackageRecord` (rank, slug, film, year,
 codename, status, coverage, concepts) and the module-level `ROSTER` tuple of
-all 27 film packages, in Eon-canon order then non-Eon, exactly per `SCOPE.md`
-§2.1. Status is the enum `scaffolded | building | ready | red`; coverage is a
+all 27 film packages, in Eon-canon order followed by the non-Eon entries. Status is the enum `scaffolded | building | ready | red`; coverage is a
 measured percentage or `None`. Mission codenames are **assigned by mission
 control** from each film's canonical plot element (e.g. Goldfinger's Operation
 Grand Slam → `GRAND SLAM`) and are provisional until a film package declares
@@ -180,7 +179,7 @@ combination of status and phase, and a **per-layer summary**:
 - planning while still scaffolded is blocked.
 
 **Per-layer summaries** render the declared suite topology
-(`SUITE_LAYERS`, §2.2 of `SCOPE.md`) as one `LayerSummary` per layer — the
+(`SUITE_LAYERS` in `status.py`) as one `LayerSummary` per layer — the
 five infrastructure layers (`layer0`…`layer4`), each with a readiness
 tri-state, plus the `films` layer aggregating the registry: tracked count,
 READY count, and mean coverage. Readiness is injectable via `layer_ready`
@@ -214,7 +213,7 @@ Every value is HTML-escaped; the document is deterministic given its inputs.
 
 ## Results — MISSION CONTROL: measured outcomes, headline numbers, and what they establish
 
-All figures in this section are generated from source by
+All numeric results in this section are generated from source by
 `src/bond_coordinator/manuscript_variables.py` and injected as substitution
 tokens — they are never hand-authored in prose.
 
@@ -262,29 +261,14 @@ infrastructure layers report readiness only where probed (layer 1 tracks the
 supplies readiness). Every one of these counts is derived from the roster
 handed to the generator, never hand-authored.
 
-### Reconciliation against the real fleet
+### Reconciliation boundaries
 
-Reconciliation is the point where mission control stops asserting and starts
-measuring. `scripts/reconcile.py` loads each built film's `MissionProvider`,
-reads its declared codename, harvests its gadget table, and hands plain data
-to the pure merge in `reconcile.py`. Two properties are established by test
-rather than by inspection of a particular run, because the fleet's contents
-change as film packages are built:
-
-- **Per-film isolation is a positive control, not a promise.** A film that
- raises on import is skipped individually — with its exception type and
- message reported — while every other film still reconciles. The test
- materialises a film whose module raises at import time and asserts the run
- still succeeds and still harvests its healthy neighbour. This replaced a
- guard narrow enough that one half-edited package aborted the fleet-wide run.
-- **No borrowed provenance.** A gadget's purpose is derived by
- `reconcile.gadget_purpose`, which accepts a docstring only from payloads
- that syntactically carry one (routines, classes, modules), takes a string
- payload as the film's own words, and otherwise emits a factual shape
- summary. Reading `payload.__doc__` unconditionally instead resolves to the
- *builtin type's* docstring for plain data, recording CPython's own strings
- as purposes the film never declared. A parametrised test asserts the
- derived purpose differs from `payload.__doc__` for every plain-data shape.
+The standalone replay does not measure reconciliation across the suite.
+The coordinator's merge logic accepts package declarations as data and uses
+replacement semantics when a declaration changes. For plain-data records,
+the interpreter's built-in type documentation provides no evidence of what
+a package author declared. The merge therefore distinguishes declared text
+from a derived description of the data's shape.
 
 ### Ledger and status behaviour
 
@@ -304,7 +288,7 @@ deterministically and asserted byte-identical across repeated builds.
 
 ### Summary table (live-generated)
 
-Every figure below is injected from the registry/ledger by
+Every value below is injected from the registry/ledger by
 `src/bond_coordinator/manuscript_variables.py` — none is hand-authored.
 
 | Metric | Value |
@@ -316,14 +300,20 @@ Every figure below is injected from the registry/ledger by
 | Enforced coverage floor | 90% |
 | Default staleness threshold | 30 days |
 | Roster span | `dr_no` (1962) → `never_say_never_again` (1983) |
+Table: Registry roster and reporting configuration.
+
+| Metric | Value |
+|---|---|
 | Measured coverage (known / at-or-above floor / mean) | 2 / 2 / 95.5% |
 | Status counts (scaffolded / building / ready / red) | 25 / 0 / 2 / 0 |
 | Blocked / stale packages | 0 / 0 |
 | Audit-trail entries (fresh ledger) | 27 |
 
+Table: Status counts and initial ledger summary.
+
 Provenance of the status and coverage columns:
 *measured gate output on 2 of 27 registry rows* — read the Limitations section
-(§[sec:limitations]) before interpreting them as claims about any film.
+(“Limitations and Uncertainty”) before interpreting them as claims about any film.
 
 ## Conclusion — MISSION CONTROL: findings, verdict, and what the mission establishes
 
@@ -376,7 +366,7 @@ absence when they are not.
 
 ### Configuration surface
 
-The manuscript identity is loaded from `docs/manuscript/config.yaml` by
+The manuscript identity is loaded from `manuscript/config.yaml` by
 `src/bond_coordinator/manuscript_variables.py::load_config` and injected as
 tokens; the only hand-authored prose values are the tokens themselves, never
 hardcoded numbers. Identity fields (title `BOND-COORDINATOR`, subtitle
@@ -470,29 +460,12 @@ reproducibility-in-computational-research guidance of
 
 ### Verification
 
-The certification commands (identical to the enforced gates) are:
-
-```bash
-uv run pytest tests/ --cov=src --cov-fail-under=90
-uv run ruff check src/bond_coordinator scripts
-uv run mypy src/bond_coordinator scripts
-```
-
-The availability of the Layer-1 package (`bond-api`) is detected at runtime by
-a `importlib.util.find_spec` probe in `scripts/` and reported in the status and
-situation-room output. The probe measures *importability in this
-environment*, not whether the package exists, and the rendered wording says so:
-a false result reads "not importable in this environment (pure-core mirror in
-use)". The pure core never depends on the result — it works from its own
-protocol mirror either way (`docs/architecture.md`).
-
-Reconciliation against the live fleet is likewise reproducible in the sense
-that matters for a fleet of independently developed packages: it is
-*order-independent and partial-failure-tolerant*. Each film is imported under
-its own guard, so a film that raises at import is skipped with its exception
-type and message on stderr while every other film still reconciles, and the
-harvest merge is idempotent (re-registering a `(film, gadget)` pair replaces
-it, so repeated runs converge on the same table).
+The standalone publication replay hydrates from the checked-in registry and
+uses the pinned Template renderer. The focused local checks cover the
+configuration, manuscript tokens, registry, ledger, and status aggregation.
+The seed replay includes no aggregate gate measurements or sibling-package
+imports. It cannot certify the readiness or coverage of the larger suite.
+See the rendering guide for exact commands and artifact locations.
 
 ## Scope and Related Work — MISSION CONTROL: boundaries, positioning, and relationship to the literature
 
@@ -511,7 +484,7 @@ Within that boundary this package is deliberately standalone. Its `src/` core
 is pure — no `infrastructure.*`, no sibling-package imports (the `reconcile`
 **script** discovers films through `bond-api`, but the pure merge functions
 take plain data) — so the registry, ledger, status, and situation room can run
-in any Python 3.10+ environment with `pyyaml` installed, exactly as the
+in any Python 3.11+ environment with `pyyaml` installed, exactly as the
 exemplar's mathematical core could.
 
 ### Related work
@@ -655,7 +628,7 @@ insist on stating those explicitly in every rendered artifact rather than
 quantifying them, because a spurious precision here would be the most
 misleading output the package could produce.
 
-The reproducibility bar is documented in §[sec:reproducibility] and follows
+The reproducibility bar is documented in “Reproducibility Certification” and follows
 the reproducibility-in-research-software guidance of
 [@sandve2013tensimplerules; @peng2011reproducibleresearch].
 

@@ -50,7 +50,7 @@ fleet is *complete* exactly when the missing set is empty
 
 $$
 \operatorname{complete}(r) \iff \operatorname{missing}(r) = \varnothing
-$$ 
+$$
 
 
 Beyond presence, the roster is also checked for *identity drift*: every present
@@ -83,18 +83,18 @@ per-package values (the coverage mean equation, the coverage extrema equation).
 
 $$
 \mu = \frac{1}{n} \sum_{i=1}^{n} c_i
-$$ 
+$$
 
 $$
 \min_i c_i \;\le\; c_i \;\le\; \max_i c_i
-$$ 
+$$
 
 A package's gate verdict is the conjunction of the coverage gate and, when
 run, the ruff and mypy checks (the gate verdict equation):
 
 $$
 G(p) = \mathrm{pytest}(p) \;\land\; \mathrm{ruff}(p) \;\land\; \mathrm{mypy}(p)
-$$ 
+$$
 
 The toolchain is standard and pinned via `uv.lock`: [@pytest] drives every
 package's tests, [@coveragepy] measures line+branch coverage, [@ruff] lints
@@ -112,14 +112,14 @@ and has a clean git tree (the health verdict equation).
 
 $$
 H(p) = \mathrm{present}(p) \land \mathrm{files}(p) \land \neg \mathrm{lineage}(p) \land \mathrm{clean}(p)
-$$ 
+$$
 
 Git state is read from `git status --porcelain` and reduced by a pure parser
 (`health.parse_porcelain`) into modified and untracked counts; the clean
 predicate is exactly "both counts are zero". Branch, short SHA, and
 ahead/behind-upstream distances are recorded alongside, with ahead/behind
 reported as *undefined* rather than zero when no upstream is configured — the
-normal case in this local-only suite.
+normal case for a checkout with no tracking branch.
 
 ::: {.proposition #prop:probe-additivity title="Probes are additive, not verdict-changing"}
 The layout probes (`health.probe_layout`: `[project] name` equal to the slug,
@@ -182,7 +182,7 @@ The fleet surface produced by bond-ops (codename QUARTERMASTER) is the
 measured from real subprocess and filesystem state:
 
 - **Inventory.** `ops inventory` reconciles the canonical roster
- ([@def:suite-roster]) against `projects/working/bond/` and reports present,
+ ([@def:suite-roster]) against the auto-detected fleet root and reports present,
  missing, and unexpected directories. A complete fleet shows `present
  33/33 · missing 0 · complete True`
  (the reconcile verdict equation); the verdict is rendered as the Python boolean it
@@ -219,7 +219,7 @@ The gate manifest schema (version 1) is summarised in the gate manifest table.
 | `suite` | string | suite name (`PROJECT BOND`) |
 | `summary` | object | totals (present / passed / failed / missing) + coverage measured / mean / min / max |
 | `packages` | array | per-package verdict objects (presence, pytest / ruff / mypy, coverage) |
-: The `bond-ops-gate` manifest schema, version 1. 
+: The `bond-ops-gate` manifest schema, version 1.
 
 ![Fleet health across the whole roster: one row per package, green = healthy, red = unhealthy, grey = missing.](output/figures/bond-ops_fleet_health.png)
 
@@ -251,7 +251,8 @@ point.
  tests/ --cov=src --cov-fail-under=90`, killed after
  600 s so a hung package cannot stall the sweep (the timeout is
  recorded as a gate failure with its exception text, never as a pass).
-- **Fleet root**: `PROJECT BOND` at `projects/working/bond/`,
+- **Fleet root**: `PROJECT BOND` in the directory holding this package's
+ checkout (`--suite-root` overrides it),
  33 packages (6 infra, 27 films).
 - **Isolation contract**: each gate subprocess runs with `cwd` equal to the
  package's own directory; never all packages in one pytest process
@@ -268,16 +269,16 @@ The toolchain is pinned via `uv.lock` (the toolchain table).
 | ruff | lint + format in the aggregate gate |
 | mypy | static type check in the aggregate gate |
 | uv | environment + lockfile management |
-: The QUARTERMASTER toolchain. 
+: The QUARTERMASTER toolchain.
 
 The package's own test suite exercises the real subprocess machinery against
 deterministic tmp-path fake packages (and a fake `uv`/`herdr` on `PATH`), with
 zero mocks, and must hold ≥90% line+branch coverage on `src/` (enforced by
 `--cov-fail-under=90` and the pyproject `fail_under`). A
 dedicated real-fleet test module additionally runs the gate runner and the
-health/layout probes against the live sibling packages under
-`projects/working/bond/`, giving the QUARTERMASTER an end-to-end gate it can
-trust on the fleet it operates.
+health/layout probes against the live sibling packages under the auto-detected
+fleet root, giving the QUARTERMASTER an end-to-end gate it can trust on the
+fleet it operates.
 
 ## Reproducibility — QUARTERMASTER: verification gates, deterministic regeneration, and artifacts
 

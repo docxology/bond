@@ -8,7 +8,7 @@ countersniper optics, defection
 
 ## Abstract — LIVING DAYLIGHTS: mission summary
 
-The Living Daylights: SNIPER'S NEST — Special-Agent Mission Software (mission codename **SNIPER'S NEST**) is deterministic special-agent mission software for *The Living Daylights* (1987). It models six operational concepts with real, reproducible computation across eight pure domain modules: * **Sniper ballistics** — a plug-and-play point-mass external-ballistics core that solves the rifle zero (fusing the trajectory to the sight line at 300 m), captures the near/far zero, and solves windage (a 5.0 m/s full-value crosswind imposes a 0.189 m drift requiring a -0.63 mrad hold), all embedded in a takedown rifle that conceals inside a cello case (true, 2 lanes, 0.241 packing efficiency, 72 s field assembly). * **Countersniper optics** — the 10x mil-dot riflescope ranges the 300 m target from a -2.68 mil holdover and dials the 27/-6 click solution; glint radiometry detects a hostile optic at 0.083 probability at 800 m. * **Countersniper detection** — a hostile sniper is ranged acoustically (687 m from the 2.0 s crack-bang delay at 20 °C) and localized by 2 crossed bearings to (50.0, 50.0) m. With two bearings the fit is exactly determined, so its residual is zero by construction and no accuracy is claimed from it. * **Defection-handling protocol** — a staged, risk-scored pipeline (5 stages) whose weighted hazard model renders the canonical KOSKOV scenario conditional with a verify gate stage and 0.670 backstop certainty (conditional). * **Mountain/desert terrain ops** — a seeded (7) terrain grid on which a cover-weighted least-cost Dijkstra planner routes 31.00 km over 62 steps. Measured against baselines, the exposure term raises route concealment by 0.014 over the same planner with the term off, but the resulting 0.484 still falls short of the grid's own 0.490 mean (signed gap -0.006): at this weighting concealment is a preference, not the objective, and the route is not a concealed one. * **Overwatch selection** — of 16 in-range candidate positions only 1 see the extraction site; the top-scored *visible* nest at (6, 0) commands it from 3000 m with 1451.7 m elevation advantage. The staged plan's verify gate and the backstop certainty agree on a conditional posture. They read no shared variable, but both scenarios are constant tables authored in one module to encode the same story beat, so the agreement is a design-consistency check between two scoring paths — not independent corroboration. The same caution applies to the terrain cover audit, which is a second implementation of one concealment definition. All results derive from a single deterministic mission solution ([`src/the_living_daylights/compute_mission.py`](../src/the_living_daylights/compute_mission.py)) so the manuscript, the mission report, and the figures can never drift apart. Keywords: sniper ballistics, rifle zero, windage, rules of engagement, riflescope optics, mil-dot ranging, countersniper detection, optic glint radiometry, acoustic crack-bang ranging, bearing triangulation, terrain visibility, viewshed, overwatch selection, defection protocol, evidence verification, risk scoring, terrain operations, cover planning, deterministic simulation.
+The Living Daylights: SNIPER'S NEST — Special-Agent Mission Software (mission codename **SNIPER'S NEST**) is deterministic special-agent mission software for *The Living Daylights* (1987). It models six operational concepts with real, reproducible computation across eight pure domain modules: * **Sniper ballistics** — a plug-and-play point-mass external-ballistics core that solves the rifle zero (fusing the trajectory to the sight line at 300 m), captures the near/far zero, and solves windage (a 5.0 m/s full-value crosswind imposes a 0.189 m drift requiring a -0.63 mrad hold), all embedded in a takedown rifle that conceals inside a cello case (true, 2 lanes, 0.241 packing efficiency, 72 s field assembly). * **Countersniper optics** — the 10x mil-dot riflescope ranges the 300 m target from a -2.68 mil holdover and dials the 27/-6 click solution; glint radiometry detects a hostile optic at 0.083 probability at 800 m. * **Countersniper detection** — a hostile sniper is ranged acoustically (687 m from the 2.0 s crack-bang delay at 20 °C) and localized by 2 crossed bearings to (50.0, 50.0) m. With two bearings the fit is exactly determined, so its residual is zero by construction and no accuracy is claimed from it. * **Defection-handling protocol** — a staged, risk-scored pipeline (5 stages) whose weighted hazard model renders the canonical KOSKOV scenario conditional with a verify gate stage and 0.670 backstop certainty (conditional). * **Mountain/desert terrain ops** — a seeded (7) terrain grid on which a cover-weighted least-cost Dijkstra planner routes 31.00 km over 62 steps. Measured against baselines, the exposure term raises route concealment by 0.014 over the same planner with the term off, but the resulting 0.484 still falls short of the grid's own 0.490 mean (signed gap -0.006): at this weighting concealment is a preference, not the objective, and the route is not a concealed one. * **Overwatch selection** — of 16 in-range candidate positions only 1 see the extraction site; the top-scored *visible* nest at (6, 0) commands it from 3000 m with 1451.7 m elevation advantage. The staged plan's verify gate and the backstop certainty agree on a conditional posture. They read no shared variable, but both scenarios are constant tables authored in one module to encode the same story beat, so the agreement is a design-consistency check between two scoring paths — not independent corroboration. The same caution applies to the terrain cover audit, which is a second implementation of one concealment definition. All results derive from a single deterministic mission solution (`src/the_living_daylights/compute_mission.py`) so the manuscript, the mission report, and the figures can never drift apart. Keywords: sniper ballistics, rifle zero, windage, rules of engagement, riflescope optics, mil-dot ranging, countersniper detection, optic glint radiometry, acoustic crack-bang ranging, bearing triangulation, terrain visibility, viewshed, overwatch selection, defection protocol, evidence verification, risk scoring, terrain operations, cover planning, deterministic simulation.
 
 ## Introduction — LIVING DAYLIGHTS: mission framing, the operational problem, and how to read this chapter
 
@@ -23,56 +23,56 @@ reproducible figures.
 ### The domain core
 
 The software is structured as a pure, infrastructure-free domain core
-([`src/the_living_daylights/`](../src/the_living_daylights/)). Every module
+(`src/the_living_daylights/`). Every module
 below is stdlib + numpy only — no `bond_api`, no I/O, no wall-clock, no global
 RNG:
 
-* [**`ballistics.py`**](../src/the_living_daylights/ballistics.py) — a
+* **`ballistics.py`** — a
  point-mass RK4 external-ballistics core: rifle zero, near/far-zero capture,
  crosswind drift and the wind hold, rules of engagement (the trigger-guard
  hold), and deterministic cello-case shelf packing with field assembly time.
-* [**`optics.py`**](../src/the_living_daylights/optics.py) — the riflescope:
+* **`optics.py`** — the riflescope:
  MOA↔mrad turret arithmetic, whole-click solutions, mil-dot reticle ranging
  and its inverse, ballistic holdover in mils, first-order parallax, and true
  field of view.
-* [**`countersniper.py`**](../src/the_living_daylights/countersniper.py) —
+* **`countersniper.py`** —
  finding the other shooter: optic-glint radiometry (geometry factor, sky
  contrast, angular fraction, detection probability), acoustic crack-bang
  ranging with a temperature-dependent sound speed, and least-squares bearing
  triangulation of crossed azimuths.
-* [**`visibility.py`**](../src/the_living_daylights/visibility.py) — terrain
+* **`visibility.py`** — terrain
  line of sight over a Bresenham cell walk, viewsheds, and the ranked
  overwatch (sniper's nest) selection the title's image demands.
-* [**`defection_protocol.py`**](../src/the_living_daylights/defection_protocol.py) —
+* **`defection_protocol.py`** —
  a staged, risk-scored defection-handling pipeline with monotonic approval and
  a plan gate, plus a separately parameterised backstop evidence-verification
  model that agrees with that gate — both are authored constant tables, so the
  agreement is a design check rather than independent corroboration.
-* [**`terrain_ops.py`**](../src/the_living_daylights/terrain_ops.py) —
+* **`terrain_ops.py`** —
  a seeded mountain/desert grid (elevation, landcover, standing cover),
  cover-weighted Dijkstra route planning reported against measured baselines,
  and a separately implemented cover audit that grades any proposed path, not
  only the planner's own.
-* [**`settings.py`**](../src/the_living_daylights/settings.py) — the single
+* **`settings.py`** — the single
  authoritative source of mission parameters, echoed for readers in
- [`docs/manuscript/config.yaml`](config.yaml).
-* [**`compute_mission.py`**](../src/the_living_daylights/compute_mission.py) —
+ `manuscript/config.yaml`.
+* **`compute_mission.py`** —
  the one deterministic mission solution that composes all of the above.
 
 ### Protocol integration
 
 The package integrates with the frozen BOND-API mission protocol:
-[`mission.py`](../src/the_living_daylights/mission.py) implements the
+`mission.py` implements the
 `MissionProvider` lifecycle (brief, recon, plan, execute, debrief) against
 `bond_api`'s frozen dataclasses and registers the film's field kit in a
 module-level `GADGETS` registry. It is the only module in the package that
 imports `bond_api`, and it carries no business logic of its own.
 
 The mission adapter and the manuscript both read the single deterministic
-[`compute_mission.mission_solution`](../src/the_living_daylights/compute_mission.py),
+`compute_mission.mission_solution`,
 so prose metrics are never hand-authored: every number below arrives as a
 brace-delimited token hydrated by
-[`manuscript_variables.py`](../src/the_living_daylights/manuscript_variables.py),
+`manuscript_variables.py`,
 and a test fails the build if any placeholder in these sections is not
 generated.
 
@@ -365,7 +365,7 @@ unchanged, so these are checks of a real contract, not new ways to fail.
 
 ## Results — LIVING DAYLIGHTS: measured outcomes, headline numbers, and what they establish
 
-The deterministic mission solution ([`compute_mission.mission_solution`](../src/the_living_daylights/compute_mission.py))
+The deterministic mission solution (`compute_mission.mission_solution`)
 reports every number below; the manuscript never hand-authors a metric.
 
 ### Sniper ballistics
@@ -391,7 +391,7 @@ deterministically. The cellist — observed "cellist", non-hostile — resolves 
 shot. A hostile sentinel with a weapon present, but *not* the authorized asset,
 resolves to **disable_weapon** (hostile non-target 'sentinel' — trigger-guard shot to disable weapon): the
 trigger-guard shot disables the threat without an unlawful kill (see
-[`ballistics.engagement_decision`](../src/the_living_daylights/ballistics.py)).
+`ballistics.engagement_decision`).
 
 ### The cello case
 
@@ -400,7 +400,7 @@ the 1.30 x 0.45 x 0.24 m case interior:
 packing returns `true` using 2 lanes, a longest-lane fill
 of 1.10 m, and an areal efficiency of
 0.241, with a 72 s field assembly time (see
-[`ballistics.pack_cello_case`](../src/the_living_daylights/ballistics.py)).
+`ballistics.pack_cello_case`).
 
 ### Defection-handling protocol
 
@@ -531,7 +531,7 @@ test fails on any placeholder the code does not generate, the hydration gate is
 tested against a solution with each required section removed in turn, and the
 reader-facing parameter echo in `config.yaml` is pinned key-for-key to
 `settings.py`. Test count and achieved coverage live in
-[`docs/_generated/COUNTS.md`](../docs/_generated/COUNTS.md) rather than in this
+`docs/_generated/COUNTS.md` rather than in this
 prose, so no stated figure can outlive the run that produced it.
 
 Two pairs of models cross-check each other, and it is worth being exact about
@@ -564,8 +564,8 @@ correct action when an innocent is not a target and a hostile's weapon is.
 ### Mission parameters
 
 All parameters are fixed in the single source of truth
-([`src/the_living_daylights/settings.py`](../src/the_living_daylights/settings.py))
-and echoed for readers in [`docs/manuscript/config.yaml`](config.yaml); a test pins
+(`src/the_living_daylights/settings.py`)
+and echoed for readers in `manuscript/config.yaml`; a test pins
 the echo to `settings.py` key for key, so the two cannot drift apart. Every
 value below is read back out of the live mission solution as a token rather
 than transcribed by hand.
@@ -624,19 +624,19 @@ than transcribed by hand.
 
 ### Software environment
 
-Built and verified under Python 3.14.6. Deterministic by
+Built and verified under Python 3.14.10. Deterministic by
 construction: the mission solution uses a fixed seed (7) and no
 randomness beyond the seeded terrain, and every reported metric is recomputed
 from typed, documented pure functions. Scripts are thin orchestrators;
 business logic lives in `src/`.
 
 The test count and achieved coverage are not quoted here — they are recorded
-live in [`docs/_generated/COUNTS.md`](../docs/_generated/COUNTS.md), and the
+live in `docs/_generated/COUNTS.md`, and the
 gate itself (`--cov-fail-under=90` on `src/`, line *and* branch) is what this
 manuscript claims.
 
 Manuscript dated 2026-08-04 — the committed date from
-`docs/manuscript/config.yaml`, not a hydration timestamp, so re-running the
+`manuscript/config.yaml`, not a hydration timestamp, so re-running the
 generator changes no byte of this page.
 
 ## Reproducibility — LIVING DAYLIGHTS: verification gates, deterministic regeneration, and artifacts
@@ -644,14 +644,14 @@ generator changes no byte of this page.
 ### Determinism
 
 Every number in this manuscript is a pure function of fixed, documented inputs
-([`src/the_living_daylights/settings.py`](../src/the_living_daylights/settings.py)).
+(`src/the_living_daylights/settings.py`).
 The mission solution uses a fixed seed (7); the only randomness in
 the whole stack is the seeded terrain generator in
-[`terrain_ops.generate_terrain`](../src/the_living_daylights/terrain_ops.py),
+`terrain_ops.generate_terrain`,
 which is itself deterministic for a fixed seed. No wall-clock value enters any
 persisted artifact — there is no exception. The manuscript carries a date
 (2026-08-04), but it is the committed `paper.date` from
-[`docs/manuscript/config.yaml`](config.yaml), read like any other parameter, not the
+`manuscript/config.yaml`, read like any other parameter, not the
 moment of hydration. An earlier version of this package stamped
 `datetime.now` into this page and into
 `output/data/manuscript_variables.json`, which made the byte-identical claim
@@ -666,10 +666,10 @@ audited against the code without re-running the film's I/O.
 
 | Artifact | Producer | Location |
 |---|---|---|
-| Mission report / figures | [`scripts/execute.py`](../scripts/execute.py), [`scripts/z_generate_manuscript_variables.py`](../scripts/z_generate_manuscript_variables.py) | `output/` (regenerable, git-ignored) |
+| Mission report / figures | `scripts/execute.py`, `scripts/z_generate_manuscript_variables.py` | `output/` (regenerable, git-ignored) |
 | Resolved manuscript sections | `z_generate_manuscript_variables.py` | `output/manuscript/` |
-| Ballistics + terrain figures | [`src/the_living_daylights/figures/plots.py`](../src/the_living_daylights/figures/plots.py) | `output/figures/ballistics_trajectory.png`, `output/figures/terrain_exfil_route.png` |
-| Countersniper + overwatch figures | [`src/the_living_daylights/figures/plots.py`](../src/the_living_daylights/figures/plots.py) | `output/figures/glint_detection.png`, `output/figures/overwatch_nests.png` |
+| Ballistics + terrain figures | `src/the_living_daylights/figures/plots.py` | `output/figures/ballistics_trajectory.png`, `output/figures/terrain_exfil_route.png` |
+| Countersniper + overwatch figures | `src/the_living_daylights/figures/plots.py` | `output/figures/glint_detection.png`, `output/figures/overwatch_nests.png` |
 | Hydrated token map | `z_generate_manuscript_variables.py` | `output/data/manuscript_variables.json` |
 
 ### Verification gate
@@ -685,7 +685,7 @@ uv run mypy src/ scripts/
 
 The pytest command enforces two things: ≥90% line+**branch** coverage of `src/`
 measured over real computation, and — since
-[`tests/test_no_mock_frameworks.py`](../tests/test_no_mock_frameworks.py) — the
+`tests/test_no_mock_frameworks.py` — the
 absence of any mocking framework, parsed from the AST of every `.py` file under
 `src/`, `tests/`, and `scripts/`. That second gate carries its own positive
 control: a planted `MagicMock`, aliased import, and `mocker` fixture must all
@@ -695,12 +695,12 @@ cleanliness. It does not; `ruff` and `mypy` are the second and third commands
 above and nothing in `tests/` invokes them.
 
 The achieved figures are recorded in
-[`docs/_generated/COUNTS.md`](../docs/_generated/COUNTS.md) rather than quoted
+`docs/_generated/COUNTS.md` rather than quoted
 here, so no prose number can go stale against the gate.
 
 Three tests carry the anti-drift load specifically:
 
-* [`test_all_manuscript_tokens_are_generated`](../tests/test_manuscript_variables.py)
+* `test_all_manuscript_tokens_are_generated`
  cross-references every brace-delimited placeholder in these sections against
  the live token map, so none can survive un-generated.
 * `test_require_outputs_rejects_an_incomplete_solution` gutted-section by
@@ -717,7 +717,7 @@ JSON, and all four figure PNGs. The interpreter is the stated scope because
 runs.
 
 That is a claim, so it is bound by a test rather than by assertion.
-[`test_regeneration_determinism.py`](../tests/test_regeneration_determinism.py)
+`test_regeneration_determinism.py`
 runs the generator twice as a real subprocess, deliberately straddling a
 wall-clock second boundary, and compares a SHA-256 of every produced file. A
 second test in that file AST-scans `src/` for any clock call
@@ -806,8 +806,8 @@ byte-identical reruns rather than statistical agreement.
 The package is one film in the PROJECT BOND suite. Its role is to implement the
 frozen BOND-API `MissionProvider` contract with a real, deterministic,
 well-tested domain core, and to serve as a canonical example of converting a
-template scaffold into a standalone mission package. It is local-only and is
-discovered by the suite orchestrator via `bond_api`.
+template scaffold into a standalone mission package. It is a standalone
+repository and is discovered by the suite orchestrator via `bond_api`.
 
 ## Sources — LIVING DAYLIGHTS: bibliography
 

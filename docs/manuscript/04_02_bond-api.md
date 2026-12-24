@@ -8,12 +8,12 @@ The frozen MissionProvider protocol, registry, discovery, serialization
 
 ## Abstract — THE PROTOCOL: mission summary
 
-BOND-API (codename *THE PROTOCOL*) is the frozen mission protocol contract for the BOND film suite — Layer 1 of the suite. It defines 11 frozen dataclasses (Asset, Constraint, Debrief, Finding, MissionBrief, MissionOutcome, MissionPlan, Provenance, ReconReport, ReconRequest, Step) and a 5-method provider contract (brief, recon, plan, execute, debrief) that every film package implements. The package ships the machinery every coordinator needs: deterministic JSON round-trip serialization for all protocol objects, a gadget registry and a mission/package registry for discovered providers, slug-based film discovery on `sys.path`, and 9 capability helpers (brief_issues, derive_provenance, fingerprint, hash_provenance, normalize_debrief, normalize_lessons, plan_schema_issues, require_plan_schema, validate_brief) layered on the frozen surface — soft brief validation, plan-step schema checks, provenance hashing, and debrief normalization. A reference film (sable) exercises the full lifecycle, and the 27 film packages of the suite implement the same contract. Every artifact crosses process boundaries as tagged JSON (reserved key `__bond_type__`), and the suite enforces a 90% line-and-branch coverage floor on `src/`. This is version 0.1.0 of the contract.
+(codename **) is the frozen mission protocol contract for the BOND film suite — Layer 1 of the suite. It defines frozen dataclasses and a -method provider contract that film packages must implement. The package ships the machinery every coordinator needs: deterministic JSON round-trip serialization for supported protocol records, a gadget registry and a mission/package registry for discovered providers, slug-based film discovery on `sys.path`, and capability helpers layered on the frozen surface — soft brief validation, plan-step schema checks, provenance hashing, and debrief normalization. The bundled reference film exercises the full lifecycle. The manuscript configuration declares a suite count of film packages. The serializer supports protocol records and JSON-compatible composites, using reserved key `` for type tags. Process-local gadget payloads such as callables fall outside that wire format. The package test configuration measures branch coverage and enforces a % coverage floor on `src/`. This is version of the contract.
 
 ## Introduction — THE PROTOCOL: mission framing, the operational problem, and how to read this chapter
 
 The BOND suite is a family of packages that cooperate to run missions:
-5 lifecycle stages — brief, recon, plan, execute, debrief —
+ lifecycle stages — —
 carry a mission from declaration to debrief. For that cooperation to be
 possible, every participant must agree on the shape of the artifacts that
 cross its boundaries: what a mission brief contains, what a recon report
@@ -21,7 +21,7 @@ looks like, what an outcome must prove about itself.
 
 BOND-API exists to make that agreement explicit and durable. It is *the
 protocol*: the single contract every film package implements and every
-coordinator consumes. Freezing it first — before any of the 27 film packages
+coordinator consumes. Freezing it first — before any of the film packages
 are written — means the films are coded against a stable, tested surface
 rather than a moving one.
 
@@ -36,7 +36,7 @@ rather than a moving one.
  film-provided gadgets and `MissionRegistry` for discovered providers.
 - **Serialization** (`src/bond_api/serialization.py`): deterministic JSON
  round-trips of every protocol object — no pickling.
-- **The reference film** (`films/sable/mission.py`): a real, deterministic
+- **The reference film** (`films//mission.py`): a real, deterministic
  provider that exercises the full lifecycle and demonstrates the contract.
 
 ### Reader's guide
@@ -51,8 +51,9 @@ strictness now enforced, and the places where the evidence is bounded.
 
 ### The mission lifecycle
 
-A mission is a deterministic 5-stage flow. Each
-stage has one input, one output, and no hidden state:
+The provider contract declares a -stage flow.
+`brief` takes no argument beyond the provider instance. The table lists
+the declared inputs and outputs for each stage.
 
 | Stage | Input | Output |
 |---|---|---|
@@ -62,84 +63,91 @@ stage has one input, one output, and no hidden state:
 | `execute` | `MissionPlan` | `MissionOutcome` |
 | `debrief` | `MissionOutcome` | `Debrief` |
 
-The orchestrator helper `run_mission(provider, request)` composes the
-5 stages in exactly this order and returns the
-final `Debrief`. Because the stages are pure functions of their inputs, coordinators can re-run, cache, or
-serialize any stage boundary without special-casing a film.
+: Inputs and outputs of the provider lifecycle.
+
+`run_mission(provider, request)` invokes the stages in this order and
+returns the final `Debrief`. The caller supplies the `ReconRequest`.
+The helper calls `recon(request)` and discards its return value, then
+passes the original brief to `plan(brief)`. A caller that needs the
+report can call the stages directly and retain that result.
+Deterministic behavior is a provider requirement. The structural check
+does not verify that behavior or prevent a provider from retaining state.
 
 ### Frozen dataclasses
 
-Every artifact in the table above is a frozen dataclass (`@dataclass(frozen=True)`):
-immutable by construction, value-equal, and validated at construction time.
-(Hashability follows Python's rules: an object is hashable when all of its
-fields are; opaque payloads such as `Asset.payload` may hold mutable values,
-which makes those particular instances unhashable — coordinators should treat
-protocol objects as values, not dict keys.) Validation is strict where the
-contract demands it — a mission brief must declare a non-empty `film`,
-`codename`, and at least one objective; provenance must carry a non-negative
-integer seed and a non-empty input hash — and permissive where flexibility is
-the point (`Asset.payload` is opaque and JSON-serializable).
+The protocol records are frozen dataclasses with field-based equality.
+Fields cannot be reassigned through the normal dataclass interface.
+Contained values can still be mutable. A dictionary payload, for example,
+makes its enclosing record unhashable.
+
+Constructors check their declared invariants and raise `ValueError` on
+violations. `MissionBrief` requires nonblank `film` and `codename` strings,
+a nonempty tuple of nonblank objective strings, and tuples of the declared
+asset and constraint types. `Provenance` requires nonblank
+`package_version` and `input_hash` strings, a nonnegative non-boolean
+integer `seed`, and a finite nonnegative non-boolean number for
+`wall_time_s`. `Asset.payload` is opaque at construction. Its contents
+are checked by the serializer if the record is encoded.
 
 ### The provider contract
 
-`MissionProvider` is a `typing.Protocol` marked `@runtime_checkable`. A film
-package is a top-level module named by its slug exposing
-`mission.MissionProvider`; discovery instantiates it, verifies the structural
-contract with `isinstance`, and binds it to its slug. A provider that declares
-a `film` different from the slug it was discovered under is rejected as an
-identity mismatch.
+`MissionProvider` is a `typing.Protocol` marked `@runtime_checkable`.
+Discovery instantiates the provider class exposed as
+`<slug>.mission.MissionProvider`. It fills a missing or empty `film` with
+the slug before checking the required members with `isinstance`, and
+rejects a declared identity that differs from the slug. The runtime check
+does not validate call signatures or return values.
 
 ### Discovery
 
-`load_provider(slug, search_paths=...)` imports `<slug>.mission` from the
-given search paths (default `sys.path`). `discover(slugs=..., search_paths=...)`
-autodetects candidate slugs — top-level directories containing `mission.py` —
-or takes an explicit slug list, loading every discoverable provider and
-skipping broken ones so one bad film never hides the rest.
+`load_provider(slug, search_paths=...)` imports `<slug>.mission` using
+Python's import mechanism and the given search paths.
+`discover(slugs=..., search_paths=...)` accepts an explicit slug list or
+autodetects candidates from top-level directories containing `mission.py`.
+The manuscript configuration declares a suite count of;
+discovery returns the providers found in the current environment.
 
 #### Failure semantics
 
-Discovery is deliberately strict in one direction and tolerant in the other,
-because the two callers want opposite things:
+Explicit search paths must be existing directories. When callers omit
+`search_paths`, discovery filters `sys.path` to nonempty entries that are
+directories. Per-slug failures are handled separately.
 
 | Situation | `load_provider` (single film) | `discover` (bulk) |
 |---|---|---|
-| Search path is not an existing directory | `DiscoveryError` | `DiscoveryError` (path validation precedes any loading) |
-| Slug is not an importable module name | `DiscoveryError` | slug skipped |
-| Package missing, provider absent, constructor raises | `DiscoveryError` | slug skipped |
+| An explicit search path is not an existing directory | `DiscoveryError` | `DiscoveryError` before loading |
+| Slug fails module-name validation | `DiscoveryError` | slug skipped |
+| Import raises an exception (including `ImportError`), provider export is missing or is not a class, or constructor raises | `DiscoveryError` | slug skipped |
+| Missing provider identity cannot be set | `DiscoveryError` when setting it raises `AttributeError` | slug skipped |
 | Provider fails the structural protocol check | `DiscoveryError` | slug skipped |
 | Provider declares a film different from its slug | `DiscoveryError` (identity mismatch) | slug skipped |
-| Search-path entry exists but cannot be listed | not reached | entry skipped |
+| Listing an existing directory raises `OSError` | no listing step | autodetection skips that entry |
 
-A coordinator asking for one named film wants a loud failure; a coordinator
-sweeping the 27-film fleet wants every healthy film to load
-regardless of a sick one. The split is not "validation before loading" versus
-"failures during loading": slug validation happens *inside* the per-slug load,
-which `discover` catches, so an explicitly requested but malformed slug is
-skipped exactly like an unimportable one and `discover` returns the healthy
-remainder. Search-path validation is the one check that runs before any
-loading and therefore raises from `discover` too. Both behaviors are pinned by
-`tests/test_discovery.py`; a caller that needs a malformed slug to be loud
-must call `load_provider`.
-Both paths leave `sys.path` exactly as they found it: entries inserted for the
-import are removed in a `finally` block, and the one tolerated exception there
-— a film that rewrote `sys.path` itself on import — is documented at the call
-site rather than silently swallowed.
+Bulk discovery catches `DiscoveryError` from each individual load. Explicit
+search paths are placed ahead of the rest of `sys.path` in the order supplied,
+and the loader restores the original `sys.path` in a `finally` block after
+success or failure. The cases are exercised in `tests/test_discovery.py`.
 
 ### Serialization
 
-Protocol objects serialize to plain JSON via `to_json` / `from_json`. The
-wire format is tagged (`{"__bond_type__": "<ClassName>",
-...fields}`) so the exact type reconstructs on decode; tuples and lists are explicitly
-distinguished; output is key-sorted with fixed indentation so identical
-objects produce byte-identical text. No pickling is used anywhere.
+`to_json` and `from_json` handle exact protocol record types and supported
+composites. Records, tuples, and lists use type tags under the reserved
+key ``, preserving that type information when
+decoded. Ordinary payload dictionaries use string keys and cannot use
+the reserved key. The encoder raises `SerializationError` for unsupported
+values, including non-finite floats and other dataclass types. Output is
+key-sorted with fixed indentation. Decode also checks the tag and
+constructs records through their field validation.
 
 ### Registries
 
-`GadgetRegistry` maps film slugs to named gadgets (opaque payloads — data,
-callables, handlers). `MissionRegistry` is the mission/package registry of
-discovered providers, keyed by film slug, filled from `discover` and used by
-coordinators to drive providers without touching import machinery again.
+`GadgetRegistry` maps film slugs to named opaque values, including
+process-local callables. A second registration merges the named values,
+replacing those with matching names. `MissionRegistry` registers provider
+objects by their nonblank `film` value and can consume the mapping
+returned by `discover` through `register_all`. It does not perform
+discovery itself. Looking up a missing key in either registry raises
+`KeyError`.
 
 ### Capability helpers
 
@@ -147,62 +155,79 @@ The frozen contract is deliberately minimal; capability helpers layer
 reusable semantics on top of it without changing a single field or flow
 (`src/bond_api/capabilities.py`):
 
-- **Soft brief validation** — `brief_issues` / `validate_brief` report
- advisory issues (duplicate asset names, duplicate constraint kinds,
- duplicate objectives, whitespace-slack asset names) that a coordinator may
- tolerate or escalate, complementing the constructor's hard invariants.
-- **Plan-step schema checks** — `plan_schema_issues` / `require_plan_schema`
- verify no duplicate step names, well-formed param keys, JSON-serializable
- params, and optionally an exact expected step-name sequence.
-- **Provenance hashing** — `fingerprint` is a deterministic SHA-256 over the
- canonical JSON encoding of arbitrary parts; `hash_provenance` fingerprints a
- full provenance record; `derive_provenance` builds a provenance whose
- `input_hash` follows from the mission's inputs, making outcomes auditable
- without re-running the film.
-- **Debrief normalization** — `normalize_lessons` / `normalize_debrief` strip,
- drop, and dedupe lessons while preserving first-occurrence order, and
- re-validate the outcome.
+- **Soft brief validation** — `brief_issues` returns a tuple of advisory
+ issues. `validate_brief` packages the brief and issues in a `BriefReport`.
+ The report is a capability-layer type outside the protocol serializer.
+- **Plan-step schema checks** — `plan_schema_issues` reports duplicate names,
+ non-string or blank parameter keys, unsupported parameter values, and a
+ mismatch with an optional exact step-name sequence. It returns issues as
+ a tuple. `require_plan_schema` raises `ValueError` for reported issues
+ and returns `None` on success.
+- **Provenance fingerprints** — `fingerprint` accepts values supported by
+ the protocol serializer and returns a digest string. Unsupported inputs
+ raise `SerializationError`. `hash_provenance` fingerprints the four fields of a provenance record.
+ `derive_provenance` builds a `Provenance` record from the supplied
+ version, seed and timing, with an input digest derived from the ordered
+ inputs. Checking that digest requires retaining or reconstructing those
+ inputs in the same order.
+- **Debrief normalization** — `normalize_lessons` returns a tuple with
+ whitespace stripped, empty values removed, and first occurrences
+ retained. `normalize_debrief` raises `ValueError` if the outcome is not a
+ `MissionOutcome`. Otherwise it returns a new `Debrief` using the same
+ outcome and normalized lessons. Protocol records returned by helpers
+ can be encoded when their contents are supported.
 
-All helpers are deterministic and serialize cleanly through the same JSON
-surface as the protocol objects they consume.
+The [recorded conformance run](https://github.com/docxology/bond-api/blob/1afb6c103526b58d074df4d2dc10fec6dca4d3ea/docs/runbook.md#recorded-conformance-run)
+includes the bundled reference provider and the package fixtures covering
+these interfaces. That run supplies evidence for the tested package and
+fixture on its recorded source and environment.
 
 ## Results — THE PROTOCOL: measured outcomes, headline numbers, and what they establish
 
 ### Protocol surface
 
-The frozen surface consists of 11 dataclasses —
-Asset, Constraint, Debrief, Finding, MissionBrief, MissionOutcome, MissionPlan, Provenance, ReconReport, ReconRequest, Step — and the 5-stage
-provider flow (brief, recon, plan, execute, debrief). The surface is verified by
+The frozen surface consists of dataclasses —
+ — and the -stage
+provider flow. The surface is verified by
 `protocol_surface` and pinned by `tests/test_protocol.py`, so any accidental
 addition or removal of a contract type fails the suite.
 
 ### Conformance evidence
 
-The test suite is the conformance evidence for the contract. Test counts and
-measured coverage are not restated here: they are produced by the run itself
-(`uv run pytest tests/ --cov=src`) and the enforced floor is
-90% line **and** branch coverage on `src/`, read straight
-from the `fail_under` gate declared in `pyproject.toml` rather than repeated
-in prose.
+Run the conformance suite and write a machine-readable coverage report from
+the repository root:
 
-- **Round-trip serialization**: every protocol dataclass round-trips through
- `to_json`/`from_json` with exact type and value equality; tuples stay
- tuples, lists stay lists, nested protocol objects stay nested. Exactness is
- now enforced rather than assumed on the two paths that previously broke it:
- a payload dict carrying the reserved wire key is rejected at encode time
- instead of decoding back as a protocol object, and the protocol-type check
- is on class identity instead of class name, so a dataclass whose `__name__`
- shadows a protocol type is rejected instead of being flattened onto that
- type's fields. The wire tag (`__bond_type__`) is published as
- `bond_api.serialization.SERIALIZATION_TAG`, and a test pins the value
- declared in `docs/manuscript/config.yaml` to the live constant, so the format
- cannot drift from its documentation.
+```sh
+uv run --extra dev pytest tests/ --cov=src --cov-branch \
+ --cov-fail-under= --cov-report=json:coverage.json
+```
+
+`pyproject.toml` defines `src/` as the coverage source, enables branch
+measurement, and sets the single combined `fail_under` threshold that
+supplies the manuscript token.
+
+The [recorded conformance run](https://github.com/docxology/bond-api/blob/main/docs/runbook.md#recorded-conformance-run)
+passed the suite with full combined coverage of its measured source.
+The runbook identifies the exact source tree, native environment,
+coverage counts, and validation artifacts for that observation.
+
+- **Round-trip serialization**: `tests/test_serialization.py` checks exact
+ type and value equality for fixtures covering each protocol dataclass
+ with supported field values. It also checks that tuples, lists, and
+ nested protocol values retain their types, and that unsupported values
+ such as a payload dictionary using the reserved key or a distinct
+ dataclass with a protocol type's name are rejected during encoding.
+ The manuscript takes its wire key (``) from
+ `bond_api.serialization.SERIALIZATION_TAG`.
+ `test_config_serialization_tag_matches_code` checks the manuscript config's
+ declaration against this constant.
 - **Registry semantics**: gadget registration/merging/overwrite/drop and
  mission-provider register/lookup/drop are exercised with real providers.
-- **Discovery**: the reference film (sable) is discovered by
- slug and by autodiscovery; malformed packages fail with actionable
- `DiscoveryError`s; unreadable search-path entries are skipped rather than
- raised, verified against a real permission-denied directory.
+- **Discovery**: the reference film is discovered by
+ slug and by autodiscovery. The strict loader raises `DiscoveryError` for
+ malformed packages. The directory fixture sets mode `0o000` and verifies
+ that the provider in the readable sibling is still discovered. The same
+ test also passes when a privileged user can list the empty directory.
 - **Determinism**: the reference film runs the full lifecycle with fixed
  seed and zero wall-clock dependence; outcomes are byte-identical across
  runs. The wire text and the fingerprint digests are pinned to checked-in
@@ -213,15 +238,15 @@ in prose.
  established only over the platforms the suite actually runs on; a literal
  golden makes a platform-dependent encoding fail there rather than pass
  silently, but no test in this package can assert an untested platform.
-- **Capability helpers**: each of the 9 helpers
- (brief_issues, derive_provenance, fingerprint, hash_provenance, normalize_debrief, normalize_lessons, plan_schema_issues, require_plan_schema, validate_brief) has dedicated tests — advisory brief issues,
+- **Capability helpers**: each of the helpers
+ has dedicated tests — advisory brief issues,
  plan-schema matches and violations, SHA-256 fingerprint determinism and
  key-order independence, derived provenance records, and lesson
  normalization (strip/drop/dedupe, first-occurrence order).
 
 ### Capability-helper surface
 
-The 9 capability helpers layer reusable semantics on
+The capability helpers layer reusable semantics on
 the frozen contract without changing a field. Their names are public API
 (pinned by ``CAPABILITY_NAMES`` and exercised by ``tests/test_capabilities.py``);
 
@@ -229,89 +254,100 @@ the frozen contract without changing a field. Their names are public API
 |---|---|
 | `brief_issues` / `validate_brief` | Advisory brief validation — duplicate asset names, duplicate constraint kinds, duplicate objectives, whitespace-slack asset names |
 | `plan_schema_issues` / `require_plan_schema` | Plan-step schema checks — duplicate step names, param-key sanity, JSON-serializable params, optional exact step-name sequence |
-| `fingerprint` | Deterministic SHA-256 over the canonical JSON encoding of arbitrary parts |
+| `fingerprint` | Deterministic SHA-256 over the canonical JSON encodings of supported input values |
 | `hash_provenance` | Fingerprint of a full provenance record (all four fields) |
 | `derive_provenance` | Provenance whose `input_hash` derives from the mission inputs |
-| `normalize_lessons` / `normalize_debrief` | Strip, drop, and dedupe lessons preserving first-occurrence order; re-validate the outcome |
+| `normalize_lessons` / `normalize_debrief` | Strip, drop, and dedupe lessons preserving first-occurrence order; verify the outcome type |
 
-Each helper's exact behavior and failure mode is pinned by a dedicated test, and
-all of them serialize through the same JSON surface as the protocol objects.
+The helper fixtures in `tests/test_capabilities.py` cover these operations.
+The issue and lesson helpers produce tuples of strings and fingerprint
+helpers produce strings. `require_plan_schema` returns `None` on success and raises `ValueError`
+with the collected issues otherwise. `fingerprint` uses canonical UTF-8
+JSON followed by a NUL byte for each part. Unsupported parts raise
+`SerializationError`. `normalize_debrief` raises `ValueError` when the
+outcome is outside the `MissionOutcome` type.
+`derive_provenance` and `normalize_debrief` return protocol records that
+can use the wire serializer when their contents are supported.
+`validate_brief` returns a capabilities-layer `BriefReport`. Its constituent
+brief and issue tuple can be encoded separately when their contents are
+supported. The serializer does not accept the report object itself.
 
 ### Gate integrity
 
-Four gates in this package could have passed for the wrong reason, and all
-four are now controlled:
+The suite includes controls for the verification gates:
 
 - **The unresolved-token gate is non-vacuous.** `resolve_manuscript_tree`
  scans every `NN_*.md` section for leftover brace-delimited tokens. A
- manuscript directory containing no sections would have scanned nothing and
- reported success; strict mode now raises instead, and the test suite pins
- that behavior with a real empty directory.
+ manuscript directory containing no sections raises in strict mode.
+ `test_resolve_manuscript_tree_strict_rejects_empty_section_set` exercises
+ a real directory without sections.
 - **The empty-surface gate has a positive control.** The check that the
  protocol exposes dataclasses lives in `require_surface`, which is called
- directly with a genuinely empty surface in the tests — so the gate is known
- to fire, not merely known to pass on the real package.
+ directly in `test_require_surface_rejects_empty_surface`, which checks
+ that the gate rejects an empty surface.
 - **The determinism assertions pin values, not themselves.** Assertions of the
  form `fingerprint(x) == fingerprint(x)` and `to_json(o) == to_json(o)` hold
  for any deterministic function and cannot fail; they have been replaced by
  literal goldens plus a fresh-interpreter re-derivation.
-- **The claim ledger is read by a gate.** `data/claim_ledger.yaml` restates six
- values the package derives elsewhere. Nothing consumed the file, so a stale
- row was undetectable. `tests/test_claim_ledger.py` now re-derives every row
- from its cited source of truth and fails when a row is added without a
- verifier, so the check cannot lapse into covering nothing.
+- **The claim ledger is read by a gate.** The `claims` list in
+ `data/claim_ledger.yaml` records identifiers, types, values, sources,
+ source tiers, and freshness rules, with optional artifact paths.
+ `tests/test_claim_ledger.py` checks the schema and an exact match between
+ claim identifiers and registered verifiers, then compares each stored
+ value with the value derived by its verifier.
 
-Thin-orchestrator conformance is likewise enforced by machine rather than by
-review: a test parses each `scripts/*.py` file with `ast` and fails if a
-script grows business logic beyond `main` or stops delegating to `bond_api`.
-
-All tests use real data and real computation — no mocks.
+`test_scripts_are_thin_orchestrators` checks the inventoried scripts' ASTs
+for `main`, a `bond_api` import, and the absence of top-level classes or
+other public top-level functions. This is a structural check. The named
+fixture controls exercise package objects, temporary files and subprocesses.
 
 ## Conclusion — THE PROTOCOL: findings, verdict, and what the mission establishes
 
-BOND-API freezes the contract the film suite is coded against. Version
-0.1.0 delivers:
+BOND-API defines a versioned interface for film providers. Version
+ delivers:
 
-- a validated, frozen protocol surface (11 dataclasses,
- 5 provider stages) with construction-time
- invariant checks;
+- a validated, frozen protocol surface ( dataclasses,
+ provider stages) with construction-time
+ checks on declared fields;
 - deterministic JSON serialization that coordinators and CLIs can rely on
- across process boundaries, under the published reserved key
- `__bond_type__`;
+ for supported records and field values, using the published reserved key
+ ``;
 - discovery that finds film packages by slug convention and binds them to
  their identity;
 - registries that give coordinators a single place to hold gadgets and
  providers;
-- 9 capability helpers (brief_issues, derive_provenance, fingerprint, hash_provenance, normalize_debrief, normalize_lessons, plan_schema_issues, require_plan_schema, validate_brief) layered
+- capability helpers layered
  on the frozen surface, adding advisory brief validation, plan-schema
- enforcement, provenance fingerprinting, and debrief normalization without
- altering a single contract field;
-- a reference film (sable) and a test suite demonstrating
- the whole contract with real computation.
+ enforcement, provenance fingerprinting, and debrief normalization;
+- a reference film and a test suite demonstrating
+ the provider lifecycle on a bundled fixture.
 
 ### What the freeze buys
 
-The value of freezing first is asymmetric. A film package written against a
-moving contract pays the migration cost 27 times over; a film
-package written against a frozen one pays it never. Everything added since the
-freeze — the capability helpers, the published wire tag, the gate-integrity
-work — is strictly additive: existing types, fields, defaults, and the
-`run_mission` flow are byte-identical to the version the first films compiled
-against.
+A stable declared interface gives providers a common integration target.
+The record declarations, field defaults, provider signatures, and stage
+order match the [initial contract revision](https://github.com/docxology/bond-api/commit/9e95ce95d7a525bc9072adc380fdd6e080d5fa9d).
+The capability helpers extend that interface. The
+[Round 2 validation changes](https://github.com/docxology/bond-api/commit/2028d7b70e07dc9cecbd13803954ccb13147a423)
+tightened acceptance without changing those declarations. The
+`Provenance.wall_time_s` constructor requires a finite nonnegative value;
+the encoder also rejects non-finite floats in supported payload structures.
+The JSON decoder rejects bare non-finite literals and rejects a tagged
+object whose reserved key holds an unrecognized tag. Those checks can reject
+inputs an earlier revision accepted. The project calls for a deliberate
+migration when changing the frozen interface.
 
-Downstream packages (bond-coordinator, bond-orchestrator, bond-cli, and the
-film packages) implement against this version (0.1.0) of the
-protocol. The contract stays intentionally frozen: changes require a new
-version and a deliberate migration, never a silent edit.
+The manuscript configuration declares film packages.
+The bundled provider exercises all stages in the
+reference-fixture test. The
+[recorded conformance run](https://github.com/docxology/bond-api/blob/main/docs/runbook.md#recorded-conformance-run)
+passed the native suite on the documented source tree and interpreter.
+The coverage and fixture results describe that run. Downstream adoption
+and a broader platform matrix require separate evidence.
 
-Since the last revision the wire format is strict where loose encoders are
-costly: non-finite floats are rejected at both encode and decode, and a
-payload dict carrying the reserved __bond_type__ key with an
-unrecognised tag value fails loudly rather than silently decoding as an
-untagged dict. The honest limits of the package — the deliberately permissive
-boundaries, the interpreter-bounded determinism claims, and the provenance
-uncertainty — are stated in Chapter 8 rather than left for a reader to
-discover.
+[Chapter 8](https://github.com/docxology/bond-api/blob/60d44152e42dff614ab35b5ecdef133f754b387f/docs/manuscript/08_limitations_and_uncertainty.md)
+covers permissive boundaries, interpreter-bounded determinism, and the
+uncertainty of recorded provenance timing.
 
 ## Experimental Setup — THE PROTOCOL: canonical scenarios, parameters, and configuration
 
@@ -325,7 +361,7 @@ discover.
 | `src/bond_api/serialization.py` | Deterministic JSON round-trips |
 | `src/bond_api/capabilities.py` | Soft brief validation, plan schema checks, provenance hashing, debrief normalization |
 | `src/bond_api/manuscript_variables.py` | Token hydration from `config.yaml` |
-| `films/sable/mission.py` | Reference film implementing the contract |
+| `films//mission.py` | Reference film implementing the contract |
 | `scripts/` | Thin orchestrators (preflight, demo mission, token hydration) |
 | `tests/` | Zero-mock test suite |
 
@@ -334,12 +370,12 @@ discover.
 Protocol parameters live in `docs/manuscript/config.yaml` under `protocol:`
 (identity, codename, reference film slug, serialization tag). Token variables
 inject them into this manuscript — metrics are never hand-authored in prose.
-The current version is 0.1.0.
+The current version is.
 
 ### Environment
 
-- Python: 3.14.6 (the interpreter that generated this text)
-- Manuscript date: 2026-08-04 — read from `docs/manuscript/config.yaml`
+- Python: (the interpreter that generated this text)
+- Manuscript date: — read from `docs/manuscript/config.yaml`
  → `paper.date`, a committed value, not a clock read. The generator reads no
  wall clock at all, so regenerating `output/` twice produces byte-identical
  files; see `docs/manuscript/06_reproducibility.md`.
@@ -350,7 +386,7 @@ The current version is 0.1.0.
 
 ```bash
 cd bond-api
-uv run pytest tests/ --cov=src --cov-fail-under=90
+uv run --extra dev pytest tests/ --cov=src --cov-fail-under=
 uv run python scripts/00_preflight.py
 uv run python scripts/demo_mission.py
 uv run python scripts/z_generate_manuscript_variables.py
@@ -458,7 +494,7 @@ missions. Explicitly out of scope for this package:
 
 - mission scheduling, orchestration, or coordination (bond-coordinator,
  bond-orchestrator);
-- film content — the 27 film packages implement `mission.MissionProvider`;
+- film content — the film packages implement `mission.MissionProvider`;
 - CLI surface and user tooling (bond-cli);
 - shared helpers for the suite (bond-utilities), when that package lands;
 - any mutation of the protocol after this freeze — changes require a versioned
@@ -466,7 +502,7 @@ missions. Explicitly out of scope for this package:
 
 ### Design relationship
 
-- **Film packages**: implement the contract exactly as `films/sable/mission.py`
+- **Film packages**: implement the contract exactly as `films//mission.py`
  does — discoverable by slug, deterministic, self-describing briefs.
 - **Coordinators**: consume `discover` + `MissionRegistry`, move artifacts
  with `to_json`/`from_json`, and never import film internals.
@@ -503,80 +539,81 @@ These are accepted design decisions, recorded so nobody re-litigates them:
 - **`sys.modules` caches slug imports.** Two film packages sharing a slug in
  different locations cannot both load in one interpreter. Distinct slugs per
  location are required.
-- **Discovery mutates `sys.path` for the duration of an import** and restores
- it in a `finally` block. This makes concurrent discovery from multiple
- threads unsafe by construction; discovery is a startup-time operation.
-- **Protocol objects with mutable payloads are unhashable.** Value equality,
- not dict-key semantics — coordinators should treat protocol objects as
- values, not hash keys.
+- **Discovery mutates `sys.path` for the duration of an import.** It snapshots
+ the original list and restores it exactly in a `finally` block, reverting any
+ film-side changes. Because the path is shared across threads, use discovery
+ during startup.
+- **Protocol objects that contain unhashable values are unhashable.** For
+ example, an asset with a dictionary payload cannot serve as a dictionary key.
 - **`run_mission` executes `recon` but does not thread its report into
  `plan`.** The frozen signature is `plan(brief)`; callers needing the report
  drive the five stages directly.
-- **The manuscript PDF is rendered outside this package.** This package ships
- token hydration and validation only; rendering runs in the monorepo
- `infrastructure.rendering` pipeline over `output/manuscript/`.
+- **The manuscript PDF is rendered outside this package.** The
+ [runbook](https://github.com/docxology/bond-api/blob/7bb8874445cc50ad72b6de89769e4458552019f5/docs/runbook.md#render-and-validate-the-manuscript)
+ gives the pinned Template checkout and tool requirements. Hydrate the
+ manuscript first, then run Template Stage 03 to render the ordered sources
+ and Stage 04 to validate the outputs. The combined PDF is under
+ `output/pdf/` and validation and source provenance reports are under
+ `output/reports/` in the staged project.
 
-None of these is a defect; each is a trade-off chosen for the frozen contract
-and stated at its call site and in the test suite.
+The package tests exercise discovery behavior. The pinned Template stages
+verify the rendering workflow separately.
 
-### Wire-format strictness (enforced since Round 2)
+### Wire-format strictness
 
-The serialization layer is strict where loose encoders are costly. Two holes
-were closed and are now pinned by regression tests:
+[The Round 2 change](https://github.com/docxology/bond-api/commit/2028d7b70e07dc9cecbd13803954ccb13147a423)
+tightened validation of the existing record and wire formats.
 
-- **Non-finite floats are rejected.** RFC 8259 defines no `NaN` or `Infinity`
- token, yet Python's `json.dumps` writes them as bare literals by default. A
- non-finite float anywhere in a payload — including `Provenance.wall_time_s`,
- where `inf >= 0` used to pass the non-negativity check — is now rejected at
- encode time and at decode time (a foreign document carrying `NaN`/`Infinity`
- fails loudly rather than decoding to a float the encoder could never
- re-emit). This narrows `to_json`/`from_json` to plain, portable JSON.
-- **The reserved wire key must carry a known tag.** A payload dictionary whose
- `__bond_type__` value is `null`, `false`, `0`, or `[]` used to
- fall through to the plain-dict branch and decode as an untagged dict that
- the encoder then refused to re-encode. Every such tag is now loud, so
- `to_json(from_json(doc))` is total over the documents `from_json` accepts.
+- **Validity is checked at different layers.** The `Provenance` constructor
+ requires nonblank `package_version` and `input_hash` strings, a
+ nonnegative non-boolean integer `seed`, and a finite nonnegative
+ `wall_time_s` supplied as a non-boolean integer or float. The encoder
+ separately rejects non-finite floats in any encoded value, including
+ nested payloads. `from_json` rejects bare `NaN` and infinity literals.
+- **The wire key and its tag values have different roles.** Ordinary payload
+ dictionaries use string keys and cannot use ``.
+ In a tagged wire object the reserved key must hold a recognized string tag
+ for a tuple, list, or protocol record. Malformed data under a recognized
+ tag can also fail decoding. The regression suite checks round trips for
+ representative supported documents.
 
 ### Where the evidence is bounded
 
 - **Coverage is a floor, not a proof.** The enforced gate is
- 90% line **and** branch coverage on `src/`
- (`--cov-fail-under=90`); the measured figure is whatever
- the suite prints, never restated here. Line and branch coverage across the
- six `src/` modules is intentionally not quoted, because it changes with the
- code.
+ % coverage on `src/`
+ (`--cov-fail-under=`), with branch measurement enabled.
+ The suite reports the measured value for each run.
 - **Determinism is bounded by the interpreter.** `to_json` output and the
  provenance fingerprints are byte-deterministic and pinned to checked-in
  literal goldens, re-derived in a freshly spawned interpreter under
  `PYTHONHASHSEED=random` (the "across processes" claim). Platform
  independence is established only over the platforms the suite actually runs
  on; no test in this package can assert a platform it has never executed on.
-- **Regeneration is byte-identical per interpreter.** `output/` regenerates to
- identical bytes on one interpreter because `generate_variables` reads no
- wall clock. `3.14.6` is the single environment-derived token, so
- upgrading Python deliberately changes those bytes — that is the token doing
- its job.
+- **Manuscript hydration is checked for byte-identical regeneration.** With
+ fixed inputs and interpreter, the regeneration test compares the variable
+ JSON and generated Markdown from two runs. `generate_variables`
+ reads no wall clock. `` comes from the running interpreter,
+ so changing Python can change the hydrated bytes.
 
 ### Uncertainty in provenance
 
 `Provenance.wall_time_s` is a recorded duration for auditability, not a
 causal claim: nothing in this package asserts a wall-clock bound, and the
 reference film stamps `0.0` by design so outcomes are reproducible regardless
-of when they run. Where timing is measured by a film package, the value must
-be finite (rejected by construction if not) and interpreted with any
-timing-measurement granularity caveats the measuring package documents
-(`docs/testing_philosophy.md`: use bounds, not exact values, for timing).
+of when they run. Where timing is measured by a film package, the same
+constructor constraints apply. Interpret measured values with the granularity
+and uncertainty of the measurement.
 
 ### Versioning uncertainty
 
-The package version 0.1.0 is declared in four places
-(`pyproject.toml`, `bond_api.__version__`, `docs/manuscript/config.yaml` →
-`paper.version`, and the reference film's provenance stamp). All four are
-gated to agree by `tests/test_exports.py`, so a bump edited in only one place
-fails the suite instead of silently shipping stale metadata. The gate makes
-drift detectable, but it does not make the version a single loaded value —
-that single-source refactor is tracked in `TODO.md` if a future round wants
-it.
+For package version,
+`tests/test_exports.py::test_version_copies_agree_across_the_package` compares
+`pyproject.toml` with `bond_api.__version__`, the manuscript configuration's
+`paper.version`, and the reference film's provenance version. The release and
+citation metadata in `CITATION.cff`, `codemeta.json`, and `.zenodo.json` also
+declare a version and are outside that test's scope. The deferred move to a
+single loaded value is recorded in the
+[project backlog](https://github.com/docxology/bond-api/blob/7bb8874445cc50ad72b6de89769e4458552019f5/docs/TODO.md#left-for-a-future-round).
 
 ## Sources — THE PROTOCOL: bibliography
 

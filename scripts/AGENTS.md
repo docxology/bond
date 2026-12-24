@@ -26,12 +26,14 @@ uv run python scripts/generate_compendium.py [--bond-root ..]
 | `04_01_…` … `04_06_…` | One chapter per infrastructure package |
 | `99_references.md` | The bibliography listing, grouped by source package |
 
-**Protects.** `_rm_owned()` deletes only files matching the three generated
-patterns before rewriting them. Hand-authored sections (`00_abstract.md`,
+**Protects.** The build writes into a staging directory and swaps the generated
+files into `docs/manuscript/` only after every chapter succeeded. `_is_owned()`
+matches the three generated patterns, so hand-authored sections (`00_abstract.md`,
 `01_introduction.md`, `90_closing.md`) and support files (`preamble.md`,
 `config.yaml*`, `SYNTAX.md`, `AGENTS.md`, `README.md`, `layer_contract.yaml`) are
-never touched. If you add a generated section, extend those patterns — do not
-widen the glob.
+never touched. A failed build (including the `BRIEF_FAILURES` path) leaves the
+previous generated tree byte-identical. If you add a generated section, extend
+those patterns — do not widen the glob.
 
 **Exit codes.** `0` on success. `1` when `bond_manuscript.compendium.BRIEF_FAILURES`
 is non-empty: one or more film providers could not be imported, so their chapters

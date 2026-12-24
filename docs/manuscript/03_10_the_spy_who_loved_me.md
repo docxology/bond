@@ -8,7 +8,7 @@ submarine tracking, marine forensics
 
 ## Abstract — LIPARUS: mission summary
 
-The Spy Who Loved Me: LIPARUS — Special-Agent Mission Software is a deterministic special-agent mission model built around the concepts of *The Spy Who Loved Me* (1977) under mission codename LIPARUS. It comprises 6 standalone, infrastructure-free domain modules — passive acoustic detection and bearing-only tracking, Liparus-class tanker capture, submersible vehicle conversion forensics, underwater acoustics and the passive sonar equation, uniform-linear-array beamforming, and pressure-hull collapse/ballast analysis — exposed to the BOND fleet through a frozen `MissionProvider` adapter. Every *measured* quantity in this manuscript is computed live by the domain core rather than hand-authored, and The results section marks the one reported number that is a declared constant instead — the capture timeline. The passive detector declares the contact at a controlled false-alarm probability of 0.001 (margin 11.0 dB), and the two tracking estimators agree on the geometry: batch target-motion analysis recovers the quarry's position to within 65.4 metres of truth while the recursive extended Kalman filter settles to a steady-state position error of 804.5 metres over the same run. The ULA beamformer resolves the contact to within one 0.5-degree scan cell of the true bearing (an error of 0.0 degrees) and, with the opt-in parabolic refinement of the peak, to within 0.112 degrees against a Cramer-Rao floor of 0.33 degrees (The results section explains why the measured grid error is grid-limited rather than CRB-limited). The passive sonar equation yields a detection range of 83746 metres, and the Esprit-grade pressure hull survives to a collapse depth of 85 metres (a safety factor of 2.13 at its operating depth of 40 metres) while requiring 244 L of ballast to reach neutral buoyancy. All simulations are seeded and fully deterministic, and the test suite holds line and branch coverage on `src/` at or above 90%.
+The Spy Who Loved Me: LIPARUS — Special-Agent Mission Software is a deterministic special-agent mission model built around the concepts of *The Spy Who Loved Me* (1977) under mission codename LIPARUS. It comprises 6 standalone, infrastructure-free domain modules — passive acoustic detection and bearing-only tracking, Liparus-class tanker capture, submersible vehicle conversion forensics, underwater acoustics and the passive sonar equation, uniform-linear-array beamforming, and pressure-hull collapse/ballast analysis — exposed to the BOND fleet through a frozen `MissionProvider` adapter. Every *measured* quantity in this manuscript is computed live by the domain core rather than hand-authored, and The results section marks the one reported number that is a declared constant instead — the capture timeline. The passive detector declares the contact at a controlled false-alarm probability of 0.001 (margin 11.0 dB), and the two tracking estimators agree on the geometry: batch target-motion analysis recovers the quarry's position to within 65.4 metres of truth while the recursive extended Kalman filter settles to a steady-state position error of 804.5 metres over the same run. The ULA beamformer resolves the contact to within one 0.5-degree scan cell of the true bearing (an error of 0.0 degrees) and, with the opt-in parabolic refinement of the peak, to within 0.112 degrees against a Cramer-Rao floor of 0.23 degrees (The results section explains why the measured grid error is grid-limited rather than CRB-limited). The passive sonar equation yields a detection range of 83746 metres, and the Esprit-grade pressure hull survives to a collapse depth of 85 metres (a safety factor of 2.13 at its operating depth of 40 metres) while requiring 244 L of ballast to reach neutral buoyancy. All simulations are seeded and fully deterministic, and the test suite holds line and branch coverage on `src/` at or above 90%.
 
 ## Introduction — LIPARUS: mission framing, the operational problem, and how to read this chapter
 
@@ -281,7 +281,7 @@ contact's source level.
 
 The 8-element ULA estimates the contact bearing at
 30.0 degrees, 0.0 degrees from truth,
-against a Cramer-Rao floor of 0.33 degrees.
+against a Cramer-Rao floor of 0.23 degrees.
 
 That measured error must be read carefully rather than as a precision claim.
 `estimate_bearing_deg` is a peak search over a discrete scan grid of
@@ -294,7 +294,7 @@ below the Cramer-Rao bound is therefore an artefact of grid alignment, not
 evidence that the estimator beats the statistical floor, which no unbiased
 estimator can do. The honest statement is the two-sided one: the beamformer
 resolves the contact to within one scan cell, and the CRB of
-0.33 degrees — finite and comfortably below the
+0.23 degrees — finite and comfortably below the
 0.5-degree grid — says the array geometry and SNR would
 support a finer estimate than this grid can express.
 `tests/test_beamforming.py` pins the quantisation property on *off-grid*
@@ -305,7 +305,7 @@ peak node and its neighbours and reports the apex. On the canonical (grid
 aligned) true bearing the grid reports an error of exactly zero — a
 snapshot-noise artefact of the node landing on the truth — while the refined
 estimate settles at 0.112 degrees, a sub-cell
-residual it can actually achieve against the 0.33 degree floor.
+residual it can actually achieve against the 0.23 degree floor.
 The two errors are therefore reported as what they are: the grid figure is
 what this grid commits the estimator to, the refined figure is what the
 estimator itself can reach, and the off-grid tests in `test_beamforming.py`
@@ -391,7 +391,7 @@ generated by an actual algorithm run and the full suite enforces at least
 
 ## Experimental Setup — LIPARUS: canonical scenarios, parameters, and configuration
 
-The package runs under Python 3.14.6. The manuscript variables
+The package runs under Python 3.15.2. The manuscript variables
 are hydrated by `scripts/z_generate_manuscript_variables.py`, which computes
 metrics live from the domain core and resolves every manuscript token in
 this tree.
@@ -509,8 +509,8 @@ LIPARUS is reproducible by construction.
  is git-ignored; `scripts/generate_figures.py` and
  `scripts/z_generate_manuscript_variables.py` rebuild them deterministically.
 * **Verification**: `uv run pytest tests/ --cov=src --cov-fail-under=90`,
- `ruff check`/`format`, `mypy`, and the lineage scan are the acceptance
- gate before any commit.
+ `ruff check`/`format`, `mypy`, and the documentation gates in
+ `tests/test_repo_contracts.py` are the acceptance gate before any commit.
 
 ## Scope and Related Work — LIPARUS: boundaries, positioning, and relationship to the literature
 

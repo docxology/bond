@@ -352,7 +352,7 @@ typology detector.
 From Le Chiffre's observed action history, the model infers an archetype of
 **loose-aggressive** with a **0.986** posterior
 mass on aggressive archetypes, an expected aggression rate of
-**0.753**, and a predictive raise probability of
+**0.646**, and a predictive raise probability of
 **0.38** — a quantified read of the adversary rather
 than a bare action count.
 
@@ -422,8 +422,8 @@ hardcodes a number.
 
 ### Software environment
 
-- Python 3.14 (requires-python `>=3.10`)
-- Dependencies: `bond-api` (the frozen protocol, sibling path dependency),
+- Python 3.15 (requires-python `>=3.11`)
+- Dependencies: `bond-api` (the frozen protocol, vendored at `vendor/bond-api`),
  `matplotlib` (figures), `pyyaml` (config); dev: `pytest`, `pytest-cov`,
  `ruff`, `mypy`, `types-PyYAML`.
 - Deterministic by design: fixed `SEED`, seeded `random.Random` instances,
@@ -501,7 +501,7 @@ after any run.
 `film` equals the slug — the same checks the orchestrator performs during
 discovery.
 
-## Scope & Related Work 
+## Scope & Related Work
 
 ### Scope
 

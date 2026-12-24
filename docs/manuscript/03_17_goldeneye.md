@@ -50,7 +50,7 @@ The package is organised around a clean separation of concerns:
  manuscript-variable hydrator. Business logic never lives in a script.
 
 This design keeps the mathematical core testable in isolation (a per-module
-suite with no mocks, ≥90% line-and-branch coverage) while leaving the BOND
+suite with no mocks, $\ge$ 90% line-and-branch coverage) while leaving the BOND
 protocol integration as a thin, inspectable adapter — the pattern used by every
 film package in the suite.
 
@@ -219,8 +219,8 @@ output of the pure domain core.
 
 For the canonical weapon (**2000.0** kt at **300.0** km),
 the E1 peak field directly under the burst is **90125** V/m,
-carrying a peak electromagnetic energy density (0.5·ε₀·E²) of
-**0.036** J/m³ at the moment of peak. The
+carrying a peak electromagnetic energy density ($0.5\cdot\varepsilon_0\cdot E^2$) of
+**0.036** J/m$^3$ at the moment of peak. The
 illuminated footprint is bounded by the geometric horizon at
 **1978** km radius, an area of **12291795** km^2.
 Because the prompt-flux absorption is negligible along the vacuum path at this
@@ -299,7 +299,7 @@ over a **6.5**-degree central angle
 
 At the facility the envelope field reaches **10617**
 V/m. A **3.2** m effective antenna couples
-**34218** V (≈**684** A into a
+**34218** V ($\approx$**684** A into a
 **50** Ohm load) — a kilovolt-class conducted threat.
 In contrast, the skin depth at the representative
 **100** MHz E1 frequency is only
@@ -425,7 +425,7 @@ the protection margin is declared in `src/goldeneye/scenario.py`.
 
 ### Software environment
 
-The package is tested under Python **3.14.6** with NumPy
+The package is tested under Python **3.15.2** with NumPy
 **2.4.2** and matplotlib; bond-api and bond-utilities are installed as
 local path dependencies. This environment snapshot belongs to manuscript
 revision **2026-08-04**, the date declared in
@@ -490,7 +490,7 @@ Two exclusions, stated rather than hidden:
  written through `bond_utilities.mission_io`. It deliberately carries a real
  `started_at` wall clock and therefore differs between runs. It is not
  covered by the byte-identity claim.
-2. Byte-identity is claimed *within one environment*. `3.14.6` and
+2. Byte-identity is claimed *within one environment*. `3.15.2` and
  `2.4.2` are environment provenance, so a different interpreter
  or NumPy build legitimately changes those two tokens and the sections that
  render them.
@@ -503,7 +503,7 @@ Regenerable artifacts under `output/` (git-ignored):
  `data/manuscript_variables.json`
 - `figures/emp_footprint.png`, `figures/flood_wave.png`,
  `figures/grid_resilience.png`
-- `docs/manuscript/` (numbered sections with tokens resolved)
+- `manuscript/` (numbered sections with tokens resolved)
 
 Live test count and achieved coverage are tracked in
 `docs/_generated/COUNTS.md`, not hardcoded here.
@@ -578,7 +578,7 @@ geometry by Froehlich (2008); the classical instantaneous dam-break solution
 originates with Ritter (1892) and is presented textually in Stoker's *Water
 Waves* (1957). The shielding-effectiveness formulation is Schelkunoff's (1943).
 The two graph algorithms are used in their original forms: shortest paths after
-Dijkstra (1959), applied here to `−log` survival weights, and edge-disjoint path
+Dijkstra (1959), applied here to `-log` survival weights, and edge-disjoint path
 counting by max flow after Edmonds and Karp (1972). Network-resilience reasoning
 additionally draws on the cascade-failure framing of Buldyrev et al. (2010). Defense-in-depth detection probability is the
 standard layered-reliability formula. The BOND protocol itself is specified in

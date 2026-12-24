@@ -8,7 +8,7 @@ macroeconomic attack, vault defense, laser threat
 
 ## Abstract — GRAND SLAM: mission summary
 
-Auric Goldfinger's *Operation Grand Slam* is modelled as a deliberate gold-market corner: a supply shock that removes 30% of the floatable supply and drives the clearing price from $1850.00/oz to a shocked equilibrium of $2460.90/oz — a 33.0% appreciation under constant-elasticity demand (elasticity 1.25). The GRAND SLAM mission software deepens this into a full attack surface. On the **macroeconomic front** the same accumulation is weaponised against the gold peg itself: a first-generation speculative attack exhausts reserves in 5.19 time units — well before the gradual 21.28-unit drain — and lands a 336% post-float depreciation. On the **vault front** a Fort Knox-style layered defence scores 0.780 (medium security, 0.009% penetration given the weakest layer is the fence); a network model finds a 15.20-effort minimum intrusion path through the secret tunnel and shows that a 10-unit hardening budget raises the intruder's required effort to 20.20. On the **laser front** a 5000 W continuous-wave beam burns a 50 mm steel plate in 0.72 s (serious) at range, and the Gaussian-beam thermal model sets its effective engagement range at 65.0 m. The cinema's fictional scheme is treated as a *quantitative modelling exercise*: 6 deterministic, infrastructure-free modules (`market_attack`, `reserve_attack`, `vault_security`, `vault_threat_network`, `laser_physics`, `laser_thermal`) formalize the economics of cornering and speculative attack, the reliability of layered and network defense, and the physics of laser penetration and heat conduction. Each is fully unit-tested on real computation with zero mocking, and every result is injected into this manuscript as one of 73 template variables so no metric — not even a count of modules or figures — is hand-authored. The package implements the frozen BOND-API mission protocol, exposing a `MissionProvider` (film `goldfinger`, codename `GRAND SLAM`) that a fleet orchestrator can discover and drive through the brief–recon–plan–execute–debrief lifecycle.
+Auric Goldfinger's *Operation Grand Slam* is modelled as a deliberate gold-market corner: a supply shock that removes 30% of the floatable supply and drives the clearing price from $1850.00/oz to a shocked equilibrium of $2460.90/oz — a 33.0% appreciation under constant-elasticity demand (elasticity 1.25). The GRAND SLAM mission software deepens this into a full attack surface. On the **macroeconomic front** the same accumulation is weaponised against the gold peg itself: a first-generation speculative attack exhausts reserves in 5.19 time units — well before the gradual 21.28-unit drain — and lands a 336% post-float depreciation. On the **vault front** a Fort Knox-style layered defence scores 0.780 (medium security, 0.009% penetration given the weakest layer is the fence); a network model finds a 15.20-effort minimum intrusion path through the secret tunnel and shows that a 10-unit hardening budget raises the intruder's required effort to 20.20. On the **laser front** a 5000 W continuous-wave beam burns a 50 mm steel plate in 0.72 s (serious) at range, and the Gaussian-beam thermal model sets its effective engagement range at 65.0 m. The cinema's fictional scheme is treated as a *quantitative modelling exercise*: 6 deterministic, infrastructure-free modules (`market_attack`, `reserve_attack`, `vault_security`, `vault_threat_network`, `laser_physics`, `laser_thermal`) formalize the economics of cornering and speculative attack, the reliability of layered and network defense, and the physics of laser penetration and heat conduction. Each is fully unit-tested on real computation with zero mocking, and every result is injected into this manuscript as one of 76 template variables so no metric — not even a count of modules or figures — is hand-authored. The package implements the frozen BOND-API mission protocol, exposing a `MissionProvider` (film `goldfinger`, codename `GRAND SLAM`) that a fleet orchestrator can discover and drive through the brief–recon–plan–execute–debrief lifecycle.
 
 ## Introduction — GRAND SLAM: mission framing, the operational problem, and how to read this chapter
 
@@ -76,7 +76,7 @@ The design priorities are **determinism** (a declared seed of
 2026, no random draws, no wall-clock dependence in persisted
 results), **honesty** (real computation and real data throughout; no mocked
 dependencies), and **measurability** (every headline number in this manuscript
-is injected as one of 73 generated variables rather
+is injected as one of 76 generated variables rather
 than typed by hand — including the module count in this paragraph, which is
 derived from the package directory rather than declared).
 
@@ -233,8 +233,8 @@ The 6 concentric layers of the reference vault score
 **0.780** — classified **medium** security — with an
 overall sequential-penetration probability of
 **0.009%**. The weakest layer is the
-**fence**, which is where fortification yields the greatest
-marginal composite gain.
+**fence**; because the composite score is weighted, the largest
+marginal fortification gain is at **vault_door**.
 
 ![Fort Knox-style layered defense: per-layer ratings and composite defense-in-depth score.](output/figures/goldfinger_vault_layered_score.png)
 
@@ -357,7 +357,7 @@ domain core, the mission adapter, the figures, and the token map all read, and
 every value below is injected from them as a generated variable, so a change to
 the intel changes this section automatically.
 
-`docs/manuscript/config.yaml` carries a human-readable `grand_slam:` mirror of the
+`manuscript/config.yaml` carries a human-readable `grand_slam:` mirror of the
 same numbers. Nothing loads that block at runtime — it is documentation, not
 input — so its only guarantee is that
 `tests/test_reference_intel.py` compares it key-for-key and value-for-value
@@ -417,7 +417,7 @@ random draws — the seed is recorded in provenance so a replay is auditable,
 not because any sampling occurs. Persisted artifacts carry no wall-clock
 dependence at all (`wall_time_s = 0.0` in provenance; no clock in the token
 map). The manuscript's date is the committed `paper.date` from
-`docs/manuscript/config.yaml` — `MANUSCRIPT_DATE` = 2026-08-04 — so
+`manuscript/config.yaml` — `MANUSCRIPT_DATE` = 2026-08-04 — so
 `GOLDFINGER_VERSION_HASH`, which hashes the full token map, identifies the
 content rather than the run and is stable across regenerations. Figure output
 is byte-deterministic for fixed inputs:
@@ -428,10 +428,11 @@ covered without anyone remembering to add it.
 
 ### Software environment
 
-- Python: as resolved by `uv` (the package requires `>=3.10`)
+- Python: as resolved by `uv` (the package requires `>=3.11`)
 - Dependencies: NumPy, Matplotlib, PyYAML, and the frozen `bond-api` protocol
- (a local path dependency declared in `pyproject.toml` under
- `[tool.uv.sources]`; the sibling `bond-api` package in this working tree)
+ plus `bond-utilities` (local path dependencies declared in `pyproject.toml`
+ under `[tool.uv.sources]`; both travel in-tree as vendored copies under
+ `vendor/bond-api` and `vendor/bond-utilities`)
 - Dev: pytest, pytest-cov, mypy, ruff, types-PyYAML
 
 ### Mission adapter
@@ -463,12 +464,12 @@ uv run python scripts/z_generate_manuscript_variables.py
 ```
 
 which rewrites `output/data/manuscript_variables.json`
-(73 tokens) and the 6
+(76 tokens) and the 6
 concept figures under `output/figures/`. Every persisted byte is a function of
 the committed tree alone, so running that command twice — on different days,
 on different machines — produces byte-identical files. Nothing in the token
 map reads a clock: the manuscript's date is the committed `paper.date` in
-`docs/manuscript/config.yaml` (`MANUSCRIPT_DATE` = 2026-08-04), and
+`manuscript/config.yaml` (`MANUSCRIPT_DATE` = 2026-08-04), and
 `GOLDFINGER_VERSION_HASH` hashes the whole map, which makes it a content
 identifier rather than a run identifier.
 
@@ -525,7 +526,7 @@ mocking framework anywhere.
 - Reference parameters live in exactly one place — the module `REFERENCE_*`
  constants. The mission adapter, the token map, and the figures all read those
  constants rather than repeating a literal, so the three cannot report
- different postures. `docs/manuscript/config.yaml`'s `grand_slam:` block is a
+ different postures. `manuscript/config.yaml`'s `grand_slam:` block is a
  read-only mirror that no code loads; `tests/test_reference_intel.py` pins it
  to the constants value-for-value and also pins the two laser models to one
  physical steel plate.
@@ -635,10 +636,10 @@ input, we evaluate the model at $\pm 10\%$ around it:
 - $\eta$ raised 10% (steeper demand reacting more): gain
  **29.6%**
 
-The swing is asymmetric in the *direction that hurts the corner*: a 10% error
-in the elasticity assumption moves the headline by more than a third of its
-own value. Any decision that leans on the absolute gain figure — rather than
-on the direction and the shock itself — should carry this band.
+The swing is asymmetric: a 10% error in the elasticity assumption moves the
+headline by up to **13.0%** of its own value. Any
+decision that leans on the absolute gain figure — rather than on the direction
+and the shock itself — should carry this band.
 
 ### Laser burn-through: the $1/P$ lever
 
@@ -666,7 +667,7 @@ not a general theorem, which is precisely why the enumeration exists.
 ### What the numbers are not
 
 These are single-point, single-intel outputs of deliberately stylized models
-(full scope in scope and related work (target section `07_scope_and_related_work.md` not present in this manuscript — needs owner input)). The
+(full scope in scope and related work). The
 uncertainty quantified above is *within*-model sensitivity to declared inputs;
 it does not capture the (larger, unquantifiable) model-form uncertainty — the
 gap between these laws and the real market, vault, or laser. Presenting both

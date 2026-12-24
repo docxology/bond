@@ -8,7 +8,7 @@ legacy remount, replay
 
 ## Abstract — REPLAY: mission summary
 
-**Never Say Never Again: REMOUNT — Special-Agent Mission Software** (Replaying a legacy operation: op diff, intel migration, escalation risk, marginal-gain allocation, and replay learning, version 0.1.0) presents REMOUNT, a deterministic engine for *legacy mission replay*. When an operation is re-opened years after its original run, its scenario must be re-executed — as a *remount* — with remastered intelligence, its outcomes compared against the original, and its legacy assets migrated so they can be consumed safely again. Drawing on the 1983 film *Never Say Never Again* — itself a remount of the 1965 *Thunderball* operation (Never Say Never Again, mission codename REMOUNT) — the engine models each of 4 objectives through a smooth success curve over effective intel versus difficulty. The canonical replay yields an original command score of 0.3111 and a remount command score of 0.5161 (weighted delta +0.2050, overall verdict *improved*). Per-objective, the remount improves 4 objectives, regresses 0, and leaves 0 unchanged, lifting the count of fulfilled objectives from 1 to 3. The engine migrates 3 legacy intelligence dossiers (1 gadget, 2 intel), re-fingerprinting each (SHA-256) so the remount can verify integrity before consumption (catalog fingerprint 1a1e05c4f464). The remount is not costless. Replaying the op accumulates a detection hazard: over a campaign of replay operations the probability of alerting the adversary reaches 0.7769 (expected 4.00 operations before alert), while the mission's block-structured reliability is 0.9578 — a campaign expected value of +18.10. Scarce remastered assets are therefore allocated by marginal gain (6 assets deployed, 0.8030 of the saturation ceiling), and repeated rehearsal pushes the command score along an exponential learning curve toward 0.7010 (delta +0.3899, reaching the target by iteration 3). Everything computes deterministically — no random draws, no external calls — so the remount is reproducible to the byte on Python 3.14.6 (document date 2026-08-05). Every quantity above is a token injected from the running code; none is transcribed by hand. The models themselves are standard and cited, not invented here: the contribution is their deterministic, auditable composition into a single remount pipeline, evaluated at one canonical parameter set rather than calibrated against operational data.
+**Never Say Never Again: REMOUNT — Special-Agent Mission Software** (Replaying a legacy operation: op diff, intel migration, escalation risk, marginal-gain allocation, and replay learning, version 0.1.0) presents REMOUNT, a deterministic engine for *legacy mission replay*. When an operation is re-opened years after its original run, its scenario must be re-executed — as a *remount* — with remastered intelligence, its outcomes compared against the original, and its legacy assets migrated so they can be consumed safely again. Drawing on the 1983 film *Never Say Never Again* — itself a remount of the 1965 *Thunderball* operation (Never Say Never Again, mission codename REMOUNT) — the engine models each of 4 objectives through a smooth success curve over effective intel versus difficulty. The canonical replay yields an original command score of 0.3111 and a remount command score of 0.5161 (weighted delta +0.2050, overall verdict *improved*). Per-objective, the remount improves 4 objectives, regresses 0, and leaves 0 unchanged, lifting the count of fulfilled objectives from 1 to 3. The engine migrates 3 legacy intelligence dossiers (1 gadget, 2 intel), re-fingerprinting each (SHA-256) so the remount can verify integrity before consumption (catalog fingerprint 1a1e05c4f464). The remount is not costless. Replaying the op accumulates a detection hazard: over a campaign of replay operations the probability of alerting the adversary reaches 0.7769 (expected 4.00 operations before alert), while the mission's block-structured reliability is 0.9578 — a campaign expected value of +18.10. Scarce remastered assets are therefore allocated by marginal gain (6 assets deployed, 0.8030 of the saturation ceiling), and repeated rehearsal pushes the command score along an exponential learning curve toward 0.7010 (delta +0.3899, reaching the target by iteration 3). Everything computes deterministically — no random draws, no external calls — so the remount is reproducible to the byte on Python 3.15.2 (document date 2026-08-05). Every quantity above is a token injected from the running code; none is transcribed by hand. The models themselves are standard and cited, not invented here: the contribution is their deterministic, auditable composition into a single remount pipeline, evaluated at one canonical parameter set rather than calibrated against operational data.
 
 ## Introduction — REPLAY: mission framing, the operational problem, and how to read this chapter
 
@@ -230,9 +230,9 @@ to 0.5161, a weighted delta of +0.2050. Per
 objective, 4 improve, 0 regress, and
 0 are unchanged.
 
-**Figure — original versus remount objective scores.**
+### Figure: original vs remount
 
-![Op diff — original versus remount objective scores](output/figures/never_say_never_again_op_diff_scores.png)
+![Op diff — original vs remount objective scores](output/figures/never_say_never_again_op_diff_scores.png)
 
 The grouped bar figure (rendered by `src/never_say_never_again/figures.py`
 into `output/figures/op_diff_scores.png`) shows each objective's score under
@@ -459,7 +459,7 @@ identical PNG bytes.
 
 The claim covers the whole persisted artifact set — every file under
 `output/`: `data/manuscript_variables.json`, the resolved manuscript tree under
-`docs/manuscript/`, and the five PNGs under `figures/`. No token reads the clock.
+`manuscript/`, and the five PNGs under `figures/`. No token reads the clock.
 The date on this document, `MANUSCRIPT_DATE`, is `paper.date` from the
 committed `docs/manuscript/config.yaml`, so it changes only when a human changes it
 in version control — never merely because the generator ran again. That is
@@ -497,7 +497,7 @@ uv run mypy src/ scripts/
 rg -n "template[_]code_project". --glob '!uv.lock' --glob '!.git/**'
 ```
 
-This manuscript is produced on Python 3.14.6; its document date is
+This manuscript is produced on Python 3.15.2; its document date is
 2026-08-05.
 
 ## Scope and Related Work — REPLAY: boundaries, positioning, and relationship to the literature
@@ -541,13 +541,6 @@ These are real bounds on what the results support, not caveats-as-decoration.
 - The success model is a single Logistic curve with a hand-chosen sensitivity;
  it is illustrative, not a forecast calibrated against operational data. No
  claim in this manuscript is an empirical claim about real operations.
-- `diff_outcomes` aligns objectives by id and **skips** objectives present on
- only one side: they appear in no diff and in none of the counts. Comparing
- two scenarios with different objective sets therefore silently compares only
- the intersection.
-- Objective weights are recovered by scenario *name*. A caller-built scenario
- that reuses the canonical name with different weights would be diffed against
- the canonical weights.
 - The migration is fingerprint-only. It detects tampering against a declared
  digest but models no cryptographic provenance — no signatures, no chain of
  custody, and no protection against an attacker who rewrites content and

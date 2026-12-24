@@ -140,6 +140,6 @@ conclusion" as closers. Keep one idea per paragraph.
 ## See also
 
 - [`AGENTS.md`](AGENTS.md) — which sections are generated, and the token protocol
-- [`../docs/syntax_guide.md`](../docs/syntax_guide.md) — the same rules with rationale
-- [`../docs/rendering_pipeline.md`](../docs/rendering_pipeline.md) — build steps
+- [`../syntax_guide.md`](../syntax_guide.md) — the same rules with rationale
+- [`../rendering_pipeline.md`](../rendering_pipeline.md) — build steps
 - [`preamble.md`](preamble.md) — the active LaTeX preamble

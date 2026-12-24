@@ -8,7 +8,7 @@ orbital logistics, centrifuge ops
 
 ## Abstract — MOONRAKER: mission summary
 
-**Moonraker: DRAX — Special-Agent Mission Software** — Critical-Path Hijack Timelining and Crashing, Orbital Logistics and Resupply Rendezvous, and Certification of Centrifuge G-Force Training. Mission codename **DRAX**, modelled on the 1979 film *Moonraker*, is a deterministic special-agent mission-software package. It operationalises the DRAX mission across three concept areas: the space-shuttle hijack as a critical-path timeline (including minimum-cost schedule crashing), Drax space-station orbital logistics (Kepler orbit physics, launch windows, consumables, the Hohmann resupply transfer and its propellant budget, and a Clohessy–Wiltshire rendezvous), and the centrifuge g-force training programme (the g-tolerance envelope plus an exposure-capped weekly regimen). The shuttle hijack plan completes in **57.0 minutes** across **8 phases**, feasible within the 60.0 point of no return (margin **3.0 min**), and can be crashed to a **50.0-minute** deadline at a cost of **23.0**. The DRAX station at 350.0 km has an orbital period of 5483.6 s and admits up to **450** per resupply cycle as a logistics ceiling (the station's own crew is 6) on the configured cadence. A Hohmann resupply transfer costs **0.0874 km/s** over **44.9 minutes**, needing **238.2 kg** of propellant; the final Clohessy–Wiltshire approach requires a **1.875 m/s** impulse. The **6.0 g** training profile is **not certified**: its 12.0 s plateau overruns the **7.26 s** tolerance allowance by **4.74 s**. At the weekly level the exposure caps still admit **4** sessions of **97.5 g·s**. Every result is a closed-form, deterministic computation — no random draws, no external calls, no wall clock — enforcing the suite's reproducibility contract. Manuscript dated 2026-08-05, rendered on Python 3.14.6 (Darwin).
+**Moonraker: DRAX — Special-Agent Mission Software** — Critical-Path Hijack Timelining and Crashing, Orbital Logistics and Resupply Rendezvous, and Certification of Centrifuge G-Force Training. Mission codename **DRAX**, modelled on the 1979 film *Moonraker*, is a deterministic special-agent mission-software package. It operationalises the DRAX mission across three concept areas: the space-shuttle hijack as a critical-path timeline (including minimum-cost schedule crashing), Drax space-station orbital logistics (Kepler orbit physics, launch windows, consumables, the Hohmann resupply transfer and its propellant budget, and a Clohessy–Wiltshire rendezvous), and the centrifuge g-force training programme (the g-tolerance envelope plus an exposure-capped weekly regimen). The shuttle hijack plan completes in **57.0 minutes** across **8 phases**, feasible within the 60.0 point of no return (margin **3.0 min**), and can be crashed to a **50.0-minute** deadline at a cost of **23.0**. The DRAX station at 350.0 km has an orbital period of 5483.6 s and admits up to **450** per resupply cycle as a logistics ceiling (the station's own crew is 6) on the configured cadence. A Hohmann resupply transfer costs **0.0874 km/s** over **44.9 minutes**, needing **238.2 kg** of propellant; the final Clohessy–Wiltshire approach requires a **1.875 m/s** impulse. The **6.0 g** training profile is **not certified**: its 12.0 s plateau overruns the **7.26 s** tolerance allowance by **4.74 s**. At the weekly level the exposure caps still admit **4** sessions of **97.5 g·s**. Every result is a closed-form, deterministic computation — no random draws, no external calls, no wall clock — enforcing the suite's reproducibility contract. Manuscript dated 2026-08-05, rendered on Python 3.15.2 (Darwin).
 
 ## Introduction — MOONRAKER: mission framing, the operational problem, and how to read this chapter
 
@@ -64,14 +64,14 @@ it through the standard brief → recon → plan → execute → debrief lifecyc
 - `scripts/` provides one CLI per mission phase plus a flagship runner that
  regenerates every artifact.
 - The manuscript's numeric claims are injected from
- `docs/manuscript/config.yaml` + `moonraker/manuscript_variables.py`, never
+ `manuscript/config.yaml` + `moonraker/manuscript_variables.py`, never
  hardcoded in prose. Where a computed verdict contradicts the film — as the
  centrifuge certification does — the manuscript reports the computation.
 
 ## Methodology — MOONRAKER: the analytical models and algorithms that drive the mission
 
 All models are deterministic and closed-form; parameter values are read once
-from `docs/manuscript/config.yaml` → `mission:` and shared by
+from `manuscript/config.yaml` → `mission:` and shared by
 `moonraker/mission_results.py` and `moonraker/manuscript_variables.py`.
 
 ### Shuttle hijack timeline (`shuttle_ops.py`)
@@ -341,7 +341,7 @@ hand-written — which is the reproducibility contract the BOND suite demands.
 
 ### Mission parameters
 
-All parameters live in `docs/manuscript/config.yaml` → `mission:` and are read by
+All parameters live in `manuscript/config.yaml` → `mission:` and are read by
 `moonraker/mission_results.py`:
 
 | Parameter | Value | Consumed by |
@@ -385,7 +385,7 @@ uv run python scripts/z_generate_manuscript_variables.py # tokens + resolved tre
 
 ### Software environment
 
-- Python 3.14.6 on Darwin.
+- Python 3.15.2 on Darwin.
 - Declared dependencies: `matplotlib`, `pyyaml`, and `bond-api` (the frozen
  BOND suite protocol); `numpy` is pulled transitively by matplotlib and is not
  imported by any module in this package.
@@ -412,14 +412,14 @@ Every module in this package is deterministic by construction:
  `compute_transfer`, `compute_rendezvous`, `compute_training`,
  `compute_crash`) are what the mission `execute` adapter, the manuscript
  token map **and** `moonraker/figures.py` all call, each on the same parameter
- dict read from `docs/manuscript/config.yaml`. No figure declares a mission
+ dict read from `manuscript/config.yaml`. No figure declares a mission
  constant of its own — `tests/test_figures.py` parses the module and fails if
  one reappears — so an outcome value, its injected token and the plotted
  figure cannot disagree.
 - Figures are rendered through the headless `Agg` backend with fixed inputs.
 - `moonraker/manuscript_variables.py` reads no wall clock. The manuscript's
  date token, `MANUSCRIPT_DATE`, is the committed `paper.date` field of
- `docs/manuscript/config.yaml`, not the moment the generator ran, and
+ `manuscript/config.yaml`, not the moment the generator ran, and
  `generate_variables` takes no `now` argument that could reintroduce one.
 
 Running `scripts/run_mission.py` followed by

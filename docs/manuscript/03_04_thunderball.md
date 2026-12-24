@@ -8,7 +8,7 @@ underwater ops, nuclear convoy integrity
 
 ## Abstract — THUNDERBALL: mission summary
 
-**Thunderball: DISCO VOLANTE — Special-Agent Mission Software** (mission codename **DISCO VOLANTE**) is a deterministic special-agent mission-software package covering six underwater-recovery capabilities: scuba dive planning with a Bühlmann ZH-L16A decompression model, NATO-style nuclear-convoy integrity analysis, submersible range/endurance logistics, passive-sonar detection, set-and-drift underwater navigation, and dynamic convoy interdiction. For the flagship recovery profile the model computes a no-decompression limit of 9.17 minutes at the working depth against an air-supply limit of 24.78 minutes, so decompression rather than gas volume is the binding constraint (**deco**) and the planned bottom time is 9.17 minutes. It further reports an intact escort screen rated ok, a passive-sonar detection range of 21.78 nautical miles, a return-leg drift of 0.122 nautical miles (yes within the recovery radius), and a closing threat held at 3.344 nautical miles (status **held**). Every value is derived from deterministic math over explicit parameters (dive planning, Bühlmann ZH-L16A decompression, no-decompression limit, air consumption, convoy integrity, escort coverage, submersible logistics, range and endurance, passive sonar, Thorp absorption, set-and-drift navigation, closest point of approach, convoy interdiction, deterministic mission software) — no random draws, no wall-clock dependence, and a fully provenanced result.
+**Thunderball: DISCO VOLANTE — Special-Agent Mission Software** (mission codename **DISCO VOLANTE**) is a deterministic special-agent mission-software package covering six underwater-recovery capabilities: scuba dive planning with a Bühlmann ZH-L16A decompression model, NATO-style nuclear-convoy integrity analysis, submersible range/endurance logistics, passive-sonar detection, set-and-drift underwater navigation, and dynamic convoy interdiction. For the flagship recovery profile the model computes a no-decompression limit of 9.17 minutes at the working depth against an air-supply limit of 24.78 minutes, so decompression rather than gas volume is the binding constraint (**deco**) and the planned bottom time is 9.17 minutes. It further reports an intact escort screen rated ok, a passive-sonar detection range of 2.72 nautical miles, a return-leg drift of 0.122 nautical miles (yes within the recovery radius), and a closing threat held at 3.344 nautical miles (status **held**). Every value is derived from deterministic math over explicit parameters (dive planning, Bühlmann ZH-L16A decompression, no-decompression limit, air consumption, convoy integrity, escort coverage, submersible logistics, range and endurance, passive sonar, Thorp absorption, set-and-drift navigation, closest point of approach, convoy interdiction, deterministic mission software) — no random draws, no wall-clock dependence, and a fully provenanced result.
 
 ## Introduction — THUNDERBALL: mission framing, the operational problem, and how to read this chapter
 
@@ -213,7 +213,7 @@ hand-copied constant.
 | Convoy — integrity status | ok (score 0.7773) |
 | Convoy — uncovered sector | 0.00° |
 | Submersible — optimal range | 407.61 nm |
-| Sonar — detection range | 21.78 nm |
+| Sonar — detection range | 2.72 nm |
 | Navigation — drift | 0.122 nm (within recovery: yes) |
 | Interdiction — status | held |
 
@@ -270,7 +270,7 @@ range at **3.057 knots**, giving an
 At 10.0 kHz (source level 150 dB,
 ambient noise 75 dB, directivity index
 15 dB) the passive-sonar range equation gives a detection
-range of **21.78 nautical miles** — the range at which the
+range of **2.72 nautical miles** — the range at which the
 signal excess crosses zero (the sonar figure).
 
 ![Passive-sonar transmission loss versus range, with the detection budget.](output/figures/thunderball_transmission_loss.png)
@@ -324,7 +324,7 @@ bound by
 9.17 minutes runs out well before the
 24.78-minute air supply, leaving
 1564.5 L of gas in hand — sonar acquires the site at
-21.78 nautical miles, the drift of
+2.72 nautical miles, the drift of
 0.122 nautical miles stays within the recovery radius, and
 the closing threat is **held** at
 3.344 nautical miles. Because every result derives from
@@ -407,7 +407,7 @@ in prose.
 ### Environment
 
 - Package version: 0.1.0
-- Python: 3.14.6
+- Python: 3.15.2
 - Manuscript date (from `config.yaml`, not the clock): 2026-08-04T00:00:00+00:00
 
 The mission runs under a fixed seed (dive planning, Bühlmann ZH-L16A decompression, no-decompression limit, air consumption, convoy integrity, escort coverage, submersible logistics, range and endurance, passive sonar, Thorp absorption, set-and-drift navigation, closest point of approach, convoy interdiction, deterministic mission software include deterministic
@@ -596,7 +596,7 @@ the constant 400 kWh figure does not capture.
 ### Passive-sonar uncertainty
 
 The sonar model is a single-path, spherical-spreading-plus-absorption range
-equation. It yields a *range* (21.78 nm), not a
+equation. It yields a *range* (2.72 nm), not a
 probability of detection: there is no multipath, convergence-zone, bottom or
 surface interaction, and no fluctuation term. Real detection is inherently
 probabilistic, and its strongest driver — ambient noise

@@ -4,7 +4,7 @@ From a checkout of the PROJECT BOND workspace to a rendered compendium PDF.
 
 ## Prerequisites
 
-- Python 3.10+ and [`uv`](https://github.com/astral-sh/uv)
+- Python 3.11+ and [`uv`](https://github.com/astral-sh/uv)
 - The sibling bond packages present under `projects/working/bond/` —
   `bond-manuscript` reads all 33 of them and declares `bond-api`,
   `bond-coordinator`, and `bond-utilities` as local path dependencies

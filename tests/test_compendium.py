@@ -30,6 +30,11 @@ N_FILMS = 27
 N_INFRA = 6
 
 
+def suite_present() -> bool:
+    """True when sibling package manuscripts are present (monorepo layout)."""
+    return (BOND / "goldfinger" / "manuscript").is_dir()
+
+
 def _entry_count(bib: str) -> int:
     return len(re.findall(r"@\w+\s*\{\s*([\w:.-]+)\s*,", bib))
 
@@ -144,7 +149,7 @@ def _scratch_wrapper(tmp_path: Path) -> Path:
     return tmp_path
 
 
-@pytest.mark.skipif(not (BOND / "output/aggregate/gate_manifest.json").is_file(), reason="gate manifest not present")
+@pytest.mark.skipif(not suite_present(), reason="sibling BOND packages are not present in a standalone checkout")
 def test_script_smoke_regen(tmp_path: Path) -> None:
     project = _scratch_wrapper(tmp_path)
     _regenerate(project)
@@ -154,7 +159,7 @@ def test_script_smoke_regen(tmp_path: Path) -> None:
     assert _entry_count((manuscript / "references.bib").read_text()) >= 100
 
 
-@pytest.mark.skipif(not (BOND / "output/aggregate/gate_manifest.json").is_file(), reason="gate manifest not present")
+@pytest.mark.skipif(not suite_present(), reason="sibling BOND packages are not present in a standalone checkout")
 def test_regeneration_is_deterministic(tmp_path: Path) -> None:
     project = _scratch_wrapper(tmp_path)
     manuscript = project / "docs" / "manuscript"
@@ -667,7 +672,7 @@ def test_committed_references_header_matches_generator() -> None:
 
 
 @pytest.mark.skipif(
-    not (BOND / "output/aggregate/gate_manifest.json").is_file(),
+    not suite_present(),
     reason="sibling BOND packages are not present in a standalone checkout",
 )
 def test_committed_generated_manuscript_matches_generator(tmp_path: Path) -> None:
@@ -686,3 +691,88 @@ def test_committed_generated_manuscript_matches_generator(tmp_path: Path) -> Non
         assert path.name in {f.name for f in generated.glob("*.md")}, path.name
         assert (generated / path.name).read_text() == path.read_text(), f"{path.name} is stale"
     assert (generated / "references.bib").read_text() == (MANUSCRIPT / "references.bib").read_text()
+
+
+def test_reference_listing_falls_back_to_editor_and_organization() -> None:
+    """Author-less entries keep their responsible party and never render ``— .``."""
+    from bond_manuscript import Reference, build_references_section
+
+    refs = [
+        Reference(
+            "wertz2011",
+            "@book{wertz2011, editor = {Wertz, James R.}, "
+            "title = {Space Mission Engineering: The New SMAD}}",
+            "pkg",
+        ),
+        Reference("iso8601", "@misc{iso8601, organization = {ISO}, title = {ISO 8601-1:2019}}", "pkg"),
+        Reference("anon", "@misc{anon, title = {No Responsible Party}}", "pkg"),
+    ]
+    section = build_references_section(refs)
+    assert "- **wertz2011** — Wertz, James R. *Space Mission Engineering: The New SMAD*." in section
+    assert "- **iso8601** — ISO. *ISO 8601-1:2019*." in section
+    assert "- **anon** — *No Responsible Party*." in section
+    assert "— . *" not in section
+    assert ".." not in section
+
+
+def test_import_package_sections_strips_package_relative_links(tmp_path: Path) -> None:
+    """Package-local file links must not dangle in the wrapper; text survives."""
+    from bond_manuscript.compendium import import_package_sections
+
+    pkg = tmp_path / "linked"
+    (pkg / "manuscript").mkdir(parents=True)
+    (pkg / "manuscript" / "01_introduction.md").write_text(
+        "# Introduction\n\n"
+        "See [the source](../../src/linked/module.py) and [the counts](../_generated/COUNTS.md).\n\n"
+        "External [reference](https://example.org/x) and anchor [section](#intro) stay usable.\n"
+    )
+    body, _figures = import_package_sections(pkg, "linked")
+    assert "../../src/linked/module.py" not in body
+    assert "../_generated/COUNTS.md" not in body
+    assert "the source" in body and "the counts" in body
+    assert "https://example.org/x" in body
+    assert "[section](#intro)" not in body
+    assert "section" in body
+
+
+def test_failed_generation_leaves_committed_chapters_intact(tmp_path: Path) -> None:
+    """A mid-build exception must not delete or alter the published manuscript."""
+    project = _scratch_wrapper(tmp_path)
+    manuscript = project / "docs" / "manuscript"
+    manuscript.mkdir(parents=True)
+    seeded = {
+        "00_abstract.md": "# Abstract\nHand-authored.\n",
+        "02_suite_architecture.md": "# Architecture\nold build\n",
+        "03_03_goldfinger.md": "# Goldfinger\nold chapter\n",
+        "99_references.md": "# References\nold list\n",
+        "references.bib": "@misc{old, title={Old}}\n",
+    }
+    for name, text in seeded.items():
+        (manuscript / name).write_text(text)
+
+    suite = tmp_path / "suite"
+    ok = suite / "goldfinger" / "manuscript"
+    ok.mkdir(parents=True)
+    (ok / "00_abstract.md").write_text("# Abstract\nGoldfinger abstract.\n")
+    (ok / "01_introduction.md").write_text("# Introduction\n\n" + "Sentence.\n" * 12)
+    broken = suite / "thunderball" / "manuscript"
+    broken.mkdir(parents=True)
+    (broken / "00_abstract.md").write_text("# Abstract\nThunderball abstract.\n")
+    (broken / "01_introduction.md").mkdir()  # reading this as a file raises
+
+    result = subprocess.run(
+        [
+            sys.executable,
+            str(project / "scripts" / "generate_compendium.py"),
+            "--bond-root",
+            str(suite),
+        ],
+        capture_output=True,
+        text=True,
+        cwd=project,
+        stdin=subprocess.DEVNULL,
+        check=False,
+    )
+    assert result.returncode != 0
+    for name, text in seeded.items():
+        assert (manuscript / name).read_text() == text, name

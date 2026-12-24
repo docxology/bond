@@ -8,7 +8,7 @@ DNA-targeted bioweapons, toxicology
 
 ## Abstract — HERACLES: mission summary
 
-No Time to Die: HERACLES — Special-Agent Mission Software — mission codename **HERACLES** — reduces the pharmaco-forensic threats of *No Time to Die* (2021) to deterministic, tested mathematics with a shared provenance ledger. The pure domain core in `src/no_time_to_die/` comprises **6** modules spanning three threat families: a DNA-targeted bioweapon countermeasure (target specificity, guide design, and delivery kinetics), poison-garden toxicology (dose–response and competitive-antagonist pharmacology), and poison-delivery forensics (exposure assessment and trace detection on the Vesper's glass). A thin adapter binds that core to the frozen bond-api mission protocol so the film is discoverable and drivable by the BOND suite orchestrator. The poison-garden catalog profiles **7** flora toxins spanning 0.8 to 10.0 mg/kg (median 1.5) — commonly-cited order-of-magnitude LD50 figures paired with invented Hill slopes. The HERACLES countermeasure demonstration selects a target guide that attains 66.67% specificity against a constructed reference genome with a planted, documented structure, and a combined neutralization probability of 49.59%. Guide design ranks 4 candidates by a Doench-style efficiency blended with population off-target burden; a screen over five invented inhibition constants restores 98.87% survival against a ricin dose; and the delivered exposure carries a margin of exposure of 8.333 (risk quotient 60) — a verdict of elevated risk. Forensic trace detection clears a limit-of-detection signal-to-noise ratio of 3.0 at an observed SNR of 9, recovering a dosable residue from the glass and identifying it as ricin. The entire assessment is deterministic — no module imports a clock or an RNG, the canonical input digest is `cb8fe93a43fc`, and two runs on one interpreter render byte-identical artifacts — and it is reproduced under Python 3.14.6, satisfying the suite's coverage, mock-free, and lineage gates. Every constant is registered with its provenance class in `data/claim_ledger.yaml`; none is a measurement.
+No Time to Die: HERACLES — Special-Agent Mission Software — mission codename **HERACLES** — reduces the pharmaco-forensic threats of *No Time to Die* (2021) to deterministic, tested mathematics with a shared provenance ledger. The pure domain core in `src/no_time_to_die/` comprises **6** modules spanning three threat families: a DNA-targeted bioweapon countermeasure (target specificity, guide design, and delivery kinetics), poison-garden toxicology (dose–response and competitive-antagonist pharmacology), and poison-delivery forensics (exposure assessment and trace detection on the Vesper's glass). A thin adapter binds that core to the frozen bond-api mission protocol so the film is discoverable and drivable by the BOND suite orchestrator. The poison-garden catalog profiles **7** flora toxins spanning 0.8 to 10.0 mg/kg (median 1.5) — commonly-cited order-of-magnitude LD50 figures paired with invented Hill slopes. The HERACLES countermeasure demonstration selects a target guide that attains 66.67% specificity against a constructed reference genome with a planted, documented structure, and a combined neutralization probability of 49.59%. Guide design ranks 4 candidates by a Doench-style efficiency blended with population off-target burden; a screen over five invented inhibition constants restores 98.87% survival against a ricin dose; and the delivered exposure carries a margin of exposure of 8.333 (risk quotient 60) — a verdict of elevated risk. Forensic trace detection clears a limit-of-detection signal-to-noise ratio of 3.0 at an observed SNR of 9, recovering a dosable residue from the glass and identifying it as ricin. The entire assessment is deterministic — no module imports a clock or an RNG, the canonical input digest is `cb8fe93a43fc`, and two runs on one interpreter render byte-identical artifacts — and it is reproduced under Python 3.15.2, satisfying the suite's coverage, mock-free, and lineage gates. Every constant is registered with its provenance class in `data/claim_ledger.yaml`; none is a measurement.
 
 ## Introduction — HERACLES: mission framing, the operational problem, and how to read this chapter
 
@@ -433,16 +433,17 @@ inevitable.
 
 ### Software environment
 
-- Python 3.14.6 (host), NumPy for the delivery/figure numerics,
+- Python 3.15.2 (host), NumPy for the delivery/figure numerics,
  matplotlib (Agg backend) for figure rendering, PyYAML for config loading.
-- Repository tree: isolated local-only package rooted at
- `projects/working/bond/no_time_to_die`; a local path dependency on the frozen
- `bond-api` protocol.
+- Repository tree: this repository, published as
+ `docxology/bond-no_time_to_die`; both suite dependencies — the frozen
+ `bond-api` protocol and `bond-utilities` — are recorded copies under
+ `vendor/`, resolved by path from inside the tree.
 
 ### Deterministic demonstration parameters
 
 Canonical inputs live in `src/no_time_to_die/demo.py` and
-`docs/manuscript/config.yaml`. Every value below is a resolved token read from those
+`config.yaml`. Every value below is a resolved token read from those
 constants at hydration time, so the table cannot drift from the code that runs:
 
 | Parameter | Value |
@@ -541,7 +542,7 @@ reworded, and the value gate now fails on any rendered token shaped like a date
 or a clock time.
 
 All demonstration inputs are fixed constants in `src/no_time_to_die/demo.py` and
-`docs/manuscript/config.yaml`; seed `11` is stable, though no code
+`config.yaml`; seed `11` is stable, though no code
 path draws from an RNG, so it currently governs nothing and is recorded for
 provenance only. The mission outcome carries a `Provenance` record with the
 package version, the seed, and a sha256 `input_hash` over the canonical inputs
@@ -570,7 +571,7 @@ shared demo result; none are hand-authored. Three gates protect this:
  control now deletes *every* key of a real demo result in turn and requires
  each deletion to surface as a named gate failure rather than as any other
  exception.
-2. The token cross-reference test scans `docs/manuscript/[0-9]*.md` and fails if any
+2. The token cross-reference test scans `[0-9]*.md` and fails if any
  `{`-delimited token is not produced by `generate_variables`.
 3. `z_generate_manuscript_variables.py` fails in strict mode on any token left
  unresolved after substitution.
@@ -588,7 +589,9 @@ measurement.
 
 ### Verification commands
 
-From the package root:
+These gates run on every push and pull request in
+`.github/workflows/ci.yml`, the authoritative
+enforcement. From the package root:
 
 ```bash
 uv run pytest tests/ --cov=src --cov-fail-under=90
@@ -602,7 +605,7 @@ git diff --exit-code # clean tree after regeneration
 ```
 
 The suite enforces ≥90% line+branch coverage on `src/` and zero mocks. Rendered
-under Python 3.14.6.
+under Python 3.15.2.
 
 ## Scope and Related Work — HERACLES: boundaries, positioning, and relationship to the literature
 

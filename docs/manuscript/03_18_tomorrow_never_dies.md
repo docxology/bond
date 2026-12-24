@@ -8,7 +8,7 @@ media manipulation, stealth
 
 ## Abstract — CARVER: mission summary
 
-**Tomorrow Never Dies: CARVER — Special-Agent Mission Software** (*Six Paired Models of Media, Radar, and Navigation Warfare: Disinformation and Narrative Control, Stealth Detection and Pulse Compression, GPS Denial and RAIM Integrity*). CARVER is a deterministic mission-software package that turns the media-warfare playbook of Elliot Carver into 6 quantitative, reproducible analyses, paired as attack and counter across media, radar, and navigation. A disinformation model simulates how a broadcast campaign converts a social network to a manufactured belief — 57.5% by campaign end, 11.5x the no-media baseline — and a bounded-confidence narrative model shows how a *selective* broadcast pulls the audience mean 54.2% toward the manufactured line while fragmenting it into echo chambers (bimodal split 0.402; the tipping point is a reach of just 19.6%). A radar model finds that a 20.0 dB low-RCS reduction drops a stealth hull's detection range to 40.7 km (25.7 km for a Rayleigh fluctuating hull), but pulse compression (27.0 dB, 15.0 m resolution, -13.5 dB range sidelobes) restores it to 108.2 km — 373% beyond an unmodulated pulse of the same range resolution; the Barker-13 code reaches that same 108.2 km at the cost of 577 m range resolution in exchange for a -22.2 dB sidelobe floor. A GPS-denial model drives effective C/N0 from 45 to 10.5 dB-Hz at 100 km — below the 25 dB-Hz carrier-lock threshold, so the modelled outcome is loss of lock rather than the 25.3 m the range-error formula extrapolates past its validity (clean-sky: 8.7 m) — and fails 0.429 of the maritime dependency network; its RAIM guardian bounds the damage (HPL 19.9 m) but catches a 20 m corrupted navigation measurement with only 25.2% probability on the worst-placed satellite (54.2% on the best-placed) — the parity projection sees only part of any single-satellite fault. Keywords: disinformation propagation, media manipulation, bounded-confidence opinion dynamics, echo chambers, radar cross-section, stealth detection, pulse compression, matched filtering, GPS denial, navigation failure cascade, RAIM, GNSS integrity monitoring, deterministic simulation, reproducible research.
+**Tomorrow Never Dies: CARVER — Special-Agent Mission Software** (*Six Paired Models of Media, Radar, and Navigation Warfare: Disinformation and Narrative Control, Stealth Detection and Pulse Compression, GPS Denial and RAIM Integrity*). CARVER is a deterministic mission-software package that turns the media-warfare playbook of Elliot Carver into 6 quantitative, reproducible analyses, paired as attack and counter across media, radar, and navigation. A disinformation model simulates how a broadcast campaign converts a social network to a manufactured belief — 64.2% by campaign end, 19.3x the no-media baseline — and a bounded-confidence narrative model shows how a *selective* broadcast pulls the audience mean 54.2% toward the manufactured line while fragmenting it into echo chambers (bimodal split 0.402; the tipping point is a reach of just 17.5%). A radar model finds that a 20.0 dB low-RCS reduction drops a stealth hull's detection range to 40.7 km (25.7 km for a Rayleigh fluctuating hull), but pulse compression (27.0 dB, 15.0 m resolution, -13.5 dB range sidelobes) restores it to 108.2 km — 373% beyond an unmodulated pulse of the same range resolution; the Barker-13 code reaches that same 108.2 km at the cost of 577 m range resolution in exchange for a -22.2 dB sidelobe floor. A GPS-denial model drives effective C/N0 from 45 to 10.5 dB-Hz at 100 km — below the 25 dB-Hz carrier-lock threshold, so the modelled outcome is loss of lock rather than the 25.3 m the range-error formula extrapolates past its validity (clean-sky: 8.7 m) — and fails 0.429 of the maritime dependency network; its RAIM guardian bounds the damage (HPL 19.9 m) but catches a 20 m corrupted navigation measurement with only 25.2% probability on the worst-placed satellite (54.2% on the best-placed) — the parity projection sees only part of any single-satellite fault. Keywords: disinformation propagation, media manipulation, bounded-confidence opinion dynamics, echo chambers, radar cross-section, stealth detection, pulse compression, matched filtering, GPS denial, navigation failure cascade, RAIM, GNSS integrity monitoring, deterministic simulation, reproducible research.
 
 ## Introduction — CARVER: mission framing, the operational problem, and how to read this chapter
 
@@ -55,7 +55,7 @@ The same core is wired to the BOND-API mission protocol (codename THE
 PROTOCOL): a `MissionProvider` named CARVER lets any coordinator discover the
 package by slug and drive the full brief → recon → plan → execute → debrief
 lifecycle, with every outcome carrying deterministic provenance. All numbers
-in this manuscript are injected from `docs/manuscript/config.yaml` and the real
+in this manuscript are injected from `manuscript/config.yaml` and the real
 domain modules — none are hand-authored in the prose.
 
 ## Methodology — CARVER: the analytical models and algorithms that drive the mission
@@ -90,8 +90,9 @@ returns the final consensus, the opinion variance (polarization), the bimodal
 split (fraction of agent pairs separated by more than ``2 * epsilon`` — a
 measure of echo-chamber fragmentation), and the media capture (the normalized
 shift of the mean toward the manufactured line versus a no-media baseline).
-`critical_media_reach` bisects the broadcast reach that just tips the discrete
-belief model to a target share: the *minimum* audience Carver must reach.
+`critical_media_reach` binary-searches the achievable exposed counts of the
+broadcast reach that just tips the discrete belief model to a target share: the
+*minimum* audience Carver must reach.
 
 ### Stealth-vessel detection
 
@@ -176,10 +177,10 @@ protection levels already use.
 
 ### Disinformation propagation
 
-Social spread alone converts 5.0% of the network. Adding
-Carver's broadcast multiplies that by 11.5x, ending at a
-57.5% belief share with an echo-chamber coefficient of
-0.913 and an amplification of 1.92 believers per
+Social spread alone converts 3.3% of the network. Adding
+Carver's broadcast multiplies that by 19.3x, ending at a
+64.2% belief share with an echo-chamber coefficient of
+0.935 and an amplification of 2.14 believers per
 directly-exposed agent — the broadcast does not merely seed the belief, it
 recruits the social channel that then carries it. The disinformation figure shows
 both trajectories.
@@ -195,7 +196,7 @@ toward the manufactured line (0.85), reaching a consensus of
 0.0202 and the bimodal split of 0.402 shows
 the audience fragmenting into detached opinion clusters — echo chambers. The
 tipping-point analysis finds that a broadcast reach of just
-19.6% is enough to drive the discrete belief model past a
+17.5% is enough to drive the discrete belief model past a
 majority. The narrative figure shows the opinion trajectory under the campaign.
 
 ![Narrative control: bounded-confidence opinion dynamics under a media campaign](output/figures/tomorrow_never_dies_narrative_control.png)
@@ -295,7 +296,7 @@ bias.
 CARVER demonstrates that the media-warfare instruments of *Tomorrow Never
 Dies* admit quantitative, reproducible models across six coupled analyses.
 Disinformation spreads through media exposure amplified by social diffusion —
-the broadcast multiplies the no-media baseline by 11.5x — and
+the broadcast multiplies the no-media baseline by 19.3x — and
 bounded confidence shows how a selective broadcast both moves the audience
 mean and fragments it into echo chambers. A stealth hull trades
 20.0 dB of radar cross-section for a
@@ -319,7 +320,7 @@ against its inputs.
 
 All results derive from one canonical, deterministic scenario
 (`src/tomorrow_never_dies/scenario.py`), parameterised in
-`docs/manuscript/config.yaml` and `SCENARIO_PARAMS`, executed with a fixed seed
+`manuscript/config.yaml` and `SCENARIO_PARAMS`, executed with a fixed seed
 7:
 
 Every value below is an injected token read out of `SCENARIO_PARAMS` itself,
@@ -363,7 +364,7 @@ regeneration, so the setup can never describe a run that did not happen.
 
 * Package: Tomorrow Never Dies: CARVER — Special-Agent Mission Software, version 0.1.0, maintained by
  Daniel Ari Friedman.
-* Python: 3.14.6.
+* Python: 3.15.2.
 * Determinism: fixed seed 7; no wall-clock anywhere in the
  persisted tree — not in mission outcomes (`wall_time_s = 0`) and not in this
  manuscript, which carries the committed manuscript date rather than a
@@ -378,7 +379,7 @@ uv run python scripts/z_generate_manuscript_variables.py
 uv run python scripts/run_mission.py
 ```
 
-Manuscript date 2026-08-04 (`paper.date` in `docs/manuscript/config.yaml`).
+Manuscript date 2026-08-04 (`paper.date` in `manuscript/config.yaml`).
 This is the committed date of the manuscript, not the time of the last
 regeneration: re-running the command above on an unchanged tree rewrites the
 same bytes, which it could not do if this line moved with the clock.
@@ -397,7 +398,7 @@ same bytes, which it could not do if this line moved with the clock.
  is asserted, not asserted-about, by `test_regeneration_is_byte_identical`
  in `tests/test_scripts_smoke.py`, which runs the generator twice across a
  second boundary and compares every artifact byte for byte. The single
- environment-derived token, `3.14.6`, is a property of the
+ environment-derived token, `3.15.2`, is a property of the
  interpreter, so the byte-identical claim is scoped to a fixed interpreter;
  the scenario numbers themselves are seeded and interpreter-independent.
 * **Canonical input hash**: the `script/driver` records a sha256
@@ -415,7 +416,7 @@ git status --short # clean
 ```
 
 Live test count and achieved coverage are tracked in
-[`docs/_generated/COUNTS.md`](../docs/_generated/COUNTS.md), not hardcoded in
+`docs/_generated/COUNTS.md`, not hardcoded in
 this manuscript.
 
 ### Artifacts
@@ -435,7 +436,7 @@ All under `output/` are regenerable and git-ignored.
 ### What is *not* reproducible from this manuscript alone
 
 The section files hold token placeholders, not numbers. Reading the raw
-`docs/manuscript/*.md` gives the argument but no values; the values only exist
+`manuscript/*.md` gives the argument but no values; the values only exist
 after `z_generate_manuscript_variables.py` has run the canonical scenario.
 That is deliberate — it makes a stale number impossible to ship, because
 there is no number in the source to go stale.

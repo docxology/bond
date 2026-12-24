@@ -343,8 +343,8 @@ disagreement, the token gate fails on any metric prose cites but code does not
 produce, and the coverage gate is set at 90% line-and-branch
 on `src/` with a zero-mock suite. Determinism is likewise enforced rather than
 asserted: the 4 figures are re-rendered and byte-compared in the
-test suite. The package is a local-only working tree and publishes no remote,
-so reproduction means re-running the pipeline in place — see
+test suite. The package ships as a published mirror with no archive deposit
+and no DOI, so reproduction means re-running the pipeline in place — see
 Reproducibility.
 
 ## Experimental Setup — SOLEX: canonical scenarios, parameters, and configuration
@@ -352,7 +352,7 @@ Reproducibility.
 This section fixes every input the results depend on. Nothing in the SOLEX
 package is sampled, fitted, or drawn from an external service: each model is
 evaluated on a canonical fixture defined in code, and the fixture is restated
-in `docs/manuscript/config.yaml` where it is verified against the code at token
+in `manuscript/config.yaml` where it is verified against the code at token
 generation time (see Reproducibility).
 
 ### Software environment
@@ -361,7 +361,7 @@ generation time (see Reproducibility).
 | --- | --- |
 | Package | `the_man_with_the_golden_gun` v0.1.0 |
 | Mission codename | SOLEX |
-| Python | 3.14.6 |
+| Python | 3.12.16 |
 | Domain modules | 6 (`solar_concentration.py, solar_tracking.py, lair_topology.py, lair_flows.py, duel_scheduler.py, deadline_scheduler.py`) |
 | Third-party runtime dependencies | `numpy`, `matplotlib`, `pyyaml`, `bond-api` |
 | Deterministic seed | 3 |
@@ -505,7 +505,7 @@ The package has three potential nondeterminism surfaces, and each is closed:
 No metric in this manuscript is typed by hand. Each is a double-brace
 placeholder resolved by
 `src/the_man_with_the_golden_gun/manuscript_variables.py::generate_variables`
-from `docs/manuscript/config.yaml` plus a live call into the domain models. Four
+from `manuscript/config.yaml` plus a live call into the domain models. Four
 gates hold that discipline in place:
 
 * `tests/test_manuscript_variables.py::test_all_manuscript_tokens_are_generated`
@@ -541,10 +541,10 @@ recorded in `docs/testing_philosophy.md`.
 
 ### What is not reproducible here
 
-This is a **local-only** working tree with no git remote and no published
-archive. There is no DOI, no Zenodo deposit, and no public URL: the metadata
-sidecars (`.zenodo.json`, `CITATION.cff`, `codemeta.json`) deliberately omit
-DOI fields rather than carrying a placeholder. Reproduction therefore means
+The code is public as a standalone mirror, but there is no archived release: no
+DOI, no Zenodo deposit, and no versioned artifact beyond the git history. The
+metadata sidecars (`.zenodo.json`, `CITATION.cff`, `codemeta.json`) deliberately
+omit DOI fields rather than carrying a placeholder. Reproduction therefore means
 re-running the commands above inside this checkout, not fetching a release.
 
 ## Scope and Related Work — SOLEX: boundaries, positioning, and relationship to the literature
@@ -623,13 +623,14 @@ fail rather than warn.
 
 ### Position in the fleet
 
-SOLEX depends on exactly one fleet package, `bond-api`, and only through a
-single adapter module. The 6 domain modules import
-nothing outside the standard library, so the scientific core survives
-independently of the protocol. Two integration points remain open and are
-tracked in `TODO.md`: persisting executed outcomes to a provenance store once
-`bond-utilities` ships, and cross-package missions once the coordinator lands.
-Neither requires a change to the domain core.
+SOLEX depends on exactly one fleet package, `bond-api`, and only through two
+protocol-facing modules (`mission.py` and `mission_cli.py`). The
+6 domain modules import nothing outside the standard
+library, so the scientific core survives independently of the protocol. Both fleet integration points described in
+earlier drafts have since landed — `bond-utilities` ships the provenance store
+and the coordinator reconciles this provider by slug — so what remains open is
+this package's own wiring, tracked as `E1` in `TODO.md` and requiring no change
+to the domain core.
 
 ## Appendix: Generated metric register
 
@@ -735,7 +736,7 @@ Sensitivity — site latitude (deg N, kWh/day):
 | Domain modules | 6 |
 | Figures | 4 |
 | Coverage gate | 90% line + branch on `src/` |
-| Python | 3.14.6 |
+| Python | 3.12.16 |
 | Timestamp | 2026-08-04T00:00:00Z |
 
 ## Sources — SOLEX: bibliography
