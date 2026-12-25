@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      - name: Set up Python
+        run: uv python install 3.12
+      - name: Install standalone runtime and dev dependencies
+        # The full lockfile references sibling path dependencies available only
+        # in the monorepo checkout; the standalone repo installs the libraries
+        # its source/tests import directly.
+        run: >-
+          uv pip install --system
+          "numpy>=1.24" "matplotlib>=3.7" "pyyaml>=6" "defusedxml>=0.7.1"
+          "scipy>=1.10" "pytest>=7.4" "pytest-cov>=4.1" "ruff>=0.6"
+      - name: Lint
+        run: ruff check src scripts tests
+      - name: Tests
+        run: pytest tests/ -q
