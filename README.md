@@ -73,6 +73,32 @@ are read from its live `MissionProvider`, and its references are merged into
 the unified `references.bib` (both real BibTeX and plain-numbered lists are
 handled and de-duplicated by key).
 
+## Usage
+
+**Prerequisites:** Python >= 3.11, [uv](https://docs.astral.sh/uv/), and the
+33 sibling BOND package checkouts in the suite root (`--bond-root`, default
+`..`) for regenerating chapters. A standalone checkout can read the committed
+manuscript but cannot rebuild chapters without those siblings.
+
+```bash
+# Install dependencies and dev tools (run from a suite checkout containing the sibling packages)
+uv sync --all-extras
+
+# Run the test suite (fleet-wide tests skip when siblings are absent)
+uv run pytest tests/ -q --cov=src --cov-fail-under=90
+
+# Main entry points
+uv run python scripts/generate_compendium.py [--bond-root SUITE_ROOT]
+uv run python scripts/z_generate_manuscript_variables.py
+```
+
+Lint and type checks (when ruff/mypy are available in the environment):
+
+```bash
+uv run ruff check src scripts tests
+uv run mypy src scripts
+```
+
 ## Regenerate + render
 
 ```bash

@@ -39,6 +39,7 @@ def _entry_count(bib: str) -> int:
     return len(re.findall(r"@\w+\s*\{\s*([\w:.-]+)\s*,", bib))
 
 
+@pytest.mark.skipif(not suite_present(), reason="sibling BOND packages are not present in a standalone checkout")
 def test_discover_33_packages() -> None:
     packages = discover_packages(BOND)
     assert len(packages) == 33
@@ -59,6 +60,7 @@ def test_manuscript_sections_complete() -> None:
     assert len(infra_chapters) == N_INFRA
 
 
+@pytest.mark.skipif(not suite_present(), reason="sibling BOND packages are not present in a standalone checkout")
 def test_imported_abstract_is_token_resolved() -> None:
     """goldfinger's abstract is imported with {{TOKEN}}s resolved to real values."""
     abstract = import_package_abstract(BOND / "goldfinger")
@@ -68,6 +70,7 @@ def test_imported_abstract_is_token_resolved() -> None:
     assert "corner" in abstract.lower() and "market" in abstract.lower()
 
 
+@pytest.mark.skipif(not suite_present(), reason="sibling BOND packages are not present in a standalone checkout")
 def test_unified_bibliography_merged() -> None:
     bibtext, refs = build_references_bib(discover_packages(BOND), BOND)
     assert len(refs) >= 100  # 100+ unique keys merged from the fleet
@@ -114,6 +117,7 @@ def test_references_bib_present() -> None:
     assert (MANUSCRIPT / "references.bib").read_text().count("@") >= 100
 
 
+@pytest.mark.skipif(not suite_present(), reason="sibling BOND packages are not present in a standalone checkout")
 def test_manuscript_variables_counts() -> None:
     variables = generate_variables(bond_root=BOND)
     assert variables["N_PACKAGES"] == "33"
@@ -176,6 +180,7 @@ def test_regeneration_is_deterministic(tmp_path: Path) -> None:
     assert after == before
 
 
+@pytest.mark.skipif(not suite_present(), reason="sibling BOND packages are not present in a standalone checkout")
 def test_parse_references_plain_and_bibtex() -> None:
     gold = parse_references(BOND / "goldfinger", "goldfinger")
     # Structural properties, not a placeholder key prefix: every parsed entry
@@ -187,6 +192,7 @@ def test_parse_references_plain_and_bibtex() -> None:
     assert tnd and any(k in {r.key for r in tnd} for k in ["ford_fulkerson", "edmonds_karp"])
 
 
+@pytest.mark.skipif(not suite_present(), reason="sibling BOND packages are not present in a standalone checkout")
 def test_brief_line_real_provider() -> None:
     from bond_manuscript import compendium
 
@@ -195,6 +201,7 @@ def test_brief_line_real_provider() -> None:
     assert "corner the gold market" in line
 
 
+@pytest.mark.skipif(not suite_present(), reason="sibling BOND packages are not present in a standalone checkout")
 def test_build_package_section_film() -> None:
     from bond_manuscript import compendium
 
@@ -214,6 +221,7 @@ def test_build_package_section_film() -> None:
         assert isinstance(dest, str) and dest.startswith("goldfinger_")
 
 
+@pytest.mark.skipif(not suite_present(), reason="sibling BOND packages are not present in a standalone checkout")
 def test_build_architecture_section() -> None:
     from bond_manuscript import compendium
 
@@ -227,6 +235,7 @@ def test_build_architecture_section() -> None:
         assert "## Aggregate quality gate and coverage evidence" in section
 
 
+@pytest.mark.skipif(not suite_present(), reason="sibling BOND packages are not present in a standalone checkout")
 def test_build_references_section_groups_by_source() -> None:
     from bond_manuscript import compendium
 
@@ -249,6 +258,7 @@ def test_import_abstract_fallback_strips_tokens(tmp_path) -> None:
     assert "Abstract" not in abstract.replace("abstract", "")  # heading dropped
 
 
+@pytest.mark.skipif(not suite_present(), reason="sibling BOND packages are not present in a standalone checkout")
 def test_build_package_section_infra() -> None:
     from bond_manuscript import compendium
 
@@ -497,6 +507,7 @@ def test_every_chapter_carries_full_manuscript() -> None:
     assert not small, small
 
 
+@pytest.mark.skipif(not suite_present(), reason="sibling BOND packages are not present in a standalone checkout")
 def test_full_manuscript_sections_hydrated_and_structure_preserved() -> None:
     """Sections import with tokens resolved and markdown/LaTeX structure intact."""
     from bond_manuscript import compendium
