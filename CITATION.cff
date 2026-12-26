@@ -15,4 +15,4 @@ message: If you use this software, please cite it using the metadata from this f
 repository-code: https://github.com/docxology/bond
 title: PROJECT BOND — The Special-Agent Operations Compendium
 type: software
-version: 1.0.0
+version: "1.0.0"
