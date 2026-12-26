@@ -113,3 +113,9 @@ Output: `output/pdf/bond-manuscript_combined.pdf`, with per-section HTML under
 - [`../README.md`](../README.md) — what the compendium is
 - [Package maintenance](../package-maintenance.md) — dependency provenance and citation records
 - repository manuscript semantics (referenced guide `docs/guides/manuscript-semantics.md` not present in repo — needs owner input)
+
+## Repository-standard render path
+
+`docs/manuscript/config.yaml` lists the canonical ordered section `files` for the docxology public-repository standard. Validate and render an offline Markdown/HTML edition with `python scripts/render_manuscript.py --root . --validate-only` and `python scripts/render_manuscript.py --root . --formats md,html`; rendered output and `render_manifest.json` go to `output/manuscript/` and are regenerable.
+The wrapper manuscript imports one chapter per BOND package; its top-level sources contain `{{TOKEN}}` markers hydrated by `scripts/z_generate_manuscript_variables.py`. `config.yaml` lists the token-free hydrated sections in `docs/manuscript/resolved/` for the standard renderer; use `python scripts/render_manuscript.py --root . --formats md,html` for an offline render.
+
