@@ -85,3 +85,6 @@ uv run python scripts/generate_compendium.py
 - [Verification](verification.md) — reproducible commands and evidence
 - Guides: [getting started](guides/getting-started.md), [testing](guides/testing.md), [manuscript rendering](guides/manuscript-rendering.md), [versioning and releases](guides/versioning-and-releases.md)
 
+## API reference
+
+- [API reference](api/README.md) — generated index of the `bond_manuscript` public API and links to its generator.
