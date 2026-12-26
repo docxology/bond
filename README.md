@@ -140,3 +140,7 @@ The 33 source packages this compendium imports from live outside this
 repository: `scripts/generate_compendium.py` resolves the suite root from
 `--bond-root` (default `..`) and needs those sibling checkouts to regenerate
 the chapters. The published tree carries the wrapper plus its generated sections.
+
+## License and citation
+
+This package is released under the MIT license (see [LICENSE](LICENSE)); cite it using [CITATION.cff](CITATION.cff). Documentation lives under [docs/](docs/README.md), including the [documentation index](docs/documentation-index.md), [verification notes](docs/verification.md), and [API reference](docs/api/README.md).
