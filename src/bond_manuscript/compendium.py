@@ -32,13 +32,13 @@ from pathlib import Path
 from .gate_manifest import read_gate_manifest
 
 __all__ = [
+    "ImportedChapter",
     "PackageInfo",
     "Reference",
     "ReferenceConflict",
-    "build_references_bib",
     "build_architecture_section",
     "build_package_section",
-    "ImportedChapter",
+    "build_references_bib",
     "discover_packages",
     "import_package_abstract",
     "import_package_sections",
@@ -51,6 +51,7 @@ __all__ = [
 FILM_NUMBER = "03"
 INFRA_NUMBER = "04"
 
+_TextMatch = re.Match[str]
 _TOKEN = re.compile(r"\{\{\s*[A-Za-z0-9_]+\s*\}\}")
 _YEAR = re.compile(r"\b(1[89]\d{2}|20\d{2})\b")
 _ITALIC = re.compile(r"\*([^*]+)\*")
@@ -171,7 +172,7 @@ def discover_packages(bond_root: Path) -> list[PackageInfo]:
 # --------------------------------------------------------------------------- #
 
 
-def _resolve_tokens(text: str, variables: "dict[str, object]") -> str:
+def _resolve_tokens(text: str, variables: dict[str, object]) -> str:
     """Substitute ``{TOKEN}`` spans from a package's manuscript variables.
 
     Values are coerced to ``str``. ``manuscript_variables.json`` carries real
@@ -181,7 +182,7 @@ def _resolve_tokens(text: str, variables: "dict[str, object]") -> str:
     said ``dict[str, str]``, which is what made the wrong assumption look safe.
     """
 
-    def _sub(match: "re.Match[str]") -> str:
+    def _sub(match: _TextMatch) -> str:
         name = match.group(0).strip("{}").strip()
         value = variables.get(name, "")
         return "" if value is None else str(value)
@@ -350,7 +351,7 @@ def _parse_bibtex_entries(text: str, slug: str) -> list[Reference]:
         entries.append(Reference(key=key, bibtex=_escape_bibtex_text(block.strip()), source_package=slug))
         pos = i
     # De-duplicate by key within this package (later wins).
-    dedup: "OrderedDict[str, Reference]" = OrderedDict()
+    dedup: OrderedDict[str, Reference] = OrderedDict()
     for ref in entries:
         dedup[ref.key] = ref
     return list(dedup.values())
@@ -418,7 +419,7 @@ def merge_references(
     order, and every key defined in more than one package is reported in
     ``conflicts`` instead of being silently overwritten.
     """
-    merged: "OrderedDict[str, Reference]" = OrderedDict()
+    merged: OrderedDict[str, Reference] = OrderedDict()
     conflicts: list[ReferenceConflict] = []
     for pkg in packages:
         for ref in parse_references(bond_root / pkg.slug, pkg.slug):
@@ -459,7 +460,7 @@ def build_references_bib(packages: list[PackageInfo], bond_root: Path) -> tuple[
 _SECTION_RE = re.compile(r"^(0[1-9]|[1-8]\d)_[^/]+\.md$")
 
 
-def _package_variables(package_dir: Path) -> "dict[str, object]":
+def _package_variables(package_dir: Path) -> dict[str, object]:
     """Return a package's manuscript_variables.json as a dict (never raises)."""
     vp = _find_variables_json(package_dir)
     if vp is None:
@@ -478,7 +479,7 @@ def _package_variables(package_dir: Path) -> "dict[str, object]":
 #: chapter's section from another's.  The compendium therefore enriches each
 #: canonical section title with the chapter's mission codename, so every
 #: ``##`` heading in the combined manuscript carries its film identity.
-SECTION_TITLES: "dict[str, str]" = {
+SECTION_TITLES: dict[str, str] = {
     "abstract": "Abstract — {codename}: the mission, its models, and the measured results at a glance",
     "introduction": "Introduction — {codename}: mission framing, the operational problem, and how to read this chapter",
     "methodology": "Methodology — {codename}: the analytical models and algorithms that drive the mission",
@@ -618,7 +619,7 @@ def _neutralize_crossrefs(body: str) -> str:
 #: object the package's own figure/table/equation defines.  Formalism kinds
 #: (def/prop/thm/lem/cor) are NOT here — their blocks are imported with labels,
 #: so those references resolve via pandoc-crossref.
-_CROSSREF_NOUNS: "dict[str, str]" = {
+_CROSSREF_NOUNS: dict[str, str] = {
     "fig": "figure",
     "tbl": "table",
     "eq": "equation",
@@ -626,7 +627,7 @@ _CROSSREF_NOUNS: "dict[str, str]" = {
 }
 
 
-def _crossref_to_prose(match: "re.Match[str]") -> str:
+def _crossref_to_prose(match: _TextMatch) -> str:
     """Render a package-local cross-reference as readable prose.
 
     ``[@sec:results]`` becomes ``the results section``, ``[@fig:leverage]``
@@ -660,7 +661,7 @@ def _process_figures(text: str, package_dir: Path, slug: str) -> tuple[str, list
     """
     figures: list[tuple[Path, str]] = []
 
-    def _sub(match: "re.Match[str]") -> str:
+    def _sub(match: _TextMatch) -> str:
         caption = match.group(1).strip()
         src = match.group(2).strip()
         # The fleet uses three figure-path conventions: most packages embed
@@ -743,7 +744,7 @@ def import_package_sections(
 #: compendium's environment lacked, the import raised ModuleNotFoundError, and
 #: the chapter simply rendered one line shorter with nothing reported. Failures
 #: are recorded here so a caller can see that content went missing.
-BRIEF_FAILURES: "dict[str, str]" = {}
+BRIEF_FAILURES: dict[str, str] = {}
 
 
 def _brief_line(package_dir: Path, slug: str) -> str:
@@ -1018,8 +1019,8 @@ def _reference_listing_line(ref: Reference) -> str:
     title = latex_to_text(_bib_field_value(ref.bibtex, "title"))
     responsible = latex_to_text(_bib_field_value(ref.bibtex, "author"))
     if not responsible:
-        for field in ("editor", "organization", "publisher", "howpublished"):
-            responsible = latex_to_text(_bib_field_value(ref.bibtex, field))
+        for field_name in ("editor", "organization", "publisher", "howpublished"):
+            responsible = latex_to_text(_bib_field_value(ref.bibtex, field_name))
             if responsible:
                 break
     prefix = f"- **{ref.key}** — "
@@ -1041,7 +1042,7 @@ def build_references_section(references: list[Reference]) -> str:
     lines.append("Merged automatically from every package's `manuscript/references.bib` into")
     lines.append("the unified `references.bib`. Keys are cited from the package chapters.")
     lines.append("")
-    groups: "OrderedDict[str, list[Reference]]" = OrderedDict()
+    groups: OrderedDict[str, list[Reference]] = OrderedDict()
     for ref in references:
         groups.setdefault(ref.source_package, []).append(ref)
     for package, entries in groups.items():

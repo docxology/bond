@@ -1,9 +1,8 @@
 # Manuscript syntax reference
 
-Markup rules for the compendium's sections. The repository-wide semantics are in
-`docs/guides/manuscript-semantics.md` (referenced guide not present in repo — needs owner input);
-this file covers what is specific to a **wrapper** manuscript whose chapters are
-imported from documents written to render somewhere else.
+The [syntax guide](../syntax_guide.md) explains how the compendium handles
+tokens, citations and cross-references. This reference covers the markup used
+when importing chapters from other manuscripts.
 
 Most of these rules apply to the three hand-authored sections. The generated
 chapters follow them because `build_package_section()` and
@@ -140,6 +139,5 @@ conclusion" as closers. Keep one idea per paragraph.
 ## See also
 
 - [`AGENTS.md`](AGENTS.md) — which sections are generated, and the token protocol
-- [`../syntax_guide.md`](../syntax_guide.md) — the same rules with rationale
 - [`../rendering_pipeline.md`](../rendering_pipeline.md) — build steps
 - [`preamble.md`](preamble.md) — the active LaTeX preamble

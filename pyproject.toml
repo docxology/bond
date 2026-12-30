@@ -79,6 +79,10 @@ exclude_lines = [
 [tool.uv]
 # Inherits workspace settings from root pyproject.toml
 
+[tool.ruff.lint]
+# The two orchestrators import the package after setting up sys.path.
+extend-select = ["E402"]
+
 [tool.mypy]
 # `scripts/` inject `src/` onto sys.path at runtime; mypy needs the same hint so
 # `uv run mypy src/ scripts/` type-checks the thin orchestrators too.

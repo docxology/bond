@@ -9,6 +9,7 @@ Consumed by: config.yaml ``connector_search:`` block.
 See: infrastructure/search/connectors/config.py
 """
 
+# ruff: noqa: N999  # The pipeline calls this stage by its numbered filename.
 from __future__ import annotations
 
 import json
@@ -19,11 +20,10 @@ PROJECT_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_DIR / "_template_resources"))
 
 try:
-    import yaml  # noqa: E402
-
-    from infrastructure.core.logging.utils import get_logger  # noqa: E402
-    from infrastructure.search.connectors.config import load_connector_search_config  # noqa: E402
-    from infrastructure.search.connectors import list_connectors, search_connector  # noqa: E402
+    import yaml
+    from infrastructure.core.logging.utils import get_logger
+    from infrastructure.search.connectors import list_connectors, search_connector
+    from infrastructure.search.connectors.config import load_connector_search_config
 except ImportError as _exc:  # pragma: no cover - vendored infra guard
     sys.stderr.write(
         "08_connector_search: cannot import infrastructure "

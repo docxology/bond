@@ -112,7 +112,7 @@ Output: `output/pdf/bond-manuscript_combined.pdf`, with per-section HTML under
 
 - [`../README.md`](../README.md) — what the compendium is
 - [Package maintenance](../package-maintenance.md) — dependency provenance and citation records
-- repository manuscript semantics (referenced guide `docs/guides/manuscript-semantics.md` not present in repo — needs owner input)
+- [Syntax guide](../syntax_guide.md) — tokens, citations and cross-references in imported chapters
 
 ## Repository-standard render path
 
