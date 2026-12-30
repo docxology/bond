@@ -21,17 +21,25 @@ def read_gate_manifest(bond_root: Path) -> dict[str, GateRow] | None:
         payload = json.loads(path.read_text(encoding="utf-8"))
     except FileNotFoundError:
         return None
-    if not isinstance(payload, dict) or not isinstance(payload.get("packages"), list):
-        raise ValueError(f"{path}: expected a packages list")
-    v1 = payload.get("manifest") == "bond-ops-gate" and type(payload.get("schema_version")) is int and payload["schema_version"] == 1
+    match payload:
+        case {"packages": list() as packages}:
+            v1 = (
+                payload.get("manifest") == "bond-ops-gate"
+                and type(payload.get("schema_version")) is int
+                and payload["schema_version"] == 1
+            )
+        case _:
+            raise ValueError(f"{path}: expected a packages list")
     if not v1 and ("manifest" in payload or "schema_version" in payload):
         raise ValueError(f"{path}: unsupported gate manifest")
 
     results: dict[str, GateRow] = {}
-    for row in payload["packages"]:
-        if not isinstance(row, dict):
-            raise ValueError(f"{path}: expected a package row")
-        slug = row.get("slug" if v1 else "package")
+    for row in packages:
+        match row:
+            case dict():
+                slug = row.get("slug" if v1 else "package")
+            case _:
+                raise ValueError(f"{path}: expected a package row")
         if not isinstance(slug, str) or not slug or slug != slug.strip() or slug in results:
             raise ValueError(f"{path}: invalid or duplicate package name {slug!r}")
         coverage = row.get("coverage")

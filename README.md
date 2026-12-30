@@ -133,7 +133,7 @@ src/bond_manuscript/   compendium.py (discovery, abstract import, bib merge, sec
                        manuscript_variables.py ({{TOKEN}} map from live discovery)
 scripts/               generate_compendium.py · z_generate_manuscript_variables.py
 docs/manuscript/            the wrapper manuscript (sections + unified references.bib)
-tests/                 43 tests, no mocks, ≥90% coverage on src/
+tests/                 compendium and repository checks (pytest tests/ -q)
 ```
 
 The 33 source packages this compendium imports from live outside this

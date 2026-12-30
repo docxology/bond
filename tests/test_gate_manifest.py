@@ -44,6 +44,17 @@ def test_legacy_reports_coverage_without_inferring_verdict(tmp_path: Path) -> No
     assert read_gate_manifest(tmp_path) == {"bond-api": GateRow(100, "Legacy coverage row")}
 
 
+@pytest.mark.parametrize("payload, diagnostic", [
+    ([], "expected a packages list"),
+    ({"packages": {}}, "expected a packages list"),
+    ({"packages": [None]}, "expected a package row"),
+])
+def test_rejects_malformed_manifest_shapes(tmp_path: Path, payload: object, diagnostic: str) -> None:
+    _write(tmp_path, payload)
+    with pytest.raises(ValueError, match=diagnostic):
+        read_gate_manifest(tmp_path)
+
+
 @pytest.mark.parametrize("coverage", [True, float("inf"), float("nan"), -1, 101, "100"])
 def test_rejects_invalid_measurements(tmp_path: Path, coverage: float) -> None:
     _write(tmp_path, _v1(_v1_row("bond-api", coverage)))

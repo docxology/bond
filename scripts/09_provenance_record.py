@@ -11,6 +11,7 @@ Consumed by: config.yaml ``provenance:`` block.
 See: infrastructure/provenance/config.py, infrastructure/provenance/store.py
 """
 
+# ruff: noqa: N999  # The pipeline calls this stage by its numbered filename.
 from __future__ import annotations
 
 import sys
@@ -20,9 +21,9 @@ PROJECT_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_DIR / "_template_resources"))
 
 try:
-    from infrastructure.core.logging.utils import get_logger  # noqa: E402
-    from infrastructure.provenance import Provenance, RunNode  # noqa: E402
-    from infrastructure.provenance.config import load_provenance_config  # noqa: E402
+    from infrastructure.core.logging.utils import get_logger
+    from infrastructure.provenance import Provenance, RunNode
+    from infrastructure.provenance.config import load_provenance_config
 except ImportError as _exc:  # pragma: no cover - vendored infra guard
     sys.stderr.write(
         "09_provenance_record: cannot import infrastructure "

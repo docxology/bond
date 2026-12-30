@@ -37,7 +37,9 @@ def main() -> int:
 
     try:
         from infrastructure.core.project_paths import resolve_source_manuscript_dir
-        from infrastructure.rendering.manuscript_injection import write_resolved_manuscript_tree
+        from infrastructure.rendering.manuscript_injection import (
+            write_resolved_manuscript_tree,
+        )
     except ImportError as exc:  # pragma: no cover - renderer dependency guard
         print(f"Cannot import manuscript renderer from {renderer_root}: {exc}", file=sys.stderr)
         return 2

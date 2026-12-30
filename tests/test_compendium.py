@@ -11,6 +11,7 @@ import re
 import shutil
 import subprocess
 import sys
+from importlib.util import find_spec
 from pathlib import Path
 
 import pytest
@@ -30,9 +31,17 @@ N_FILMS = 27
 N_INFRA = 6
 
 
-def suite_present() -> bool:
-    """True when sibling package manuscripts are present (monorepo layout)."""
-    return (BOND / "goldfinger" / "manuscript").is_dir()
+def suite_present(bond_root: Path = BOND) -> bool:
+    """Require both a film and the coordinator manuscript to identify a suite."""
+    return all(
+        (bond_root / slug / "manuscript").is_dir()
+        for slug in ("goldfinger", "bond-coordinator")
+    )
+
+
+def test_one_sibling_is_not_a_suite(tmp_path: Path) -> None:
+    (tmp_path / "goldfinger" / "manuscript").mkdir(parents=True)
+    assert not suite_present(tmp_path)
 
 
 def _entry_count(bib: str) -> int:
@@ -60,6 +69,26 @@ def test_manuscript_sections_complete() -> None:
     assert len(infra_chapters) == N_INFRA
 
 
+@pytest.mark.parametrize("page", ["README.md", "SYNTAX.md"])
+def test_manuscript_docs_link_to_the_syntax_guide(page: str) -> None:
+    """Both entry points lead to the checked-in rules for imported chapters."""
+    text = (MANUSCRIPT / page).read_text(encoding="utf-8")
+    guide = "../syntax_guide.md"
+    assert f"]({guide})" in text
+    assert (MANUSCRIPT / guide).is_file()
+    assert "manuscript-semantics.md" not in text
+    assert "needs owner input" not in text.lower()
+
+
+def test_readme_reports_test_commands_without_fixed_counts() -> None:
+    """The suite size depends on the available sibling packages."""
+    readme = (WRAPPER / "README.md").read_text(encoding="utf-8")
+    assert "pytest tests/" in readme
+    entry = re.search(r"^tests/\s+(.+)$", readme, re.MULTILINE)
+    assert entry is not None
+    assert not re.search(r"\b\d+\s+tests\b|\d+%", entry.group(1))
+
+
 @pytest.mark.skipif(not suite_present(), reason="sibling BOND packages are not present in a standalone checkout")
 def test_imported_abstract_is_token_resolved() -> None:
     """goldfinger's abstract is imported with {{TOKEN}}s resolved to real values."""
@@ -72,7 +101,7 @@ def test_imported_abstract_is_token_resolved() -> None:
 
 @pytest.mark.skipif(not suite_present(), reason="sibling BOND packages are not present in a standalone checkout")
 def test_unified_bibliography_merged() -> None:
-    bibtext, refs = build_references_bib(discover_packages(BOND), BOND)
+    _, refs = build_references_bib(discover_packages(BOND), BOND)
     assert len(refs) >= 100  # 100+ unique keys merged from the fleet
     keys = [r.key for r in refs]
     assert len(keys) == len(set(keys))  # all keys unique
@@ -92,7 +121,7 @@ def test_generated_bibtex_is_balanced() -> None:
     assert bib.count("{") == bib.count("}")
     assert _entry_count(bib) >= 100
     # No plain-text `[n]` fragments leaked into the BibTeX.
-    assert not re.search(r"^\s*\[[0-9]+\]", bib, re.M)
+    assert not re.search(r"^\s*\[[0-9]+\]", bib, re.MULTILINE)
     keys = re.findall(r"@\w+\s*\{\s*([\w:.-]+)\s*,", bib)
     assert len({key.lower() for key in keys}) == len(keys)
     assert "@article{brandes2001," in bib
@@ -101,6 +130,7 @@ def test_generated_bibtex_is_balanced() -> None:
     assert "Wiley \\& Sons" in bib
 
 
+@pytest.mark.skipif(not suite_present(), reason="sibling BOND packages are not present in a standalone checkout")
 def test_every_package_chapter_present_on_disk() -> None:
     for pkg in discover_packages(BOND):
         if pkg.kind == "film":
@@ -365,7 +395,11 @@ def test_import_abstract_survives_corrupt_variables(tmp_path) -> None:
     assert "{{" not in abstract and "Value" in abstract
 
 
-def test_discover_packages_skips_absent_manuscripts(tmp_path) -> None:
+@pytest.mark.skipif(
+    not suite_present() and find_spec("bond_coordinator") is None,
+    reason="empty-tree discovery still needs the coordinator registry",
+)
+def test_discover_packages_skips_absent_manuscripts(tmp_path: Path) -> None:
     """Roster entries without a manuscript directory are not emitted."""
     assert discover_packages(tmp_path) == []
 
@@ -394,6 +428,7 @@ def test_latex_to_text_resolves_accents_without_stray_macros() -> None:
     assert latex_to_text(r"\texttt{market\_attack}") == "market_attack"
 
 
+@pytest.mark.skipif(not suite_present(), reason="sibling BOND packages are not present in a standalone checkout")
 def test_references_section_emits_no_latex_backslashes() -> None:
     """The rendered references list must be free of raw LaTeX control sequences."""
     from bond_manuscript import compendium
@@ -418,6 +453,7 @@ def test_variables_found_under_either_convention(tmp_path) -> None:
         assert "**bond-ops**" in import_package_abstract(pkg)
 
 
+@pytest.mark.skipif(not suite_present(), reason="sibling BOND packages are not present in a standalone checkout")
 def test_no_empty_bold_in_any_imported_abstract() -> None:
     """No real package abstract may import with its tokens stripped to nothing."""
     offenders = []
@@ -428,6 +464,7 @@ def test_no_empty_bold_in_any_imported_abstract() -> None:
     assert not offenders, offenders
 
 
+@pytest.mark.skipif(not suite_present(), reason="sibling BOND packages are not present in a standalone checkout")
 def test_imported_abstracts_carry_no_dangling_crossrefs() -> None:
     """Package-local labels that cannot resolve must not survive into the wrapper.
 
@@ -546,6 +583,7 @@ def test_imported_sections_use_backend_safe_math_macros() -> None:
     assert "@brandes2001" in text
 
 
+@pytest.mark.skipif(not suite_present(), reason="sibling BOND packages are not present in a standalone checkout")
 def test_every_package_figure_embeds_resolve_and_copy() -> None:
     """Every source figure embed must resolve and be copied, never caption-only.
 
@@ -632,7 +670,12 @@ def test_duplicate_bib_key_is_reported_and_grouped_once(tmp_path) -> None:
     source_package changed while its dict position did not. Grouping only
     adjacent entries then emitted the same package heading many times.
     """
-    from bond_manuscript import PackageInfo, ReferenceConflict, build_references_section, merge_references
+    from bond_manuscript import (
+        PackageInfo,
+        ReferenceConflict,
+        build_references_section,
+        merge_references,
+    )
 
     bodies = {
         "pkg_alpha": "@article{shared,title={Shared A},author={Author A}}\n"

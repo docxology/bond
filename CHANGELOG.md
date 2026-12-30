@@ -6,6 +6,15 @@ All notable changes to `bond` are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Standalone tests skip checks that require sibling manuscripts or an
+  unavailable coordinator registry. The full suite retains its fleet checks.
+- The README gives the test command, and both manuscript guides link to the
+  repository's syntax guide.
+- The standalone lint check covers script imports while preserving numbered
+  pipeline filenames and the manifest reader's validation errors.
+
 ## [1.0.0] - 2026-12-26
 
 ### Added

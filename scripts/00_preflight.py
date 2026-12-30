@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Pre-flight check for manuscript rendering prerequisites."""
 
+# ruff: noqa: N999  # The pipeline calls this stage by its numbered filename.
 from __future__ import annotations
 
 import sys
@@ -10,7 +11,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "_template_resources"))
 
 try:
-    from infrastructure.rendering.preflight import run_manuscript_preflight  # noqa: E402
+    from infrastructure.rendering.preflight import run_manuscript_preflight
 except ImportError as _exc:  # pragma: no cover - vendored infra guard
     sys.stderr.write(
         "00_preflight: cannot import infrastructure "

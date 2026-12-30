@@ -9,6 +9,7 @@ Consumed by: config.yaml ``research_workflow:`` block.
 See: infrastructure/research/config.py
 """
 
+# ruff: noqa: N999  # The pipeline calls this stage by its numbered filename.
 from __future__ import annotations
 
 import sys
@@ -18,8 +19,8 @@ PROJECT_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_DIR / "_template_resources"))
 
 try:
-    from infrastructure.core.logging.utils import get_logger  # noqa: E402
-    from infrastructure.research.config import load_research_workflow_config  # noqa: E402
+    from infrastructure.core.logging.utils import get_logger
+    from infrastructure.research.config import load_research_workflow_config
 except ImportError as _exc:  # pragma: no cover - vendored infra guard
     sys.stderr.write(
         "10_research_workflow: cannot import infrastructure "
