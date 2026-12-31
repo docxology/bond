@@ -1,32 +1,38 @@
 ---
 name: infrastructure-docker
-description: Container build and compose assets for the research template. Use when reproducing CI or cloud environments with Docker, following docs/CLOUD_DEPLOY.md, or wiring Ollama sidecars via docker-compose.
+description: Reference-only mirror of the template container build and compose assets. Use when checking the canonical Docker layout or understanding why the vendored Compose context cannot build in place.
 ---
 
 # Skill Descriptor — infrastructure/docker
 
 ## Module Overview
 
-Containerization assets for running the template in a consistent environment.
+Vendored, reference-only copy of the template's containerization assets. The
+canonical maintained versions live in the template repository's
+`infrastructure/docker/`.
 
 ## Capabilities
 
-- **Docker container build**: `Dockerfile` provides a reproducible build environment
-- **Multi-service orchestration**: `docker-compose.yml` manages dev environment and optional Ollama
+- **Docker container build**: `Dockerfile` documents the canonical build inputs
+  (`pyproject.toml`, `uv.lock`, project sources)
+- **Multi-service orchestration**: `docker-compose.yml` documents the canonical
+  dev and optional Ollama services
 
 ## Use Cases
 
-1. **Local development**: Run pipeline in container for consistent environment
-2. **Cloud deployment**: Deploy using Docker for reproducibility
-3. **Ollama integration**: Optional LLM support via docker-compose
+1. **Reference**: inspect the expected container layout and COPY inputs
+2. **Materialization**: copy `infrastructure/` into a project root that has
+   `pyproject.toml` and `uv.lock` before running Compose
 
 ## Integration Points
 
-- Referenced by [`docs/CLOUD_DEPLOY.md`](../../docs/CLOUD_DEPLOY.md) for headless and container deployment
-- Invoked directly via `docker build` / `docker compose` (not wired into the default Python pipeline stages)
+- Not wired into the default Python pipeline stages
+- [`README.md`](README.md) records the build-context prerequisites, the
+  reference-only status of this `_template_resources/` copy, and bond's sibling
+  `bond-coordinator` / `bond-utilities` path dependencies
 
 ## See Also
 
-- [`docs/CLOUD_DEPLOY.md`](../../docs/CLOUD_DEPLOY.md)
+- [`README.md`](README.md)
 - [`infrastructure/docker/Dockerfile`](Dockerfile)
 - [`infrastructure/docker/docker-compose.yml`](docker-compose.yml)
