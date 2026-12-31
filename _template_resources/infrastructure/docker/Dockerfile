@@ -1,5 +1,10 @@
 # Research Project Template - Development Environment
 # Modernized with uv for fast, reproducible dependency management
+#
+# Canonical template layout only: build context must be the project root that
+# supplies pyproject.toml and uv.lock (COPY inputs below) plus any local path
+# dependencies recorded in uv.lock. The copy under _template_resources/ is a
+# reference mirror; see README.md for prerequisites and materialization.
 FROM python:3.12-slim
 
 # Set environment variables

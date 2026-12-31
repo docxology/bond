@@ -8,6 +8,10 @@ All notable changes to `bond` are documented here. The format follows
 
 ### Fixed
 
+- Document that the vendored Compose/Docker assets under
+  `_template_resources/infrastructure/docker/` are reference-only, record the
+  `pyproject.toml`/`uv.lock` COPY inputs and materialization layout, and list
+  bond's sibling `bond-coordinator`/`bond-utilities` build-context prerequisites.
 - Standalone tests skip checks that require sibling manuscripts or an
   unavailable coordinator registry. The full suite retains its fleet checks.
 - The README gives the test command, and both manuscript guides link to the
