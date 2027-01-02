@@ -830,3 +830,103 @@ def test_failed_generation_leaves_committed_chapters_intact(tmp_path: Path) -> N
     assert result.returncode != 0
     for name, text in seeded.items():
         assert (manuscript / name).read_text() == text, name
+
+
+def test_architecture_without_gate_evidence_reports_only_the_supplied_roster(tmp_path: Path) -> None:
+    from bond_manuscript import PackageInfo, build_architecture_section
+
+    packages = [
+        PackageInfo("film", "Sample film", "2000", "SAMPLE", "film", concepts=("timing",)),
+        PackageInfo("ops", "Sample operations", "2026", "OPS", "infra", phenomena="quality gates"),
+    ]
+
+    section = build_architecture_section(packages, tmp_path)
+
+    assert "PROJECT BOND is a 2-package fleet" in section
+    assert "| Films | 1 standalone packages" in section
+    assert "plus 1 mission-" in section
+    assert "| 1 | `film` — Sample film | SAMPLE |" in section
+    assert "| 2 | `ops` — Sample operations | OPS |" in section
+    assert "Aggregate quality gate and coverage evidence" not in section
+    assert "Gate outcome" not in section
+
+
+def test_imported_chapter_resolves_figures_tokens_and_citations(tmp_path: Path) -> None:
+    from matplotlib.image import imsave
+
+    from bond_manuscript import PackageInfo, build_package_section
+
+    manuscript = tmp_path / "manuscript"
+    manuscript.mkdir()
+    artifacts = tmp_path / "output" / "data"
+    artifacts.mkdir(parents=True)
+    (artifacts / "manuscript_variables.json").write_text('{"COUNT": 2}', encoding="utf-8")
+    image = manuscript / "chart.png"
+    imsave(image, [[0.0, 1.0], [1.0, 0.0]])
+    (manuscript / "00_abstract.md").write_text(
+        "# Abstract\nRun {{COUNT}} trials. See [@sec:results].\n", encoding="utf-8"
+    )
+    (manuscript / "02_results.md").write_text(
+        "# Results {#sec:results}\n\n"
+        "Two outcomes [@SOURCE]. An unavailable value: {{MISSING}}. "
+        "The protocol accepts `{{RESULT_*}}` and the delimiters `{{` and `}}`.\n\n"
+        "![Trial plot](chart.png){#fig:trial}\n\n![](absent.png)\n",
+        encoding="utf-8",
+    )
+    package = PackageInfo("sample", "Sample", "2026", "SAMPLE", "infra", phenomena="trial analysis")
+
+    chapter = build_package_section(package, tmp_path, ["source"], 1)
+
+    assert "Run 2 trials. See the results section." in chapter.body
+    assert "trial analysis" in chapter.body
+    assert "## Results — SAMPLE:" in chapter.body
+    assert "Two outcomes [@source]" in chapter.body
+    assert "`{RESULT_*}` and the delimiters `{` and `}`" in chapter.body
+    assert "![Trial plot](output/figures/sample_chart.png)" in chapter.body
+    assert "absent.png" not in chapter.body
+    assert "{{MISSING}}" not in chapter.body
+    assert "{#fig:trial}" not in chapter.body
+    assert chapter.figures == ((image.resolve(), "sample_chart.png"),)
+
+
+def test_section_import_recovers_codename_when_metadata_is_unavailable(tmp_path: Path) -> None:
+    from bond_manuscript import import_package_sections
+
+    manuscript = tmp_path / "manuscript"
+    manuscript.mkdir()
+    artifacts = tmp_path / "output" / "data"
+    artifacts.mkdir(parents=True)
+    (artifacts / "manuscript_variables.json").write_text("{broken", encoding="utf-8")
+    (manuscript / "01_introduction.md").write_text(
+        "# Sample mission — FIELD UNIT\n\nFirst section.\n", encoding="utf-8"
+    )
+    (manuscript / "02_results.md").write_text(
+        "# Results\n\nA missing value: {{VALUE}}.\n", encoding="utf-8"
+    )
+
+    body, figures = import_package_sections(tmp_path, "sample")
+
+    assert body.startswith("## Sample mission — FIELD UNIT")
+    assert "## Results — FIELD UNIT:" in body
+    assert "{{VALUE}}" not in body
+    assert figures == []
+
+
+def test_reference_listing_imports_quoted_and_unbraced_fields(tmp_path: Path) -> None:
+    from bond_manuscript import build_references_section
+
+    manuscript = tmp_path / "manuscript"
+    manuscript.mkdir()
+    (manuscript / "references.bib").write_text(
+        '@comment{ignored, title = {Not a source}}\n'
+        '@misc{Archive, title = "Field Notes", organization = Laboratory}\n',
+        encoding="utf-8",
+    )
+
+    references = parse_references(tmp_path, "sample")
+    section = build_references_section(references)
+
+    assert [reference.key for reference in references] == ["archive"]
+    assert "## `sample`" in section
+    assert "- **archive** — Laboratory. *Field Notes*." in section
+    assert "Not a source" not in section
