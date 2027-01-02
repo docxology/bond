@@ -17,20 +17,20 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
-      - name: Set up Python
-        run: uv python install 3.12
+      - name: Create a standalone Python environment
+        run: uv venv --python 3.12 .venv
       - name: Install standalone runtime and dev dependencies
         # The full lockfile references sibling path dependencies available only
         # in the monorepo checkout; the standalone repo installs the libraries
         # its source/tests import directly.
         run: >-
-          uv pip install --system
+          uv pip install --python .venv/bin/python
           "numpy>=1.24" "matplotlib>=3.7" "pyyaml>=6" "defusedxml>=0.7.1"
           "scipy>=1.10" "pytest>=7.4" "pytest-cov>=4.1" "ruff>=0.6"
       - name: Lint
-        run: ruff check src scripts tests
+        run: .venv/bin/ruff check src scripts tests
       - name: Tests
-        run: pytest tests/ -q
+        run: .venv/bin/python -m pytest tests/ -q
 
   compliance:
     name: Repository standard compliance
